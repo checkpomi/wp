@@ -502,21 +502,30 @@
   "picks": [
    {
     "name": "현대차",
-    "code": "005380"
+    "code": "005380",
+    "next_date": "20261222",
+    "next_pct": -2.5
    },
    {
     "name": "삼성전기",
-    "code": "009150"
+    "code": "009150",
+    "next_date": "20261222",
+    "next_pct": -7.09
    },
    {
     "name": "NAVER",
-    "code": "035420"
+    "code": "035420",
+    "next_date": "20261222",
+    "next_pct": -1.53
    },
    {
     "name": "한화에어로스페이스",
-    "code": "012450"
+    "code": "012450",
+    "next_date": "20261222",
+    "next_pct": 3.71
    }
-  ]
+  ],
+  "done": true
  },
  {
   "date": "26.12.22",
