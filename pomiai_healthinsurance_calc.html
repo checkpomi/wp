@@ -2,13 +2,17 @@
 <!--
 ====================================================================
 pomiai 건강보험료 계산기 (pomiai_healthinsurance_calc.html)
-현재 버전: v2026.08.21
-최종 수정일: 2026-08-21
+현재 버전: v2026.12.26
+최종 수정일: 2026-12-26
+변경 내용: 직장가입자 하한액 계산 오류 수정 — 하한 20,160원은 본인+회사 합계 기준인데
+           두 배(40,320원)로 적용되던 것을 바로잡음 (보건복지부고시 제2025-222호)
+캐시 버스팅: iframe/script 태그에 ?v=2026.12.26 파라미터 사용 권장
+--------------------------------------------------------------------
+이전 버전: v2026.08.21
 변경 내용: §5 표준 12개 언어 전체 지원으로 확장 — zh_CN/zh_TW/de_DE/fr_FR/
            nl_NL/sv_SE/nn_NO/da_DK/ar 9개 언어 추가(기존 ko/en/ja 3개 →
            12개), 언어 선택 UI를 버튼 3개 → 드롭다운 셀렉터로 교체,
            브라우저 언어 자동 감지 정규화 로직 추가, ar 선택 시 RTL 대응
-캐시 버스팅: iframe/script 태그에 ?v=2026.08.21 파라미터 사용 권장
 --------------------------------------------------------------------
 이전 버전: v2026.08.16
 변경 내용: ?tab=local/job URL 파라미터 딥링크 지원 추가 — SEO 포스트에서
@@ -768,7 +772,7 @@ function calcLocal(){
 function calcJob(){
   const wage = parseFloat(document.getElementById('j-wage').value)||0;
   let healthTotal = wage * RATE_HEALTH;
-  healthTotal = Math.min(Math.max(healthTotal, MIN_PREMIUM*2), MAX_PREMIUM*2); // 전체 기준 상하한(본인+회사)
+  healthTotal = Math.min(Math.max(healthTotal, MIN_PREMIUM), MAX_PREMIUM*2); // 전체 기준(본인+회사): 하한 20,160원, 상한 9,183,480원
   const healthMine = healthTotal/2;
   const ltcTotal = healthTotal * LTC_RATIO;
   const ltcMine = ltcTotal/2;
