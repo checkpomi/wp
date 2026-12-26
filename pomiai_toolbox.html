@@ -7,9 +7,10 @@
 ===================================================
 pomiai_toolbox.html — 버전 로그
 ===================================================
-현재 버전: 2026.08.21
-최종 수정: 2026.08.21
+현재 버전: 2026.12.27
+최종 수정: 2026.12.27
 변경 내역 (최신순):
+  - 2026.12.27  도구 1개 추가: 그림 의사소통판(pomiai_commboard.html)
   - 2026.08.21  §5 표준 12개 언어 전체 지원으로 확장
       · zh_CN/zh_TW/de_DE/fr_FR/nl_NL/sv_SE/nn_NO/da_DK/ar 9개 언어 추가
         (기존 ko/en/ja 3개 → 12개 언어), 브라우저 언어 자동 감지 정규화
@@ -27,7 +28,7 @@ pomiai_toolbox.html — 버전 로그
         PC 활용도가 높다고 판단해 이번 모바일 세트에서는 제외 — 별도 PC용
         도구 모음 페이지로 추후 구성 예정
       · ko/en/ja 다국어(§5 표준), 세로모드 고정, 브랜드 푸터 적용
-캐시 무효화: ?v=2026.08.21
+캐시 무효화: ?v=2026.12.27
 ===================================================
 
 -->
@@ -179,7 +180,7 @@ html[dir="rtl"] .go-card{direction:rtl}
   </div>
 
   <div id="hero">
-    <div class="big-title" data-i18n="hero_title">13개 도구, <span data-i18n="hero_title_span">모바일로 바로</span></div>
+    <div class="big-title" data-i18n="hero_title">14개 도구, <span data-i18n="hero_title_span">모바일로 바로</span></div>
     <div class="sub" data-i18n="hero_sub">설치 없이 바로 사용 · 홈 화면에 추가하면 앱처럼 실행돼요</div>
   </div>
 
@@ -206,7 +207,7 @@ const I18N = {
   ko: {
     page_title: "pomiai 도구함",
     tagline: "포켓 속 실용 도구함",
-    hero_title: "13개 도구,",
+    hero_title: "14개 도구,",
     hero_title_span: "모바일로 바로",
     hero_sub: "설치 없이 바로 사용 · 홈 화면에 추가하면 앱처럼 실행돼요",
     install_txt: "홈 화면에 추가하고 앱처럼 써보세요",
@@ -218,7 +219,7 @@ const I18N = {
   en: {
     page_title: "pomiai Toolbox",
     tagline: "Handy tools in your pocket",
-    hero_title: "13 tools,",
+    hero_title: "14 tools,",
     hero_title_span: "ready on mobile",
     hero_sub: "No install needed · Add to Home Screen for an app-like feel",
     install_txt: "Add to Home Screen for the full app feel",
@@ -230,7 +231,7 @@ const I18N = {
   ja: {
     page_title: "pomiai ツールボックス",
     tagline: "ポケットの中の実用ツール集",
-    hero_title: "13個のツール、",
+    hero_title: "14個のツール、",
     hero_title_span: "モバイルですぐ使える",
     hero_sub: "インストール不要 · ホーム画面に追加でアプリのように使えます",
     install_txt: "ホーム画面に追加してアプリのように使おう",
@@ -242,7 +243,7 @@ const I18N = {
   zh_CN: {
     page_title: "pomiai 工具箱",
     tagline: "装进口袋的实用工具集",
-    hero_title: "13 款工具，",
+    hero_title: "14 款工具，",
     hero_title_span: "手机随时用",
     hero_sub: "无需安装 · 添加到主屏幕即可像应用一样使用",
     install_txt: "添加到主屏幕，像应用一样使用",
@@ -254,7 +255,7 @@ const I18N = {
   zh_TW: {
     page_title: "pomiai 工具箱",
     tagline: "裝進口袋的實用工具集",
-    hero_title: "13 款工具，",
+    hero_title: "14 款工具，",
     hero_title_span: "手機隨時用",
     hero_sub: "無需安裝 · 加到主畫面即可像應用程式一樣使用",
     install_txt: "加到主畫面，像應用程式一樣使用",
@@ -266,7 +267,7 @@ const I18N = {
   de_DE: {
     page_title: "pomiai Toolbox",
     tagline: "Praktische Tools für unterwegs",
-    hero_title: "13 Tools,",
+    hero_title: "14 Tools,",
     hero_title_span: "sofort mobil einsatzbereit",
     hero_sub: "Keine Installation nötig · Zum Home-Bildschirm hinzufügen für App-Gefühl",
     install_txt: "Zum Home-Bildschirm hinzufügen für das volle App-Gefühl",
@@ -278,7 +279,7 @@ const I18N = {
   fr_FR: {
     page_title: "pomiai Boîte à outils",
     tagline: "Des outils pratiques dans votre poche",
-    hero_title: "13 outils,",
+    hero_title: "14 outils,",
     hero_title_span: "prêts sur mobile",
     hero_sub: "Aucune installation nécessaire · Ajoutez à l'écran d'accueil pour une expérience app",
     install_txt: "Ajoutez à l'écran d'accueil pour l'expérience complète",
@@ -290,7 +291,7 @@ const I18N = {
   nl_NL: {
     page_title: "pomiai Toolbox",
     tagline: "Handige tools in je zak",
-    hero_title: "13 tools,",
+    hero_title: "14 tools,",
     hero_title_span: "direct klaar op mobiel",
     hero_sub: "Geen installatie nodig · Voeg toe aan beginscherm voor een app-gevoel",
     install_txt: "Voeg toe aan beginscherm voor het volledige app-gevoel",
@@ -302,7 +303,7 @@ const I18N = {
   sv_SE: {
     page_title: "pomiai Verktygslåda",
     tagline: "Praktiska verktyg i fickan",
-    hero_title: "13 verktyg,",
+    hero_title: "14 verktyg,",
     hero_title_span: "redo direkt på mobilen",
     hero_sub: "Ingen installation behövs · Lägg till på hemskärmen för en app-känsla",
     install_txt: "Lägg till på hemskärmen för hela app-känslan",
@@ -314,7 +315,7 @@ const I18N = {
   nn_NO: {
     page_title: "pomiai Verktøykasse",
     tagline: "Praktiske verktøy i lomma",
-    hero_title: "13 verktøy,",
+    hero_title: "14 verktøy,",
     hero_title_span: "klare på mobilen med en gang",
     hero_sub: "Ingen installasjon nødvendig · Legg til på startskjermen for en app-følelse",
     install_txt: "Legg til på startskjermen for full app-følelse",
@@ -326,7 +327,7 @@ const I18N = {
   da_DK: {
     page_title: "pomiai Værktøjskasse",
     tagline: "Praktiske værktøjer i lommen",
-    hero_title: "13 værktøjer,",
+    hero_title: "14 værktøjer,",
     hero_title_span: "klar med det samme på mobilen",
     hero_sub: "Ingen installation nødvendig · Føj til hjemmeskærmen for en app-fornemmelse",
     install_txt: "Føj til hjemmeskærmen for den fulde app-fornemmelse",
@@ -338,7 +339,7 @@ const I18N = {
   ar: {
     page_title: "صندوق أدوات pomiai",
     tagline: "أدوات عملية في جيبك",
-    hero_title: "13 أداة،",
+    hero_title: "14 أداة،",
     hero_title_span: "جاهزة فورًا على الجوال",
     hero_sub: "لا حاجة للتثبيت · أضفها إلى الشاشة الرئيسية لتجربة أشبه بالتطبيق",
     install_txt: "أضف إلى الشاشة الرئيسية للحصول على تجربة تطبيق كاملة",
@@ -353,6 +354,7 @@ const GAMES = [
   { id:"calculator", file:"pomiai_calculator.html", icon:"🧮", name:{ko:"계산기",en:"Calculator",ja:"電卓",zh_CN:"计算器",zh_TW:"計算機",de_DE:"Rechner",fr_FR:"Calculatrice",nl_NL:"Rekenmachine",sv_SE:"Kalkylator",nn_NO:"Kalkulator",da_DK:"Lommeregner",ar:"آلة حاسبة"}, desc:{ko:"기본·공학·단위·환율",en:"Basic, scientific, unit, currency",ja:"基本・関数・単位・為替",zh_CN:"基础·科学·单位·汇率",zh_TW:"基礎·科學·單位·匯率",de_DE:"Standard, wissenschaftlich, Einheiten, Wechselkurs",fr_FR:"Standard, scientifique, unités, devises",nl_NL:"Basis, wetenschappelijk, eenheden, valuta",sv_SE:"Standard, vetenskaplig, enheter, valuta",nn_NO:"Standard, vitskapleg, einingar, valuta",da_DK:"Standard, videnskabelig, enheder, valuta",ar:"أساسية · علمية · وحدات · عملات"} },
   { id:"healthtools", file:"pomiai_healthtools.html", icon:"💪", name:{ko:"건강 도구",en:"Health Tools",ja:"健康ツール",zh_CN:"健康工具",zh_TW:"健康工具",de_DE:"Gesundheitstools",fr_FR:"Outils santé",nl_NL:"Gezondheidstools",sv_SE:"Hälsoverktyg",nn_NO:"Helseverktøy",da_DK:"Sundhedsværktøjer",ar:"أدوات صحية"}, desc:{ko:"BMI·칼로리·나이 계산",en:"BMI, calories, age",ja:"BMI・カロリー・年齢",zh_CN:"BMI·卡路里·年龄",zh_TW:"BMI·卡路里·年齡",de_DE:"BMI, Kalorien, Alter",fr_FR:"IMC, calories, âge",nl_NL:"BMI, calorieën, leeftijd",sv_SE:"BMI, kalorier, ålder",nn_NO:"BMI, kalorier, alder",da_DK:"BMI, kalorier, alder",ar:"مؤشر كتلة الجسم · السعرات · العمر"} },
   { id:"passport", file:"pomiai_passport.html", icon:"📷", name:{ko:"증명사진",en:"Passport Photo",ja:"証明写真",zh_CN:"证件照",zh_TW:"證件照",de_DE:"Passfoto",fr_FR:"Photo d'identité",nl_NL:"Pasfoto",sv_SE:"Passfoto",nn_NO:"Passfoto",da_DK:"Pasfoto",ar:"صورة جواز سفر"}, desc:{ko:"국가별 규격 자동 보정",en:"Auto-format by country",ja:"国別規格を自動補正",zh_CN:"按国家规格自动调整",zh_TW:"依國家規格自動調整",de_DE:"Automatische Anpassung nach Land",fr_FR:"Ajustement automatique par pays",nl_NL:"Automatisch aangepast per land",sv_SE:"Automatisk anpassning per land",nn_NO:"Automatisk tilpassing per land",da_DK:"Automatisk tilpasning pr. land",ar:"ضبط تلقائي حسب مقاييس كل دولة"} },
+  { id:"commboard", file:"pomiai_commboard.html", icon:"💬", name:{ko:"의사소통판",en:"Picture Board",ja:"絵の会話ボード",zh_CN:"图片沟通板",zh_TW:"圖片溝通板",de_DE:"Bildertafel",fr_FR:"Tableau d'images",nl_NL:"Plaatjesbord",sv_SE:"Bildkarta",nn_NO:"Bildetavle",da_DK:"Billedtavle",ar:"لوحة الصور"}, desc:{ko:"두 언어 그림판 인쇄",en:"Two-language picture board to print",ja:"2言語の絵ボードを印刷",zh_CN:"打印双语图片板",zh_TW:"列印雙語圖片板",de_DE:"Zweisprachige Bildertafel drucken",fr_FR:"Tableau bilingue à imprimer",nl_NL:"Tweetalig bord printen",sv_SE:"Skriv ut på två språk",nn_NO:"Skriv ut på to språk",da_DK:"Udskriv på to sprog",ar:"طباعة لوحة بلغتين"} },
   { id:"fortune", file:"pomiai_fortune.html", icon:"🔮", name:{ko:"운세",en:"Fortune",ja:"占い",zh_CN:"运势",zh_TW:"運勢",de_DE:"Wahrsagerei",fr_FR:"Voyance",nl_NL:"Waarzeggerij",sv_SE:"Spådom",nn_NO:"Spådom",da_DK:"Spådom",ar:"الحظ"}, desc:{ko:"사주·타로·궁합·이름풀이",en:"Saju, tarot, compatibility",ja:"四柱推命・タロット・相性",zh_CN:"八字·塔罗·合盘",zh_TW:"八字·塔羅·合盤",de_DE:"Saju, Tarot, Kompatibilität",fr_FR:"Saju, tarot, compatibilité",nl_NL:"Saju, tarot, compatibiliteit",sv_SE:"Saju, tarot, kompatibilitet",nn_NO:"Saju, tarot, kompatibilitet",da_DK:"Saju, tarot, kompatibilitet",ar:"سايجو · تاروت · التوافق"} },
   { id:"texttools", file:"pomiai_texttools.html", icon:"📝", name:{ko:"텍스트 도구",en:"Text Tools",ja:"テキストツール",zh_CN:"文本工具",zh_TW:"文字工具",de_DE:"Text-Tools",fr_FR:"Outils texte",nl_NL:"Teksttools",sv_SE:"Textverktyg",nn_NO:"Tekstverktøy",da_DK:"Tekstværktøjer",ar:"أدوات النصوص"}, desc:{ko:"변환·통계·파일 편집",en:"Transform, stats, file edit",ja:"変換・統計・ファイル編集",zh_CN:"转换·统计·文件编辑",zh_TW:"轉換·統計·檔案編輯",de_DE:"Umwandlung, Statistik, Dateibearbeitung",fr_FR:"Transformation, statistiques, édition",nl_NL:"Omzetten, statistieken, bestand bewerken",sv_SE:"Omvandling, statistik, filredigering",nn_NO:"Omforming, statistikk, filredigering",da_DK:"Konvertering, statistik, filredigering",ar:"تحويل · إحصاءات · تحرير الملفات"} },
   { id:"regex", file:"pomiai_regex.html", icon:"🔎", name:{ko:"정규식 테스터",en:"Regex Tester",ja:"正規表現テスター",zh_CN:"正则测试器",zh_TW:"正規表達式測試器",de_DE:"RegEx-Tester",fr_FR:"Testeur RegEx",nl_NL:"RegEx-tester",sv_SE:"RegEx-testare",nn_NO:"RegEx-testar",da_DK:"RegEx-tester",ar:"مختبر التعبيرات النمطية"}, desc:{ko:"프리셋·치트시트 포함",en:"Presets & cheat sheet",ja:"プリセット・チートシート",zh_CN:"预设与速查表",zh_TW:"預設與速查表",de_DE:"Presets & Spickzettel",fr_FR:"Préréglages et aide-mémoire",nl_NL:"Presets & spiekbriefje",sv_SE:"Mallar & fusklapp",nn_NO:"Malar & jukselapp",da_DK:"Skabeloner & snydeark",ar:"إعدادات مسبقة وورقة مرجعية"} },
