@@ -30,13 +30,13 @@ pomiai_passport.html — 버전 로그
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap');
 :root{
-  --bg:#08080e;--s1:#0e0e18;--s2:#131320;--s3:#191928;--s4:#202032;
-  --bd:#1c1c2e;--bd2:#262640;--bd3:#303050;
-  --ac:#6c5ce8;--ac2:#9b8ff5;--ac3:rgba(108,92,232,.15);--ac4:rgba(108,92,232,.08);
+  --bg:#0b0b0b;--s1:#121110;--s2:#171613;--s3:#1e1c17;--s4:#26231c;
+  --bd:#2a261c;--bd2:#3a3425;--bd3:#4a4230;
+  --ac:#d4af37;--ac2:#f0d98a;--ac3:rgba(212,175,55,.15);--ac4:rgba(212,175,55,.08);
   --go:#d4924a;--go2:#f0b060;--go3:rgba(212,146,74,.12);
   --te:#28c4a0;--te2:#4eddb8;--te3:rgba(40,196,160,.12);
   --re:#e05555;--re3:rgba(224,85,85,.12);
-  --tx:#eeeaf8;--tx2:#b7b3cd;--tx3:#9591b0;--tx4:#2c2a3c;
+  --tx:#f3eee2;--tx2:#c9c0ae;--tx3:#b5ab9a;--tx4:#3a3425;
   --sh:0 4px 24px rgba(0,0,0,.5);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -50,17 +50,17 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .sec-sub{font-size:13px;color:var(--tx2);margin-bottom:22px;line-height:1.6}
 .card{background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:22px;margin-bottom:14px;box-shadow:var(--sh)}
 .card-title{font-size:13px;font-weight:600;color:var(--tx2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px}
-.card-title::before{content:'';width:3px;height:13px;background:linear-gradient(var(--ac2),var(--te));border-radius:2px}
+.card-title::before{content:'';width:3px;height:13px;background:linear-gradient(var(--ac2),var(--ac));border-radius:2px}
 .fl{font-size:13px;color:var(--tx3);font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:5px;display:block}
 .fi,.fs{background:var(--s3);border:1px solid var(--bd2);color:var(--tx);border-radius:10px;padding:10px 13px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;transition:.15s;width:100%;-webkit-appearance:none}
 .fi:focus,.fs:focus{border-color:var(--ac)}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.btn{background:linear-gradient(135deg,var(--ac),#4a38c0);border:none;color:#fff;border-radius:11px;padding:12px 20px;font-size:14px;font-weight:600;cursor:pointer;transition:.2s;font-family:'DM Sans',sans-serif;box-shadow:0 4px 16px rgba(108,92,232,.28)}
+.btn{background:linear-gradient(135deg,#e6c65c,var(--ac));border:none;color:#1a1405;border-radius:11px;padding:12px 20px;font-size:14px;font-weight:600;cursor:pointer;transition:.2s;font-family:'DM Sans',sans-serif;box-shadow:0 4px 16px rgba(212,175,55,.28)}
 .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .btn:active{transform:none}
 .btn.full{width:100%}
-.btn.go{background:linear-gradient(135deg,var(--te),#1a8c72);box-shadow:0 4px 16px rgba(40,196,160,.22)}
+.btn.go{background:linear-gradient(135deg,#f7e7ae,var(--ac2));box-shadow:0 4px 16px rgba(240,217,138,.18)}
 .btn.outline{background:transparent;border:1px solid var(--bd2);color:var(--tx2);box-shadow:none}
 .btn.outline:hover{border-color:var(--ac);color:var(--ac2);filter:none;transform:none;background:var(--ac4)}
 .btn.sm{padding:8px 14px;font-size:13px;border-radius:8px}
@@ -113,7 +113,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
 /* 읽기 편하게 (2026.12.27): 휴대폰에서 입력 칸을 누를 때 화면이 저절로 커지지 않게 16px, 키보드로 옮길 때 테두리 표시 */
 @media(pointer:coarse){input:not([type=range]):not([type=color]),select,textarea{font-size:16px!important}}
 :focus-visible{outline:2px solid #d4af37;outline-offset:2px}
-.sec-note{font-size:14px;line-height:1.6;color:var(--te2);margin:-6px 0 16px}
+.sec-note{font-size:14px;line-height:1.6;color:var(--ac2);margin:-6px 0 16px}
 </style>
 </head>
 <body>
@@ -337,7 +337,7 @@ let isDragging=false,dragStartX=0,dragStartY=0,imgStartX=0,imgStartY=0;
   COUNTRIES.filter(c=>c.id!=='custom').forEach(c=>{
     const tr=document.createElement('tr');tr.style.borderBottom='1px solid var(--bd)';
     tr.innerHTML=`<td style="padding:8px;color:var(--tx)">${c.flag} ${c.name}</td>
-      <td style="padding:8px;text-align:center;font-family:DM Mono,monospace;color:var(--te2)">${c.w}×${c.h}mm</td>
+      <td style="padding:8px;text-align:center;font-family:DM Mono,monospace;color:var(--ac2)">${c.w}×${c.h}mm</td>
       <td style="padding:8px;text-align:center;color:var(--tx2)">${c.faceMin}~${c.faceMax}%</td>
       <td style="padding:8px;text-align:center;color:var(--tx2)">${c.bg==='white'?'흰색':'밝은색'}</td>
       <td style="padding:8px;color:var(--tx3)">${c.note}</td>`;
@@ -371,7 +371,7 @@ function selectCountry(i){
 }
 function updateSpecInfo(){
   const c=selCountry;
-  $('spec-info').innerHTML=`<span style="color:var(--te2);font-family:DM Mono,monospace;font-weight:600">${c.flag} ${c.name}</span>
+  $('spec-info').innerHTML=`<span style="color:var(--ac2);font-family:DM Mono,monospace;font-weight:600">${c.flag} ${c.name}</span>
     &nbsp;·&nbsp; 크기: <b style="color:var(--tx)">${c.w}×${c.h}mm</b>
     &nbsp;·&nbsp; 얼굴: <b style="color:var(--tx)">${c.faceMin}~${c.faceMax}%</b>
     &nbsp;·&nbsp; 배경: <b style="color:var(--tx)">${c.bg}</b>
@@ -427,7 +427,7 @@ function redraw(){
   }
   // 오버레이 테두리
   const octx=oc.getContext('2d');octx.clearRect(0,0,cw,ch);
-  octx.strokeStyle='rgba(155,143,245,.6)';octx.lineWidth=2;octx.setLineDash([4,4]);octx.strokeRect(1,1,cw-2,ch-2);
+  octx.strokeStyle='rgba(212,175,55,.8)';octx.lineWidth=2;octx.setLineDash([4,4]);octx.strokeRect(1,1,cw-2,ch-2);
   // 얼굴 가이드
   if(showGuide){
     const fctx=fg.getContext('2d');fctx.clearRect(0,0,cw,ch);

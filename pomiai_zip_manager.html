@@ -22,9 +22,9 @@ pomiai_zip_manager.html — 버전 로그
 <script src="https://cdn.jsdelivr.net/npm/@zip.js/zip.js@2.7.44/dist/zip-full.min.js" integrity="sha384-7GshUYqoMlCybKDtW9FagJFKc0J661S4wg5hhOBoUpABULytipfIEPLJB+E8MsFz" crossorigin="anonymous"></script>
 <style>
 :root{
-  --bg:#0b0b0d;--panel:#131317;--panel2:#1a1a20;--border:#25252d;
-  --accent:#7F77DD;--accent2:#5DCAA5;--red:#E24B4A;--yellow:#EF9F27;
-  --text:#e0e0e8;--text2:#b0b0b8;--text3:#94949e;--h:52px;
+  --bg:#0b0b0b;--panel:#151412;--panel2:#1e1c17;--border:#332d20;
+  --accent:#d4af37;--accent2:#f0d98a;--red:#E24B4A;--yellow:#EF9F27;
+  --text:#f3eee2;--text2:#c9c0ae;--text3:#b5ab9a;--h:52px;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
@@ -42,8 +42,8 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 .tbtn{display:flex;align-items:center;gap:4px;background:transparent;border:1px solid var(--border);
   color:var(--text2);border-radius:6px;padding:5px 9px;font-size:13px;cursor:pointer;
   transition:.15s;white-space:nowrap;flex-shrink:0;user-select:none}
-.tbtn:hover{border-color:var(--accent);color:var(--accent);background:rgba(127,119,221,.08)}
-.tbtn.ok:hover{border-color:var(--accent2);color:var(--accent2);background:rgba(93,202,165,.08)}
+.tbtn:hover{border-color:var(--accent);color:var(--accent);background:rgba(212,175,55,.08)}
+.tbtn.ok:hover{border-color:var(--accent2);color:var(--accent2);background:rgba(240,217,138,.08)}
 .tbtn.danger:hover{border-color:var(--red);color:var(--red);background:rgba(226,75,74,.08)}
 .tbtn.lock{border-color:var(--yellow)!important;color:var(--yellow)!important;background:rgba(239,159,39,.08)!important}
 .tbtn:disabled{opacity:.35;cursor:default;pointer-events:none}
@@ -77,7 +77,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
   font-size:13px;color:var(--text2);transition:.1s;border-left:2px solid transparent;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:none}
 .tnode:hover{background:var(--panel2);color:var(--text);border-left-color:var(--border)}
-.tnode.sel{background:rgba(127,119,221,.1);color:var(--accent);border-left-color:var(--accent)}
+.tnode.sel{background:rgba(212,175,55,.1);color:var(--accent);border-left-color:var(--accent)}
 .tnode.folder{color:var(--yellow)}
 .tnode.folder.sel{color:var(--yellow);border-left-color:var(--yellow)}
 .tnode .icon{flex-shrink:0}
@@ -111,7 +111,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 .frow{display:flex;align-items:center;padding:5px 12px;font-size:13px;cursor:pointer;
   transition:.1s;border-bottom:1px solid rgba(255,255,255,.02);color:var(--text2)}
 .frow:hover{background:var(--panel2);color:var(--text)}
-.frow.selected{background:rgba(127,119,221,.1);color:var(--text)}
+.frow.selected{background:rgba(212,175,55,.1);color:var(--text)}
 .frow.folder{color:var(--yellow)}
 .frow input[type=checkbox]{width:14px;height:14px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
 .frow .ficon{width:24px;flex-shrink:0;font-size:13px}
@@ -130,12 +130,12 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 #empty-state p{font-size:13px;line-height:1.7}
 .dz-hint{border:2px dashed var(--border);border-radius:12px;padding:18px 28px;
   display:flex;flex-direction:column;align-items:center;gap:8px}
-.dz-hint.drag{border-color:var(--accent);background:rgba(127,119,221,.05)}
-.ebtn{background:#665dc9;border:none;color:#fff;border-radius:7px;
+.dz-hint.drag{border-color:var(--accent);background:rgba(212,175,55,.05)}
+.ebtn{background:#d4af37;border:none;color:#1a1405;border-radius:7px;
   padding:8px 20px;font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
-.ebtn:hover{background:#6d65cc}
-.ebtn.green{background:var(--accent2);color:#06231a}
-.ebtn.green:hover{background:#4ab890}
+.ebtn:hover{background:#e6c65c}
+.ebtn.green{background:var(--accent2);color:#1a1405}
+.ebtn.green:hover{background:#f7e7ae}
 
 /* 상태바 */
 #statusbar{height:26px;background:var(--panel);border-top:1px solid var(--border);
@@ -203,8 +203,8 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 .pw-btn{border:none;border-radius:7px;padding:8px 20px;font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
 #pw-cancel{background:var(--panel2);color:var(--text2);border:1px solid var(--border)}
 #pw-cancel:hover{border-color:var(--border);color:var(--text)}
-#pw-ok{background:var(--accent);color:#fff}
-#pw-ok:hover{background:#6d65cc}
+#pw-ok{background:var(--accent);color:#1a1405}
+#pw-ok:hover{background:#e6c65c}
 
 /* 이름 변경 input */
 .rename-inp{background:var(--panel2);border:1px solid var(--accent);color:var(--text);
@@ -216,7 +216,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
   box-shadow:0 8px 24px rgba(0,0,0,.5)}
 .ctx-item{padding:7px 13px;font-size:13px;color:var(--text2);cursor:pointer;
   display:flex;align-items:center;gap:7px;transition:.1s}
-.ctx-item:hover{background:rgba(127,119,221,.1);color:var(--text)}
+.ctx-item:hover{background:rgba(212,175,55,.1);color:var(--text)}
 .ctx-item.red:hover{background:rgba(226,75,74,.1);color:var(--red)}
 .ctx-sep{border:none;border-top:1px solid var(--border);margin:3px 0}
 
@@ -1207,10 +1207,10 @@ async function previewFile(item){
   if(!pt||!pb||!pv)return;
   pt.textContent=item.name.slice(0,24);
   if(pm)pm.innerHTML=`<b>${window._T.col_size}</b> ${fmtSize(item.size)}<br>${item.encrypted?'<b>'+(window._T.lbl_encrypted||'Encrypted')+'</b> \ud83d\udd12<br>':''}${item.date?'<b>'+window._T.col_date+'</b> '+fmtDate(item.date):''}`;
-  pb.innerHTML='<div style="color:#555;padding:20px;text-align:center">로딩 중...</div>';
+  pb.innerHTML='<div style="color:var(--text3);padding:20px;text-align:center">로딩 중...</div>';
   pv.classList.remove('hidden');
   try{
-    if(!item.data||item.data.length===0){pb.innerHTML='<div style="color:#555;padding:20px;text-align:center">데이터 없음</div>';return;}
+    if(!item.data||item.data.length===0){pb.innerHTML='<div style="color:var(--text3);padding:20px;text-align:center">데이터 없음</div>';return;}
     const ext=(item.ext||'').toLowerCase();
     if(IMG_EXTS.has(ext)){
       const blob=new Blob([item.data]);const url=URL.createObjectURL(blob);
@@ -1221,7 +1221,7 @@ async function previewFile(item){
       pre.textContent=txt.slice(0,10000)+(txt.length>10000?'\n\n… (이하 생략)':'');
       pb.innerHTML='';pb.appendChild(pre);
     }else{
-      pb.innerHTML=`<div style="color:#555;padding:20px;text-align:center">미리보기 불가 (${fmtSize(item.size)})</div>`;
+      pb.innerHTML=`<div style="color:var(--text3);padding:20px;text-align:center">미리보기 불가 (${fmtSize(item.size)})</div>`;
     }
   }catch(e){if(pb)pb.innerHTML='<div style="color:var(--red);padding:16px">오류: '+escHtml(e.message)+'</div>';}
 }

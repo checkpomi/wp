@@ -42,13 +42,13 @@ pomiai_calculator.html — 버전 로그
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap');
 
 :root{
-  --bg:#08080f;--surface:#0f0f1a;--surface2:#161624;--surface3:#1e1e30;
-  --border:#252538;--border2:#2e2e48;
-  --accent:#8b82f0;--accent2:#c8c4f8;--accent-glow:rgba(139,130,240,.25);
+  --bg:#0b0b0b;--surface:#121110;--surface2:#171613;--surface3:#1e1c17;
+  --border:#2a261c;--border2:#3a3425;
+  --accent:#d4af37;--accent2:#f0d98a;--accent-glow:rgba(212,175,55,.25);
   --amber:#f5c842;--amber2:#fde68a;
   --red:#f87171;--green:#6ee7b7;
-  --text:#f0f0f8;--text2:#b0b0d0;--text3:#9090b4;
-  --btn-num:#181828;--btn-op:#1e1832;--btn-fn:#121220;
+  --text:#f3eee2;--text2:#c9c0ae;--text3:#b5ab9a;
+  --btn-num:#1e1c17;--btn-op:#2e2714;--btn-fn:#151412;
   --r:14px;--r-sm:10px;--r-xs:8px;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
@@ -88,7 +88,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
   padding:1px 6px;display:none}
 #memory-ind.show{display:block}
 #mode-badge{position:absolute;top:10px;right:14px;font-size:13px;color:var(--accent);
-  background:var(--accent-glow);border:1px solid rgba(139,130,240,.3);border-radius:4px;padding:1px 6px}
+  background:var(--accent-glow);border:1px solid rgba(212,175,55,.3);border-radius:4px;padding:1px 6px}
 
 /* ── TABS ── */
 #tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--border);
@@ -121,10 +121,10 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
 .btn-num{background:var(--btn-num);color:var(--text)}
 .btn-op{background:var(--btn-op);color:var(--accent2);font-size:18px}
 .btn-fn{background:var(--btn-fn);color:var(--text2);font-size:13px}
-.btn-eq{background:linear-gradient(135deg,var(--accent),#6d64e8);color:#fff;
+.btn-eq{background:linear-gradient(135deg,#e6c65c,var(--accent));color:#1a1405;
   font-size:22px;border-color:transparent;box-shadow:0 4px 16px var(--accent-glow)}
 .btn-eq:hover{box-shadow:0 6px 20px var(--accent-glow);filter:brightness(1.1)}
-.btn-clear{background:#1e1020;color:var(--red);border-color:rgba(248,113,113,.2)}
+.btn-clear{background:#241312;color:var(--red);border-color:rgba(248,113,113,.2)}
 .btn-special{background:rgba(245,200,66,.07);color:var(--amber);border-color:rgba(245,200,66,.2)}
 .btn-span2{grid-column:span 2}
 .btn-span3{grid-column:span 3}
@@ -162,8 +162,8 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
   outline:none;resize:none;height:52px;transition:.15s}
 #memo-input:focus{border-color:var(--accent);background:var(--surface3)}
 #memo-input::placeholder{color:var(--text3)}
-#memo-save{margin-top:6px;width:100%;background:linear-gradient(135deg,var(--accent),#6d64e8);
-  border:none;color:#fff;border-radius:var(--r-xs);padding:7px;font-size:13px;font-weight:600;
+#memo-save{margin-top:6px;width:100%;background:linear-gradient(135deg,#e6c65c,var(--accent));
+  border:none;color:#1a1405;border-radius:var(--r-xs);padding:7px;font-size:13px;font-weight:600;
   cursor:pointer;transition:.15s}
 #memo-save:hover{filter:brightness(1.1)}
 
@@ -228,7 +228,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
 /* 읽기 편하게 (2026.12.27): 휴대폰에서 입력 칸을 누를 때 화면이 저절로 커지지 않게 16px, 키보드로 옮길 때 테두리 표시 */
 @media(pointer:coarse){input:not([type=range]):not([type=color]),select,textarea{font-size:16px!important}}
 :focus-visible{outline:2px solid #d4af37;outline-offset:2px}
-#mode-badge{color:#b3acff}
+#mode-badge{color:#f0d98a}
 </style>
 </head>
 <body>
@@ -907,7 +907,7 @@ function saveMemo(){
 function showToast(msg){
   let t = document.getElementById('toast-msg');
   if(!t){ t=document.createElement('div'); t.id='toast-msg';
-    t.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1e1e30;border:1px solid #2e2e48;color:#c8c4f8;padding:8px 16px;border-radius:20px;font-size:13px;z-index:999;pointer-events:none;opacity:0;transition:opacity .2s';
+    t.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1e1c17;border:1px solid #3a3425;color:#f0d98a;padding:8px 16px;border-radius:20px;font-size:13px;z-index:999;pointer-events:none;opacity:0;transition:opacity .2s';
     document.body.appendChild(t);
   }
   t.textContent=msg; t.style.opacity='1';
