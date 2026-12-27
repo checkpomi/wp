@@ -20,6 +20,7 @@ VERSION LOG
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
 <style>
+[hidden]{display:none!important}
 :root{color-scheme:dark;--bg:#0b0b0b;--card:#151412;--line:#332d20;--ink:#f3eee2;--mute:#b5ab9a;--gold:#d4af37;--gold2:#f0d98a;--up:#ff7b84;--down:#7fb0ff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
@@ -167,6 +168,10 @@ footer p{margin:0 0 8px}
     }).join("") || '<p class="empty">' + esc(t.nofile) + "</p>";
   }
   function render() {
+    // 코인 자료를 한 번도 받은 적이 없으면(열쇠 등록 전) 빈 칸 대신 숨긴다
+    var hide = !(data.coins || []).length;
+    $("coins").hidden = hide;
+    document.querySelector('nav a[href="#coins"]').hidden = hide;
     if (head("coins")) $("coins-list").innerHTML = data.coins.map(function (c) {
       return "<details><summary>" + name(c.symbol, c.symbol) + line(c.spark) + '<span class="val"><b>' + won(c.price) + "</b>" + pct(c.pct_24h) + "</span></summary><dl>" +
         cell(t.p24, pct(c.pct_24h)) + cell(t.p7, pct(c.pct_7d)) + cell(t.p30, pct(c.pct_30d)) +

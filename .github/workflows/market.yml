@@ -6,9 +6,6 @@ on:
   schedule:
     - cron: "23 */3 * * *"  # 매일 3시간 간격
   workflow_dispatch: {}
-  push:
-    branches: ["claude/project-thread-0l1kjc"]
-    paths: [".github/workflows/market.yml"]
 
 permissions:
   contents: write
