@@ -807,7 +807,7 @@ const I18N = {
   const browserKey = normalizeLang(navigator.language || 'ko');
   const LANG = (urlLang && I18N[urlLang]) ? urlLang
              : (I18N[urlKey] ? urlKey
-             : (I18N[browserKey] ? browserKey : 'ko'));
+             : (I18N[browserKey] ? browserKey : 'en'));
   window._LANG = LANG;
   window._T    = I18N[LANG];
   document.getElementById('html-root').lang = LANG;

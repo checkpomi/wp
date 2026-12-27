@@ -190,7 +190,7 @@ const I18N = {
   const urlLang = params.get('lang');
   const browserLang = (navigator.language || 'ko').slice(0, 2);
   const LANG = (urlLang && I18N[urlLang]) ? urlLang
-             : (I18N[browserLang]         ? browserLang : 'ko');
+             : (I18N[browserLang]         ? browserLang : 'en');
   window._LANG = LANG;
   window._T    = I18N[LANG];
   document.getElementById('html-root').lang = LANG;

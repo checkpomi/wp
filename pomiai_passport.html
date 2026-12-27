@@ -8,6 +8,7 @@
 pomiai_passport.html — 버전 로그
 ===================================================
 현재 버전: 2026.12.27 | 최종 수정: 2026.12.27
+2026.12.27: 무료·워터마크 없음·사진이 기기 밖으로 나가지 않음 한 줄을 제목 아래에 넣음
 2026.12.27: 글자를 13px 이상으로 키우고 흐린 글씨를 진하게, 휴대폰에서 두 손가락 확대를 허용, 입력 칸 이름표 연결
 변경 내역: 2026.12.27 미리보기에 사진이 거의 보이지 않던 오류와 저장할 때 사진이
 가로나 세로로 늘어나던 오류 수정 (미리보기와 저장이 같은 계산을 쓰도록 통일)
@@ -112,6 +113,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
 /* 읽기 편하게 (2026.12.27): 휴대폰에서 입력 칸을 누를 때 화면이 저절로 커지지 않게 16px, 키보드로 옮길 때 테두리 표시 */
 @media(pointer:coarse){input:not([type=range]):not([type=color]),select,textarea{font-size:16px!important}}
 :focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+.sec-note{font-size:14px;line-height:1.6;color:var(--te2);margin:-6px 0 16px}
 </style>
 </head>
 <body>
@@ -134,6 +136,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
 <div id="app">
 <div class="sec-title" data-i18n="sec_title">여권 사진 메이커</div>
 <div class="sec-sub" data-i18n="sec_sub">한국·미국·EU·일본·영국 등 주요국 규격 자동 적용 · 배경 교체 · 얼굴 가이드 · A4 인쇄 시트</div>
+<div class="sec-note" data-i18n="sec_note">저장까지 무료이고 워터마크가 없어요. 사진은 이 기기 밖으로 나가지 않습니다.</div>
 
 <!-- 국가 규격 -->
 <div class="card">
@@ -535,36 +538,37 @@ redraw();
 
 /* ── pomiai i18n ── */
 const I18N = {
-  ko:{ page_title:'pomiai 여권 사진 메이커', sec_title:'여권 사진 메이커',
+  ko:{"sec_note": "저장까지 무료이고 워터마크가 없어요. 사진은 이 기기 밖으로 나가지 않습니다.",  page_title:'pomiai 여권 사진 메이커', sec_title:'여권 사진 메이커',
     sec_sub:'한국·미국·EU·일본·영국 등 주요국 규격 자동 적용 · 배경 교체 · 얼굴 가이드 · A4 인쇄 시트', footer_by:'Product by' },
-  en:{ page_title:'pomiai Passport Photo Maker', sec_title:'Passport Photo Maker',
+  en:{"sec_note": "Free to save, no watermark. Your photo never leaves this device.",  page_title:'pomiai Passport Photo Maker', sec_title:'Passport Photo Maker',
     sec_sub:'Auto specs for Korea·US·EU·Japan·UK & more · background swap · face guide · A4 print sheet', footer_by:'Product by' },
-  ja:{ page_title:'pomiai 証明写真メーカー', sec_title:'証明写真メーカー',
+  ja:{"sec_note": "保存まで無料、透かしなし。写真がこの端末の外に送られることはありません。",  page_title:'pomiai 証明写真メーカー', sec_title:'証明写真メーカー',
     sec_sub:'韓国・米国・EU・日本・英国など主要国規格自動適用・背景変更・顔ガイド・A4印刷シート', footer_by:'Product by' },
-  zh_CN:{ page_title:'pomiai 证件照制作器', sec_title:'证件照制作器',
+  zh_CN:{"sec_note": "保存免费，无水印。照片不会离开此设备。",  page_title:'pomiai 证件照制作器', sec_title:'证件照制作器',
     sec_sub:'自动适配韩国·美国·欧盟·日本·英国等主要国家规格 · 背景更换 · 人脸参考线 · A4 打印版', footer_by:'出品方' },
-  zh_TW:{ page_title:'pomiai 證件照製作器', sec_title:'證件照製作器',
+  zh_TW:{"sec_note": "儲存免費，沒有浮水印。照片不會離開這台裝置。",  page_title:'pomiai 證件照製作器', sec_title:'證件照製作器',
     sec_sub:'自動套用韓國·美國·歐盟·日本·英國等主要國家規格 · 背景更換 · 臉部參考線 · A4 列印版', footer_by:'出品方' },
-  de_DE:{ page_title:'pomiai Passfoto-Ersteller', sec_title:'Passfoto-Ersteller',
+  de_DE:{"sec_note": "Speichern ist kostenlos, ohne Wasserzeichen. Ihr Foto verlässt dieses Gerät nicht.",  page_title:'pomiai Passfoto-Ersteller', sec_title:'Passfoto-Ersteller',
     sec_sub:'Automatische Vorgaben für Korea·USA·EU·Japan·UK & mehr · Hintergrundwechsel · Gesichtsführung · A4-Druckbogen', footer_by:'Ein Produkt von' },
-  fr_FR:{ page_title:"pomiai Créateur de photo d'identité", sec_title:"Créateur de photo d'identité",
+  fr_FR:{"sec_note": "Enregistrement gratuit, sans filigrane. Votre photo ne quitte pas cet appareil.",  page_title:"pomiai Créateur de photo d'identité", sec_title:"Créateur de photo d'identité",
     sec_sub:"Formats automatiques pour la Corée·les États-Unis·l'UE·le Japon·le Royaume-Uni et plus · changement d'arrière-plan · repère du visage · planche d'impression A4", footer_by:'Un produit de' },
-  nl_NL:{ page_title:'pomiai Pasfoto Maker', sec_title:'Pasfoto Maker',
+  nl_NL:{"sec_note": "Gratis opslaan, geen watermerk. Je foto verlaat dit apparaat niet.",  page_title:'pomiai Pasfoto Maker', sec_title:'Pasfoto Maker',
     sec_sub:'Automatische specificaties voor Korea·VS·EU·Japan·VK en meer · achtergrond wisselen · gezichtsgids · A4-afdrukvel', footer_by:'Een product van' },
-  sv_SE:{ page_title:'pomiai Passfotoskapare', sec_title:'Passfotoskapare',
+  sv_SE:{"sec_note": "Gratis att spara, ingen vattenstämpel. Ditt foto lämnar inte den här enheten.",  page_title:'pomiai Passfotoskapare', sec_title:'Passfotoskapare',
     sec_sub:'Automatiska specifikationer för Korea·USA·EU·Japan·Storbritannien med flera · bakgrundsbyte · ansiktsguide · A4-utskriftsark', footer_by:'En produkt från' },
-  nn_NO:{ page_title:'pomiai Passfotoskapar', sec_title:'Passfotoskapar',
+  nn_NO:{"sec_note": "Gratis å lagre, utan vassmerke. Biletet ditt forlèt ikkje denne eininga.",  page_title:'pomiai Passfotoskapar', sec_title:'Passfotoskapar',
     sec_sub:'Automatiske spesifikasjonar for Korea·USA·EU·Japan·Storbritannia med fleire · bakgrunnsbyte · ansiktsguide · A4-utskriftsark', footer_by:'Eit produkt frå' },
-  da_DK:{ page_title:'pomiai Pasfoto-generator', sec_title:'Pasfoto-generator',
+  da_DK:{"sec_note": "Gratis at gemme, intet vandmærke. Dit foto forlader ikke denne enhed.",  page_title:'pomiai Pasfoto-generator', sec_title:'Pasfoto-generator',
     sec_sub:'Automatiske specifikationer for Korea·USA·EU·Japan·Storbritannien med flere · baggrundsskift · ansigtsguide · A4-udskriftsark', footer_by:'Et produkt fra' },
-  ar:{ page_title:'صانع صور جواز السفر من pomiai', sec_title:'صانع صور جواز السفر',
+  ar:{"sec_note": "الحفظ مجاني وبلا علامة مائية. صورتك لا تغادر هذا الجهاز.",  page_title:'صانع صور جواز السفر من pomiai', sec_title:'صانع صور جواز السفر',
     sec_sub:'مواصفات تلقائية لكوريا والولايات المتحدة والاتحاد الأوروبي واليابان والمملكة المتحدة وغيرها · تغيير الخلفية · دليل الوجه · ورقة طباعة A4', footer_by:'منتج من' }
 };
 (function(){
   const params = new URLSearchParams(location.search);
   const urlLang = params.get('lang');
-  const browserLang = (navigator.language||'ko').slice(0,2);
-  const LANG = (urlLang && I18N[urlLang]) ? urlLang : (I18N[browserLang] ? browserLang : 'ko');
+  /* 2026.12.27: 독일어·중국어 같은 말의 이용자에게 한국어가 나오던 것을 고침. 없는 말은 영어로 */
+  const browserLang = (l => l === 'zh' ? (/tw|hk|mo|hant/i.test(navigator.language) ? 'zh_TW' : 'zh_CN') : ({ de: 'de_DE', fr: 'fr_FR', nl: 'nl_NL', sv: 'sv_SE', nn: 'nn_NO', nb: 'nn_NO', no: 'nn_NO', da: 'da_DK' })[l] || l)((navigator.language || 'ko').slice(0, 2).toLowerCase());
+  const LANG = (urlLang && I18N[urlLang]) ? urlLang : (I18N[browserLang] ? browserLang : 'en');
   window._LANG=LANG; window._T=I18N[LANG];
   document.getElementById('html-root').lang = LANG;
   document.getElementById('html-root').setAttribute('dir', LANG === 'ar' ? 'rtl' : 'ltr');

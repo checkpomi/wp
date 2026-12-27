@@ -587,9 +587,10 @@ const I18N = {
 (function(){
   const lparams = new URLSearchParams(location.search);
   const urlLang = lparams.get('lang');
-  const browserLang = (navigator.language || 'ko').slice(0, 2);
+  /* 2026.12.27: 독일어·중국어 같은 말의 이용자에게 한국어가 나오던 것을 고침. 없는 말은 영어로 */
+  const browserLang = (l => l === 'zh' ? (/tw|hk|mo|hant/i.test(navigator.language) ? 'zh_TW' : 'zh_CN') : ({ de: 'de_DE', fr: 'fr_FR', nl: 'nl_NL', sv: 'sv_SE', nn: 'nn_NO', nb: 'nn_NO', no: 'nn_NO', da: 'da_DK' })[l] || l)((navigator.language || 'ko').slice(0, 2).toLowerCase());
   const LANG = (urlLang && I18N[urlLang]) ? urlLang
-             : (I18N[browserLang]         ? browserLang : 'ko');
+             : (I18N[browserLang]         ? browserLang : 'en');
   window._LANG = LANG;
   window._T    = I18N[LANG];
   document.getElementById('html-root').lang = LANG;

@@ -659,7 +659,7 @@ const unitLabelI18nKey = { '에이커':'unit_acre','평':'unit_pyeong' };
   const browserKey = normalizeLang(navigator.language || 'ko');
   const LANG = (urlLang && I18N[urlLang]) ? urlLang
              : (I18N[urlKey] ? urlKey
-             : (I18N[browserKey] ? browserKey : 'ko'));
+             : (I18N[browserKey] ? browserKey : 'en'));
   window._LANG = LANG;
   window._T    = I18N[LANG];
   document.getElementById('html-root').lang = LANG;
