@@ -2,12 +2,13 @@
 <html lang="ko" id="html-root">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <!--
 ===================================================
 pomiai_passport.html — 버전 로그
 ===================================================
 현재 버전: 2026.12.27 | 최종 수정: 2026.12.27
+2026.12.27: 글자를 13px 이상으로 키우고 흐린 글씨를 진하게, 휴대폰에서 두 손가락 확대를 허용, 입력 칸 이름표 연결
 변경 내역: 2026.12.27 미리보기에 사진이 거의 보이지 않던 오류와 저장할 때 사진이
 가로나 세로로 늘어나던 오류 수정 (미리보기와 저장이 같은 계산을 쓰도록 통일)
 · 컴퓨터로 고친 사진을 받지 않는 나라를 고르면 경고와 공식 안내 링크 표시(12개 언어),
@@ -34,7 +35,7 @@ pomiai_passport.html — 버전 로그
   --go:#d4924a;--go2:#f0b060;--go3:rgba(212,146,74,.12);
   --te:#28c4a0;--te2:#4eddb8;--te3:rgba(40,196,160,.12);
   --re:#e05555;--re3:rgba(224,85,85,.12);
-  --tx:#eeeaf8;--tx2:#8e8aac;--tx3:#52506a;--tx4:#2c2a3c;
+  --tx:#eeeaf8;--tx2:#b7b3cd;--tx3:#9591b0;--tx4:#2c2a3c;
   --sh:0 4px 24px rgba(0,0,0,.5);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -49,7 +50,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .card{background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:22px;margin-bottom:14px;box-shadow:var(--sh)}
 .card-title{font-size:13px;font-weight:600;color:var(--tx2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px}
 .card-title::before{content:'';width:3px;height:13px;background:linear-gradient(var(--ac2),var(--te));border-radius:2px}
-.fl{font-size:10px;color:var(--tx3);font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:5px;display:block}
+.fl{font-size:13px;color:var(--tx3);font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:5px;display:block}
 .fi,.fs{background:var(--s3);border:1px solid var(--bd2);color:var(--tx);border-radius:10px;padding:10px 13px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;transition:.15s;width:100%;-webkit-appearance:none}
 .fi:focus,.fs:focus{border-color:var(--ac)}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -61,11 +62,11 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .btn.go{background:linear-gradient(135deg,var(--te),#1a8c72);box-shadow:0 4px 16px rgba(40,196,160,.22)}
 .btn.outline{background:transparent;border:1px solid var(--bd2);color:var(--tx2);box-shadow:none}
 .btn.outline:hover{border-color:var(--ac);color:var(--ac2);filter:none;transform:none;background:var(--ac4)}
-.btn.sm{padding:8px 14px;font-size:12px;border-radius:8px}
+.btn.sm{padding:8px 14px;font-size:13px;border-radius:8px}
 input[type="range"]{-webkit-appearance:none;height:4px;background:var(--bd2);border-radius:2px;outline:none;cursor:pointer;width:100%}
 input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ac2);cursor:pointer}
 .sr-row{display:flex;align-items:center;gap:10px}
-.sr-val{font-size:12px;color:var(--ac2);font-family:'DM Mono',monospace;min-width:38px;text-align:right}
+.sr-val{font-size:13px;color:var(--ac2);font-family:'DM Mono',monospace;min-width:38px;text-align:right}
 
 /* 국가 규격 */
 .country-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:7px;margin-bottom:14px}
@@ -73,8 +74,8 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
 .cty:hover{border-color:var(--bd3)}
 .cty.on{border-color:var(--ac);background:var(--ac3)}
 .cty-flag{font-size:22px;display:block;margin-bottom:4px}
-.cty-name{font-size:11px;font-weight:600;color:var(--tx2)}
-.cty-size{font-size:10px;color:var(--tx3);font-family:'DM Mono',monospace}
+.cty-name{font-size:13px;font-weight:600;color:var(--tx2)}
+.cty-size{font-size:13px;color:var(--tx3);font-family:'DM Mono',monospace}
 
 /* 캔버스 영역 */
 #workspace{display:flex;gap:20px;flex-wrap:wrap;margin-top:16px}
@@ -84,7 +85,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
 #face-guide{position:absolute;top:0;left:0;pointer-events:none}
 .controls-side{flex:1;min-width:200px;display:flex;flex-direction:column;gap:10px}
 .ctrl-group{background:var(--s2);border:1px solid var(--bd2);border-radius:12px;padding:14px}
-.ctrl-label{font-size:11px;color:var(--tx2);font-weight:600;margin-bottom:8px}
+.ctrl-label{font-size:13px;color:var(--tx2);font-weight:600;margin-bottom:8px}
 
 /* 프리셋 시트 */
 #sheet-preview{margin-top:14px;text-align:center;display:none}
@@ -96,7 +97,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
 .bgsw.on{border-color:var(--ac2);transform:scale(1.1)}
 .bgsw:hover{transform:scale(1.05)}
 
-#toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--s3);border:1px solid var(--bd2);color:var(--te2);border-radius:20px;padding:8px 18px;font-size:12px;opacity:0;transition:.22s;pointer-events:none;z-index:999;white-space:nowrap;box-shadow:var(--sh)}
+#toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--s3);border:1px solid var(--bd2);color:var(--te2);border-radius:20px;padding:8px 18px;font-size:13px;opacity:0;transition:.22s;pointer-events:none;z-index:999;white-space:nowrap;box-shadow:var(--sh)}
 #toast.show{opacity:1}
 @media(max-width:600px){
   #app{padding:16px 12px 60px}
@@ -104,10 +105,13 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
   .country-grid{grid-template-columns:repeat(3,1fr)}
   #workspace{flex-direction:column}
 }
-.langbtn{background:var(--s3);border:1px solid var(--bd2);color:var(--tx3);font-size:10px;font-weight:700;padding:4px 8px;border-radius:7px;cursor:pointer}
-#lang-switch{background:var(--s3);border:1px solid var(--bd2);color:var(--tx3);font-size:10px;font-weight:700;padding:4px 6px;border-radius:7px;cursor:pointer;max-width:120px}
+.langbtn{background:var(--s3);border:1px solid var(--bd2);color:var(--tx3);font-size:13px;font-weight:700;padding:4px 8px;border-radius:7px;cursor:pointer}
+#lang-switch{background:var(--s3);border:1px solid var(--bd2);color:var(--tx3);font-size:13px;font-weight:700;padding:4px 6px;border-radius:7px;cursor:pointer;max-width:120px}
 .pomiai-brand-footer{max-width:640px;margin:16px auto 4px;padding:14px;border-radius:12px;background:var(--s1);border:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.pomiai-brand-footer a{font-size:11px;font-weight:700;color:var(--tx2);text-decoration:none;padding:6px 10px;border-radius:8px;background:var(--s2);border:1px solid var(--bd2);margin-left:6px}
+.pomiai-brand-footer a{font-size:13px;font-weight:700;color:var(--tx2);text-decoration:none;padding:6px 10px;border-radius:8px;background:var(--s2);border:1px solid var(--bd2);margin-left:6px}
+/* 읽기 편하게 (2026.12.27): 휴대폰에서 입력 칸을 누를 때 화면이 저절로 커지지 않게 16px, 키보드로 옮길 때 테두리 표시 */
+@media(pointer:coarse){input:not([type=range]):not([type=color]),select,textarea{font-size:16px!important}}
+:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -152,7 +156,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
   <div id="upload-zone" style="border:2px dashed var(--bd2);border-radius:14px;padding:36px;text-align:center;cursor:pointer;transition:.2s;margin-bottom:16px" onclick="$('photo-fi').click()">
     <div style="font-size:38px;margin-bottom:10px;opacity:.5">📷</div>
     <div style="font-size:15px;font-weight:600;margin-bottom:6px">사진을 드래그하거나 클릭해서 업로드</div>
-    <div style="font-size:12px;color:var(--tx3)">JPG · PNG · HEIC · WebP</div>
+    <div style="font-size:13px;color:var(--tx3)">JPG · PNG · HEIC · WebP</div>
     <button class="btn sm" style="margin-top:12px" onclick="event.stopPropagation();$('photo-fi').click()">사진 선택</button>
   </div>
   <input type="file" id="photo-fi" accept="image/*" style="display:none">
@@ -175,8 +179,8 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
         <div class="ctrl-label">배경색</div>
         <div class="bg-swatches" id="bg-swatches"></div>
         <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
-          <input type="color" id="bg-custom" value="#ffffff" style="width:32px;height:32px;border:1px solid var(--bd2);border-radius:7px;padding:2px;background:var(--s3);cursor:pointer;-webkit-appearance:none" onchange="setBgColor(this.value)">
-          <span style="font-size:11px;color:var(--tx3)">직접 선택</span>
+          <input type="color" id="bg-custom" aria-label="배경색 직접 고르기" value="#ffffff" style="width:32px;height:32px;border:1px solid var(--bd2);border-radius:7px;padding:2px;background:var(--s3);cursor:pointer;-webkit-appearance:none" onchange="setBgColor(this.value)">
+          <span style="font-size:13px;color:var(--tx3)">직접 선택</span>
         </div>
       </div>
       <!-- 조정 -->
@@ -226,13 +230,13 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
     <button class="btn" onclick="makeSheet()">🖨 A4 인쇄 시트 만들기</button>
   </div>
   <div id="sheet-preview">
-    <div style="font-size:12px;color:var(--tx3);margin-bottom:8px">A4 인쇄 시트 (6장) — 클릭하면 다운로드</div>
+    <div style="font-size:13px;color:var(--tx3);margin-bottom:8px">A4 인쇄 시트 (6장) — 클릭하면 다운로드</div>
     <canvas id="sheet-canvas" onclick="dlSheet()"></canvas>
   </div>
 </div>
 
 <div class="pomiai-brand-footer">
-  <div style="font-size:13px;font-weight:700;color:var(--tx)"><span style="color:var(--tx3);font-weight:600;font-size:11px" data-i18n="footer_by">Product by</span> pomiai</div>
+  <div style="font-size:13px;font-weight:700;color:var(--tx)"><span style="color:var(--tx3);font-weight:600;font-size:13px" data-i18n="footer_by">Product by</span> pomiai</div>
   <div>
     <a href="https://checkpomi.com" target="_blank" rel="noopener">🌐 checkpomi.com</a>
     <a href="https://www.youtube.com/@pomiai_official" target="_blank" rel="noopener">▶ YouTube</a>
@@ -243,7 +247,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
 <div class="card">
   <div class="card-title">주요국 여권 사진 규격</div>
   <div style="overflow-x:auto">
-    <table style="width:100%;border-collapse:collapse;font-size:12px">
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
       <thead><tr style="border-bottom:1px solid var(--bd2)">
         <th style="text-align:left;padding:8px;color:var(--tx3)">국가</th>
         <th style="padding:8px;color:var(--tx3)">크기</th>
@@ -583,6 +587,25 @@ langSwitchEl.addEventListener('change', ()=>{
     applyI18n();
     try{ const url = new URL(location.href); url.searchParams.set('lang', lang); history.replaceState(null,'',url); }catch(e){}
 });
+</script>
+<script>
+/* 읽기 편하게 (2026.12.27): 이름 없는 입력 칸에 가까운 이름표를 잇고, 누르는 칸을 키보드로도 쓰게 한다 */
+(() => {
+  let n = 0;
+  const NAME = '.fl,.cl,label,.sr-label,.fx-label,.conv-label';
+  for (const e of document.querySelectorAll('input:not([type=hidden]):not([type=file]),select,textarea')) {
+    if (e.labels && e.labels.length || e.getAttribute('aria-label') || e.getAttribute('aria-labelledby')) continue;
+    if (e.id === 'lang-switch') { e.setAttribute('aria-label', 'Language'); continue; }
+    let t = null;
+    for (let b = e, i = 0; b && b !== document.body && i < 3 && !t; b = b.parentElement, i++) {
+      for (let p = b.previousElementSibling; p && !t; p = p.previousElementSibling) t = p.matches(NAME) ? p : null;
+      if (!t && b.nextElementSibling && b.nextElementSibling.matches('label')) t = b.nextElementSibling;
+    }
+    if (t) { t.id = t.id || 'nm' + ++n; e.setAttribute('aria-labelledby', t.id); }
+  }
+  for (const e of document.querySelectorAll('.htab,.tab,.ctry,.ttab')) if (!/^(BUTTON|A)$/.test(e.tagName)) { e.setAttribute('role', 'button'); e.tabIndex = 0; }
+  document.addEventListener('keydown', k => { const e = k.target; if ((k.key === 'Enter' || k.key === ' ') && e.getAttribute && e.getAttribute('role') === 'button' && e.tagName !== 'BUTTON') { k.preventDefault(); e.click(); } });
+})();
 </script>
 </body>
 </html>

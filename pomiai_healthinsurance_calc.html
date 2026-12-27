@@ -2,8 +2,10 @@
 <!--
 ====================================================================
 pomiai 건강보험료 계산기 (pomiai_healthinsurance_calc.html)
-현재 버전: v2026.12.26
-최종 수정일: 2026-12-26
+현재 버전: v2026.12.27
+최종 수정일: 2026-12-27
+변경 내용: 글자를 13px 이상으로 키우고 흐린 글씨를 진하게, 휴대폰에서 두 손가락 확대를 허용, 입력 칸 이름표 연결, 휴대폰에서 가려지던 직장가입자 탭이 보이게 함
+이전 버전: v2026.12.26
 변경 내용: 직장가입자 하한액 계산 오류 수정 — 하한 20,160원은 본인+회사 합계 기준인데
            두 배(40,320원)로 적용되던 것을 바로잡음 (보건복지부고시 제2025-222호)
 캐시 버스팅: iframe/script 태그에 ?v=2026.12.26 파라미터 사용 권장
@@ -26,7 +28,7 @@ pomiai 건강보험료 계산기 (pomiai_healthinsurance_calc.html)
 <html lang="ko" id="html-root">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title id="page-title">pomiai 건강보험료 계산기</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
@@ -37,7 +39,7 @@ pomiai 건강보험료 계산기 (pomiai_healthinsurance_calc.html)
   --go:#c9963a;--go2:#e8b84b;--go3:rgba(201,150,58,.12);
   --te:#28c4a0;--te2:#4eddb8;--te3:rgba(40,196,160,.12);
   --re:#e05555;--re2:#ff9090;--re3:rgba(224,85,85,.12);
-  --tx:#eeeaf8;--tx2:#8e8aac;--tx3:#52506a;--tx4:#2c2a3c;
+  --tx:#eeeaf8;--tx2:#b7b3cd;--tx3:#9591b0;--tx4:#2c2a3c;
   --sh:0 4px 24px rgba(0,0,0,.5);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -48,10 +50,10 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .h-sep{width:1px;height:20px;background:var(--bd2);flex-shrink:0}
 #htabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
 #htabs::-webkit-scrollbar{display:none}
-.htab{padding:8px 14px;font-size:12px;font-weight:500;color:var(--tx3);cursor:pointer;border-radius:8px;transition:.15s;white-space:nowrap;flex-shrink:0}
+.htab{padding:8px 14px;font-size:13px;font-weight:500;color:var(--tx3);cursor:pointer;border-radius:8px;transition:.15s;white-space:nowrap;flex-shrink:0}
 .htab:hover{color:var(--tx2);background:var(--s3)}
 .htab.on{color:var(--ac2);background:var(--ac3)}
-#lang-switch{margin-left:auto;background:var(--s2);border:1px solid var(--bd2);color:var(--tx2);font-size:11px;font-weight:600;padding:6px 8px;border-radius:7px;cursor:pointer;font-family:'DM Sans',sans-serif;max-width:120px;flex-shrink:0}
+#lang-switch{margin-left:auto;background:var(--s2);border:1px solid var(--bd2);color:var(--tx2);font-size:13px;font-weight:600;padding:6px 8px;border-radius:7px;cursor:pointer;font-family:'DM Sans',sans-serif;max-width:120px;flex-shrink:0}
 #lang-switch:focus{border-color:var(--ac);color:var(--ac2)}
 
 /* ===== RTL (ar) ===== */
@@ -64,36 +66,42 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .sec{display:none}.sec.on{display:block;animation:fi .2s ease}
 @keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .sec-title{font-size:19px;font-weight:700;margin-bottom:5px}
-.sec-sub{font-size:12.5px;color:var(--tx2);margin-bottom:18px;line-height:1.6}
+.sec-sub{font-size:13px;color:var(--tx2);margin-bottom:18px;line-height:1.6}
 .card{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:var(--sh)}
-.card-title{font-size:12px;font-weight:700;color:var(--tx2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.card-title{font-size:13px;font-weight:700;color:var(--tx2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
 .card-title::before{content:'';width:3px;height:12px;background:linear-gradient(var(--ac2),var(--te));border-radius:2px}
-.fl{font-size:10px;color:var(--tx3);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;display:block}
+.fl{font-size:13px;color:var(--tx3);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;display:block}
 .fi{background:var(--s3);border:1px solid var(--bd2);color:var(--tx);border-radius:10px;padding:10px 12px;font-size:14px;font-family:'DM Mono',monospace;outline:none;transition:.15s;width:100%}
 .fi:focus{border-color:var(--ac)}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .fld{margin-bottom:12px}
-.hint{font-size:11px;color:var(--tx3);margin-top:4px;line-height:1.5}
+.hint{font-size:13px;color:var(--tx3);margin-top:4px;line-height:1.5}
 .btn{background:linear-gradient(135deg,var(--ac),#4a38c0);border:none;color:#fff;border-radius:11px;padding:13px 20px;font-size:14px;font-weight:700;cursor:pointer;transition:.2s;font-family:'DM Sans',sans-serif;box-shadow:0 4px 16px rgba(108,92,232,.28);width:100%}
 .btn:hover{filter:brightness(1.08)}
 .res-box{background:var(--s2);border:1px solid var(--bd2);border-radius:14px;padding:18px;margin-top:14px;display:none}
 .res-box.show{display:block;animation:fi .25s ease}
 .res-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--bd)}
 .res-row:last-child{border-bottom:none}
-.res-label{font-size:12.5px;color:var(--tx2)}
+.res-label{font-size:13px;color:var(--tx2)}
 .res-val{font-size:14.5px;font-weight:600;font-family:'DM Mono',monospace;color:var(--te2)}
 .res-total{background:var(--ac3);border:1px solid var(--ac);border-radius:12px;padding:14px 16px;margin-top:10px;display:flex;justify-content:space-between;align-items:center}
 .res-total .res-label{color:var(--ac2);font-weight:700;font-size:13px}
 .res-total .res-val{color:#fff;font-size:20px}
-.disclaimer{background:var(--go3);border:1px solid var(--go);border-radius:12px;padding:14px 16px;font-size:11.5px;color:var(--tx2);line-height:1.7;margin-top:14px}
+.disclaimer{background:var(--go3);border:1px solid var(--go);border-radius:12px;padding:14px 16px;font-size:13px;color:var(--tx2);line-height:1.7;margin-top:14px}
 .disclaimer b{color:var(--go2)}
 .disclaimer a{color:var(--ac2)}
-#toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--s3);border:1px solid var(--bd2);color:var(--te2);border-radius:20px;padding:8px 18px;font-size:12px;opacity:0;transition:.22s;pointer-events:none;z-index:999;white-space:nowrap;box-shadow:var(--sh)}
+#toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--s3);border:1px solid var(--bd2);color:var(--te2);border-radius:20px;padding:8px 18px;font-size:13px;opacity:0;transition:.22s;pointer-events:none;z-index:999;white-space:nowrap;box-shadow:var(--sh)}
 #toast.show{opacity:1}
-.brand-footer{max-width:760px;margin:0 auto;padding:0 16px 30px;text-align:center;font-size:11px;color:var(--tx3)}
+.brand-footer{max-width:760px;margin:0 auto;padding:0 16px 30px;text-align:center;font-size:13px;color:var(--tx3)}
 .brand-footer a{color:var(--ac2);text-decoration:none;margin:0 6px}
 @media(max-width:520px){.g2{grid-template-columns:1fr}#app{padding:16px 12px 60px}.res-total .res-val{font-size:17px}}
 [dir="rtl"] .res-row,[dir="rtl"] .res-total{flex-direction:row-reverse}
+/* 읽기 편하게 (2026.12.27): 휴대폰에서 입력 칸을 누를 때 화면이 저절로 커지지 않게 16px, 키보드로 옮길 때 테두리 표시 */
+@media(pointer:coarse){input:not([type=range]):not([type=color]),select,textarea{font-size:16px!important}}
+:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+.fl{overflow-wrap:anywhere}
+/* 휴대폰: 지역·직장 탭을 둘째 줄에 나란히 */
+@media(max-width:520px){#header{height:auto;padding:8px 14px}.h-sep{display:none}#htabs{order:9;flex:1 0 100%}.htab{flex:1;text-align:center;padding:11px 8px;font-size:15px}#lang-switch{min-height:40px}}
 </style>
 </head>
 <body>
@@ -784,6 +792,25 @@ function calcJob(){
   document.getElementById('j-r-total').textContent = fmt(totalMine);
   document.getElementById('j-result').classList.add('show');
 }
+</script>
+<script>
+/* 읽기 편하게 (2026.12.27): 이름 없는 입력 칸에 가까운 이름표를 잇고, 누르는 칸을 키보드로도 쓰게 한다 */
+(() => {
+  let n = 0;
+  const NAME = '.fl,.cl,label,.sr-label,.fx-label,.conv-label';
+  for (const e of document.querySelectorAll('input:not([type=hidden]):not([type=file]),select,textarea')) {
+    if (e.labels && e.labels.length || e.getAttribute('aria-label') || e.getAttribute('aria-labelledby')) continue;
+    if (e.id === 'lang-switch') { e.setAttribute('aria-label', 'Language'); continue; }
+    let t = null;
+    for (let b = e, i = 0; b && b !== document.body && i < 3 && !t; b = b.parentElement, i++) {
+      for (let p = b.previousElementSibling; p && !t; p = p.previousElementSibling) t = p.matches(NAME) ? p : null;
+      if (!t && b.nextElementSibling && b.nextElementSibling.matches('label')) t = b.nextElementSibling;
+    }
+    if (t) { t.id = t.id || 'nm' + ++n; e.setAttribute('aria-labelledby', t.id); }
+  }
+  for (const e of document.querySelectorAll('.htab,.tab,.ctry,.ttab')) if (!/^(BUTTON|A)$/.test(e.tagName)) { e.setAttribute('role', 'button'); e.tabIndex = 0; }
+  document.addEventListener('keydown', k => { const e = k.target; if ((k.key === 'Enter' || k.key === ' ') && e.getAttribute && e.getAttribute('role') === 'button' && e.tagName !== 'BUTTON') { k.preventDefault(); e.click(); } });
+})();
 </script>
 </body>
 </html>
