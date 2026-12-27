@@ -932,6 +932,9 @@ ${OUTPUT_LANG_DIRECTIVE[l]||OUTPUT_LANG_DIRECTIVE.ko}
       })
     });
 
+    /* 연결을 거절당하면 빈 칸 대신 안내를 보여 줌 */
+    if(!res.ok)throw new Error('HTTP '+res.status);
+
     /* 스트리밍 처리 — 텍스트가 실시간으로 표시됨 */
     const reader=res.body.getReader();
     const decoder=new TextDecoder();
