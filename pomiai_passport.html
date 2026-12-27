@@ -10,6 +10,8 @@ pomiai_passport.html — 버전 로그
 현재 버전: 2026.12.27 | 최종 수정: 2026.12.27
 변경 내역: 2026.12.27 미리보기에 사진이 거의 보이지 않던 오류와 저장할 때 사진이
 가로나 세로로 늘어나던 오류 수정 (미리보기와 저장이 같은 계산을 쓰도록 통일)
+· 컴퓨터로 고친 사진을 받지 않는 나라를 고르면 경고와 공식 안내 링크 표시(12개 언어),
+인도 규격을 2025-09-01부터의 기준(630×810픽셀, 얼굴 80~85%)으로 수정, 배경 설명 보정
 ---------------------------------------------------
 현재 버전: 2026.08.16 | 최종 수정: 2026.08.16
 변경 내역: 2026.08.16 ?country= URL 파라미터 딥링크 지원 추가 — 국가별 SEO
@@ -140,6 +142,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
   </div>
   <!-- 현재 규격 정보 -->
   <div id="spec-info" style="background:var(--s2);border:1px solid var(--bd2);border-radius:10px;padding:12px;margin-top:12px;font-size:13px;color:var(--tx2)"></div>
+  <div id="edit-warn" role="note" style="background:var(--go3);border:1px solid var(--go);border-radius:10px;padding:12px;margin-top:10px;font-size:13px;line-height:1.6;color:var(--tx)"></div>
 </div>
 
 <!-- 사진 업로드 + 편집 -->
@@ -264,16 +267,44 @@ const COUNTRIES=[
   {id:'kr', flag:'🇰🇷', name:'한국', w:35, h:45, faceMin:71, faceMax:80, bg:'white', dpi:300, note:'흰색 배경, 무배경'},
   {id:'us', flag:'🇺🇸', name:'미국', w:51, h:51, faceMin:50, faceMax:69, bg:'white', dpi:300, note:'흰색/연회색 배경'},
   {id:'eu', flag:'🇪🇺', name:'EU/쉥겐', w:35, h:45, faceMin:70, faceMax:80, bg:'white', dpi:300, note:'흰색~연회색'},
-  {id:'jp', flag:'🇯🇵', name:'일본', w:35, h:45, faceMin:71, faceMax:80, bg:'white', dpi:300, note:'흰색 배경'},
-  {id:'gb', flag:'🇬🇧', name:'영국', w:35, h:45, faceMin:64, faceMax:76, bg:'cream', dpi:300, note:'밝은 회색/크림'},
+  {id:'jp', flag:'🇯🇵', name:'일본', w:35, h:45, faceMin:71, faceMax:80, bg:'white', dpi:300, note:'흰색 권장, 연한 파랑도 가능'},
+  {id:'gb', flag:'🇬🇧', name:'영국', w:35, h:45, faceMin:64, faceMax:76, bg:'cream', dpi:300, note:'밝은 단색 배경'},
   {id:'cn', flag:'🇨🇳', name:'중국', w:33, h:48, faceMin:58, faceMax:69, bg:'white', dpi:300, note:'흰색 배경'},
-  {id:'ca', flag:'🇨🇦', name:'캐나다', w:50, h:70, faceMin:44, faceMax:51, bg:'white', dpi:300, note:'흰색 배경'},
-  {id:'au', flag:'🇦🇺', name:'호주', w:35, h:45, faceMin:70, faceMax:80, bg:'white', dpi:300, note:'흰색/연색'},
+  {id:'ca', flag:'🇨🇦', name:'캐나다', w:50, h:70, faceMin:44, faceMax:51, bg:'white', dpi:300, note:'흰색/밝은 단색. 사진관 촬영만 인정, 집에서 인쇄한 사진은 안 됨'},
+  {id:'au', flag:'🇦🇺', name:'호주', w:35, h:45, faceMin:70, faceMax:80, bg:'white', dpi:300, note:'흰색/연회색 배경'},
   {id:'sg', flag:'🇸🇬', name:'싱가포르', w:35, h:45, faceMin:60, faceMax:80, bg:'white', dpi:300, note:'흰색 배경'},
   {id:'th', flag:'🇹🇭', name:'태국', w:35, h:45, faceMin:60, faceMax:75, bg:'white', dpi:300, note:'흰색 배경'},
-  {id:'in', flag:'🇮🇳', name:'인도', w:51, h:51, faceMin:70, faceMax:80, bg:'white', dpi:300, note:'흰색 배경'},
+  {id:'in', flag:'🇮🇳', name:'인도', w:35, h:45, faceMin:80, faceMax:85, bg:'white', dpi:300, note:'여권 온라인 기준 630×810픽셀(비율 35:45). 비자·OCI는 다를 수 있음'},
   {id:'custom', flag:'⚙️', name:'직접입력', w:35, h:45, faceMin:65, faceMax:80, bg:'white', dpi:300, note:''},
 ];
+/* 컴퓨터로 고친 사진을 받지 않는다고 공식 안내한 나라와 그 주소 (2026-12-27 확인) */
+const NO_EDIT={
+  kr:'https://paju.go.kr/resources/download/%EC%97%AC%EA%B6%8C%EB%AF%BC%EC%9B%90_%EC%97%AC%EA%B6%8C%EC%82%AC%EC%A7%84%EA%B7%9C%EA%B2%A9%EC%95%88%EB%82%B4.pdf',
+  us:'https://travel.state.gov/content/travel/en/passports/how-apply/photos.html',
+  jp:'https://www.mofa.go.jp/mofaj/files/100171389.pdf',
+  gb:'https://www.gov.uk/photos-for-passports',
+  ca:'https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html',
+  au:'https://www.passports.gov.au/passport-photos',
+  in:'https://www.cgitoronto.gov.in/news_detail/?newsid=180'
+};
+const WARN={
+  ko:['이 나라는 컴퓨터로 고친 사진을 받지 않습니다. 배경색, 밝기, 대비, 채도는 바꾸지 말고, 밝은 단색 벽 앞에서 찍은 사진을 자르고 크기를 맞추는 데만 쓰세요.','제출하기 전에 신청 기관의 공식 사진 규정을 확인하세요. 고친 사진은 거절될 수 있습니다.','공식 안내'],
+  en:['This country does not accept photos altered by software. Leave background color, brightness, contrast and saturation unchanged. Take the photo against a plain light wall and use this tool only to crop and size it.','Check the official photo rules of the issuing authority before you submit. Altered photos may be rejected.','Official rules'],
+  ja:['この国では、加工した写真は受け付けられません。背景色・明るさ・コントラスト・彩度は変えず、明るい無地の壁の前で撮った写真の切り抜きとサイズ合わせだけに使ってください。','提出前に、申請先の公式な写真規格を確認してください。加工した写真は受け付けられないことがあります。','公式案内'],
+  zh_CN:['该国不接受经软件修改的照片。请勿更改背景颜色、亮度、对比度和饱和度。请在浅色纯色墙前拍摄，仅用本工具裁剪和调整尺寸。','提交前请查看受理机构的官方照片要求。修改过的照片可能会被拒绝。','官方说明'],
+  zh_TW:['該國不接受經軟體修改的照片。請勿更改背景顏色、亮度、對比和飽和度。請在淺色素面牆前拍攝，僅用本工具裁切和調整尺寸。','提交前請查看受理機關的官方照片規定。修改過的照片可能會被退件。','官方說明'],
+  de_DE:['Dieses Land akzeptiert keine digital veränderten Fotos. Lassen Sie Hintergrundfarbe, Helligkeit, Kontrast und Sättigung unverändert. Fotografieren Sie vor einer hellen, einfarbigen Wand und nutzen Sie dieses Tool nur zum Zuschneiden und Anpassen der Größe.','Prüfen Sie vor dem Einreichen die offiziellen Fotovorgaben der zuständigen Behörde. Veränderte Fotos können abgelehnt werden.','Offizielle Vorgaben'],
+  fr_FR:["Ce pays n'accepte pas les photos modifiées par logiciel. Ne changez ni la couleur du fond, ni la luminosité, ni le contraste, ni la saturation. Prenez la photo devant un mur clair et uni, et utilisez cet outil uniquement pour recadrer et ajuster la taille.","Vérifiez les règles officielles de l'autorité compétente avant l'envoi. Les photos modifiées peuvent être refusées.",'Règles officielles'],
+  nl_NL:["Dit land accepteert geen foto's die met software zijn bewerkt. Laat achtergrondkleur, helderheid, contrast en verzadiging ongewijzigd. Maak de foto voor een lichte, effen muur en gebruik deze tool alleen om bij te snijden en het formaat aan te passen.","Controleer vóór het indienen de officiële fotoregels van de instantie. Bewerkte foto's kunnen worden geweigerd.",'Officiële regels'],
+  sv_SE:['Det här landet godtar inte foton som har ändrats med programvara. Ändra inte bakgrundsfärg, ljusstyrka, kontrast eller mättnad. Ta fotot mot en ljus, enfärgad vägg och använd verktyget bara för att beskära och anpassa storleken.','Kontrollera myndighetens officiella fotoregler innan du lämnar in. Ändrade foton kan nekas.','Officiella regler'],
+  nn_NO:['Dette landet godtek ikkje bilete som er endra med programvare. Ikkje endre bakgrunnsfarge, lysstyrke, kontrast eller metting. Ta biletet framfor ein lys, einsfarga vegg, og bruk verktøyet berre til å skjere til og tilpasse storleiken.','Sjekk dei offisielle fotoreglane hos styresmakta før du leverer. Endra bilete kan bli avviste.','Offisielle reglar'],
+  da_DK:['Dette land accepterer ikke fotos, der er ændret med software. Lad baggrundsfarve, lysstyrke, kontrast og mætning være uændret. Tag billedet foran en lys, ensfarvet væg, og brug kun værktøjet til at beskære og tilpasse størrelsen.','Tjek myndighedens officielle fotoregler, før du indsender. Ændrede fotos kan blive afvist.','Officielle regler'],
+  ar:['لا يقبل هذا البلد الصور المعدّلة بالبرامج. لا تغيّر لون الخلفية أو السطوع أو التباين أو التشبع. التقط الصورة أمام جدار فاتح بلون واحد، واستخدم هذه الأداة للقص وضبط الحجم فقط.','راجع قواعد الصور الرسمية لدى الجهة المختصة قبل التقديم. قد تُرفض الصور المعدّلة.','القواعد الرسمية']
+};
+function updateWarn(){
+  const t=WARN[window._LANG]||WARN.ko,url=NO_EDIT[selCountry.id];
+  $('edit-warn').innerHTML='⚠️ '+(url?`${t[0]} <a href="${url}" target="_blank" rel="noopener" style="color:var(--go2)">${t[2]}</a>`:t[1]);
+}
 const BG_COLORS=['#ffffff','#f5f5f0','#e8e8e8','#d6e4f7','#f0f8ff','#fafaf8'];
 const BG_NAMES=['흰색','크림','연회색','연파랑','아이스블루','오프화이트'];
 
@@ -329,7 +360,7 @@ function selectCountry(i){
   selCountry=COUNTRIES[i];
   document.querySelectorAll('.cty').forEach((el,j)=>el.classList.toggle('on',j===i));
   $('custom-size').style.display=selCountry.id==='custom'?'grid':'none';
-  updateSpecInfo();redraw();
+  updateSpecInfo();updateWarn();redraw();
 }
 function updateSpecInfo(){
   const c=selCountry;
@@ -539,6 +570,7 @@ function applyI18n(){
   document.querySelectorAll('[data-i18n]').forEach(el=>{ if(typeof t[el.dataset.i18n]==='string') el.textContent = t[el.dataset.i18n]; });
   document.getElementById('page-title').textContent = t.page_title;
   document.title = t.page_title;
+  updateWarn();
 }
 applyI18n();
 const langSwitchEl = document.getElementById('lang-switch');
