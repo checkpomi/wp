@@ -1,0 +1,43 @@
+name: market-collect
+
+# "오늘의 시장 한눈에"(pomiai_market.html) 공개 자료 수집. 시각은 UTC (KST = UTC+9).
+# GitHub 예약 실행은 늦거나 빠질 수 있어 화면에 자료마다 받은 시각을 보여 준다.
+on:
+  schedule:
+    - cron: "23 */3 * * *"  # 매일 3시간 간격
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install --quiet requests beautifulsoup4
+      - name: Collect
+        env:
+          COINGECKO_DEMO_KEY: ${{ secrets.COINGECKO_DEMO_KEY }}
+        run: python scripts/market_collect.py
+      - name: Commit data
+        run: |
+          git config user.name "pomiai-market-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/market
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "data: market $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
