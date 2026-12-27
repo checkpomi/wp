@@ -7,6 +7,10 @@
 ===================================================
 pomiai_passport.html — 버전 로그
 ===================================================
+현재 버전: 2026.12.27 | 최종 수정: 2026.12.27
+변경 내역: 2026.12.27 미리보기에 사진이 거의 보이지 않던 오류와 저장할 때 사진이
+가로나 세로로 늘어나던 오류 수정 (미리보기와 저장이 같은 계산을 쓰도록 통일)
+---------------------------------------------------
 현재 버전: 2026.08.16 | 최종 수정: 2026.08.16
 변경 내역: 2026.08.16 ?country= URL 파라미터 딥링크 지원 추가 — 국가별 SEO
 포스트(미국/EU/영국/캐나다/중국/인도 등)에서 embed 시 해당 국가 규격으로
@@ -275,7 +279,7 @@ const BG_NAMES=['흰색','크림','연회색','연파랑','아이스블루','오
 
 let selCountry=COUNTRIES[0];
 let photoImg=null;
-let imgX=0,imgY=0,imgScale=1;
+let imgX=0,imgY=0;
 let bgColor='#ffffff';
 let showGuide=true;
 const CANVAS_SIZE=300; /* ?country= 딥링크가 초기화 중 redraw()를 부르므로 국가 그리드 초기화보다 먼저 선언 */
@@ -347,7 +351,7 @@ function loadPhoto(f){
   const fr=new FileReader();
   fr.onload=ev=>{
     photoImg=new Image();photoImg.onload=()=>{
-      imgScale=1;imgX=0;imgY=0;
+      imgX=0;imgY=0;
       uz.style.display='none';redraw();
       toast('✅ 사진 로드됨');
     };photoImg.src=ev.target.result;
@@ -362,6 +366,12 @@ function getSpec(){
   }
   return selCountry;
 }
+/* 사진의 가로세로 비율을 지키며 틀을 채우는 크기 (미리보기·저장 공용) */
+function photoSize(cw,ch){
+  const s=(parseInt($('img-scale').value)||100)/100;
+  const k=Math.max(cw/photoImg.naturalWidth,ch/photoImg.naturalHeight)*s*1.2;
+  return{pw:photoImg.naturalWidth*k,ph:photoImg.naturalHeight*k};
+}
 function redraw(){
   const spec=getSpec();const ratio=spec.w/spec.h;
   const cw=CANVAS_SIZE,ch=Math.round(CANVAS_SIZE/ratio);
@@ -372,9 +382,7 @@ function redraw(){
   ctx.fillStyle=bgColor;ctx.fillRect(0,0,cw,ch);
   // 사진
   if(photoImg){
-    const s=imgScale/100;
-    const pw=photoImg.naturalWidth*s*(cw/photoImg.naturalWidth)*1.2;
-    const ph=photoImg.naturalHeight*s*(ch/photoImg.naturalHeight)*1.2;
+    const {pw,ph}=photoSize(cw,ch);
     ctx.filter=`brightness(${$('adj-bright').value}%) contrast(${$('adj-contrast').value}%) saturate(${$('adj-sat').value}%)`;
     ctx.drawImage(photoImg,(cw-pw)/2+imgX,(ch-ph)/2+imgY,pw,ph);
     ctx.filter='none';
@@ -430,9 +438,7 @@ function renderHighRes(scale){
   ctx.fillStyle=bgColor;ctx.fillRect(0,0,px,py);
   if(photoImg){
     const cs=CANVAS_SIZE;const ch=Math.round(cs/ratio);
-    const s=(parseInt($('img-scale').value)||100)/100;
-    const pw=photoImg.naturalWidth*s*(cs/photoImg.naturalWidth)*1.2;
-    const ph=photoImg.naturalHeight*s*(ch/photoImg.naturalHeight)*1.2;
+    const {pw,ph}=photoSize(cs,ch);
     const sx=(cs-pw)/2+imgX,sy=(ch-ph)/2+imgY;
     const scaleX=px/cs,scaleY=py/ch;
     ctx.filter=`brightness(${$('adj-bright').value}%) contrast(${$('adj-contrast').value}%) saturate(${$('adj-sat').value}%)`;
