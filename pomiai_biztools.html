@@ -7,6 +7,12 @@
 ===================================================
 pomiai_biztools.html — 버전 로그
 ===================================================
+현재 버전: 2026.12.27 | 최종 수정: 2026.12.27
+변경 내역: 2026.12.27 국가별 세율표에서 미국을 누르면 세율 칸이 비던 오류 수정, 미국 평균
+판매세 약 7.5%(Tax Foundation 2026 중간 집계 7.53%)와 브라질 ICMS 17~20%(PwC)로 갱신.
+인도네시아는 법정 12%지만 일반 품목 실효세율이 11%라 그대로 둠.
+캐시 무효화: ?v=2026.12.27
+---------------------------------------------------
 현재 버전: 2026.08.16 | 최종 수정: 2026.08.16
 변경 내역: 2026.08.16 ?tab= URL 파라미터 딥링크 지원 추가 — 인보이스/세금/대출
 계산기 SEO 포스트에서 embed 시 해당 탭으로 바로 진입 가능 (예: ?tab=inv&lang=ko)
@@ -965,10 +971,10 @@ function calcTax(){
 }
 // VAT 참조표
 const VAT_REF_DATA=[
-  ['KR','10%'],['US','~8%'],['GB','20%'],['DE','19%'],
+  ['KR','10%'],['US','~7.5%'],['GB','20%'],['DE','19%'],
   ['FR','20%'],['JP','10%'],['CN','13%'],['AU','10%'],
   ['CA','5%'],['IN','18%'],['SG','9%'],['AE','5%'],
-  ['BR','17%'],['MX','16%'],['RU','22%'],['ID','11%'],
+  ['BR','17–20%'],['MX','16%'],['RU','22%'],['ID','11%'],
 ];
 function buildVatRefs(){
   const t=window._T;
@@ -979,7 +985,7 @@ function buildVatRefs(){
     const el=document.createElement('div');
     el.style.cssText='background:var(--s2);border:1px solid var(--bd2);border-radius:9px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer';
     el.innerHTML=`<span style="font-size:12px;color:var(--tx2)">${COUNTRY_FLAG[code]||''} ${n}</span><span style="font-family:DM Mono,monospace;font-size:13px;color:var(--te2);font-weight:600">${r}</span>`;
-    el.onclick=()=>{$('tax-rate').value=parseFloat(r);calcTax();toast('✅ '+t.tax_toast_rate_applied.replace('{country}',n));};
+    el.onclick=()=>{$('tax-rate').value=parseFloat(r.replace(/^[^\d]+/,''));calcTax();toast('✅ '+t.tax_toast_rate_applied.replace('{country}',n));};
     c.appendChild(el);
   });
 }
