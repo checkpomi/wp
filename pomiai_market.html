@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!--
+VERSION LOG
+현재 버전: 2026.12.27 | 최종 수정: 2026.12.27
+2026.12.27 처음 만듦. 데일리 주식 리포트(pomiai_stockreport.html)를 대신함.
+  자료는 scripts/market_collect.py 가 만든 data/market/latest.json. 판정·신호·추천·개인 관심 종목은 싣지 않음.
+  한국거래소 주가·지수는 재배포가 금지되어 있어 공식 화면으로 연결만 함.
+캐시 갱신: 주소 뒤에 ?v=2026.12.27
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오늘의 시장 한눈에 – 코인 시세·환율·기업 공시 | pomiai</title>
+<meta name="description" content="비트코인·이더리움·XRP·시바이누·도지코인 시세, 원화 환율, 상장사 공시를 휴대폰 한 화면에서 봅니다. 추천 없이 출처와 받은 시각을 함께 보여 줍니다.">
+<link rel="canonical" href="https://checkpomi.github.io/wp/pomiai_market.html">
+<meta property="og:title" content="오늘의 시장 한눈에">
+<meta property="og:description" content="코인 시세, 환율, 기업 공시를 추천 없이 사실만 한 화면에.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{color-scheme:dark;--bg:#0b0b0b;--card:#151412;--line:#332d20;--ink:#f3eee2;--mute:#b5ab9a;--gold:#d4af37;--gold2:#f0d98a;--up:#ff7b84;--down:#7fb0ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+h1,h2{font-family:"Noto Serif KR",serif;margin:0;color:var(--gold2);line-height:1.35}
+h1{font-size:25px}h2{font-size:19px}
+a{color:var(--gold)}
+.lead,.at,.note{color:var(--mute);font-size:14px;margin:4px 0 0}
+nav{position:sticky;top:0;z-index:2;display:flex;gap:6px;overflow-x:auto;margin:12px -16px 0;padding:8px 16px;background:var(--bg);scrollbar-width:none}
+nav a,.chip{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font:inherit;font-size:15px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1405}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+section{padding-top:22px;scroll-margin-top:56px}
+.list{margin-top:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.list>*+*{border-top:1px solid var(--line)}
+summary,.row{display:grid;grid-template-columns:minmax(0,1fr) 72px auto;gap:10px;align-items:center;min-height:68px;padding:10px 14px}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.nm b{display:block}.nm small{color:var(--mute);font-size:13px}
+.val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.val b{display:block;font-size:18px}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--mute)}
+svg{display:block;width:72px;height:30px}
+polyline{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linejoin:round}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:4px 14px 14px;font-variant-numeric:tabular-nums}
+dt{color:var(--mute);font-size:13px}dd{margin:0}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:10px -16px 0;padding:0 16px;scrollbar-width:none}
+.file{display:block;padding:12px 14px;color:var(--ink);text-decoration:none}
+.file small{display:block;color:var(--mute);font-size:13px}
+.more{margin-top:8px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.links a{min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 10px;border:1px solid var(--gold);border-radius:12px;text-decoration:none}
+.empty{padding:16px 14px;color:var(--mute);margin:0}
+.warn{color:var(--gold2)}
+footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer p{margin:0 0 8px}
+@media (max-width:359px){summary,.row{grid-template-columns:minmax(0,1fr) auto}summary svg,.row svg{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1 data-t="title"></h1>
+<p class="lead" data-t="lead"></p>
+<nav><a href="#coins" data-t="coins"></a><a href="#fx" data-t="fx"></a><a href="#filings" data-t="filings"></a><a href="#stocks" data-t="stocks"></a></nav>
+<section id="coins"><h2 data-t="coins"></h2><p class="at" id="coins-at"></p><div class="list" id="coins-list"></div><p class="note" data-t="coinNote"></p></section>
+<section id="fx"><h2 data-t="fx"></h2><p class="at" id="fx-at"></p><div class="list" id="fx-list"></div><p class="note" data-t="fxNote"></p></section>
+<section id="filings"><h2 data-t="filings"></h2><p class="at" id="filings-at"></p><div class="chips" id="topics"></div><div class="list" id="filings-list"></div><button class="chip more" type="button" id="more" hidden></button><p class="note" data-t="fileNote"></p></section>
+<section id="stocks"><h2 data-t="stocks"></h2><p class="lead" data-t="stockNote"></p><div class="links">
+<a href="https://finance.naver.com/sise/sise_index.naver?code=KOSPI" target="_blank" rel="noopener" data-t="kospi"></a>
+<a href="https://finance.naver.com/sise/sise_index.naver?code=KOSDAQ" target="_blank" rel="noopener" data-t="kosdaq"></a>
+<a href="https://data.krx.co.kr/" target="_blank" rel="noopener" data-t="krx"></a>
+<a href="https://dart.fss.or.kr/" target="_blank" rel="noopener" data-t="dart"></a></div></section>
+<footer>
+<p data-t="disclaimer"></p>
+<p><span data-t="source"></span>: <a href="https://www.coingecko.com/" target="_blank" rel="noopener">Price data by CoinGecko</a> · <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB</a> · <a href="https://dart.fss.or.kr/" target="_blank" rel="noopener">DART</a></p>
+<p><a href="https://checkpomi.com/" target="_blank" rel="noopener">pomiai</a></p>
+</footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var T = {
+    ko: { title: "오늘의 시장 한눈에", lead: "추천 없이 사실만 보여 드려요. 자료마다 받은 시각이 달라요.", coins: "코인 시세", fx: "환율", filings: "기업 공시", stocks: "국내 주식",
+      coinNote: "여러 거래소의 값을 모은 원화 환산 가격이라 쓰시는 거래소 가격과 달라요. 누르면 기간별 등락이 나와요. 선은 최근 7일 달러 가격의 흐름이에요.",
+      fxNote: "유럽중앙은행이 평일에 한 번 내는 기준환율을 원화로 바꿔 계산한 값이에요. 은행에서 바꾸는 금액과 달라요. 선은 최근 90일이에요.",
+      fileNote: "제목에 든 말로 주제만 나눴어요. 좋고 나쁨을 뜻하지 않으니 규모와 조건은 원문에서 확인하세요.",
+      stockNote: "주가와 지수는 한국거래소가 다른 곳에 다시 싣지 못하게 해서, 시세가 나오는 화면으로 바로 연결해요.",
+      kospi: "코스피 지수 보기", kosdaq: "코스닥 지수 보기", krx: "한국거래소 통계", dart: "공시 원문 찾기",
+      disclaimer: "이 화면은 공개된 자료를 정리한 참고용이에요. 사거나 팔라는 뜻이 아니며, 투자 판단과 결과의 책임은 본인에게 있어요. 거래하기 전에 거래소나 증권사 화면에서 값을 다시 확인하세요.", source: "자료",
+      got: "받은 시각", stale: "새 자료를 받지 못해 지난 자료를 보여 드려요.", none: "아직 받은 자료가 없어요.", fail: "자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.", nofile: "이 주제의 공시가 없어요.",
+      p24: "24시간", p7: "7일", p30: "30일", ath: "역대 최고", from: "최고가와 차이", prev: "전 영업일보다", range: "90일 범위", won: "원", basis: "기준일", all: "전체", more: "더 보기",
+      BTC: "비트코인", ETH: "이더리움", XRP: "XRP", SHIB: "시바이누", DOGE: "도지코인", USD: "미국 달러", JPY: "일본 엔", EUR: "유로", CNY: "중국 위안",
+      risk: "거래정지·관리종목", capital: "증자·사채·감자", treasury: "자기주식", dividend: "배당", contract: "공급계약", earnings: "실적", structure: "합병·분할·최대주주", KOSPI: "코스피", KOSDAQ: "코스닥" },
+    en: { title: "Market at a Glance", lead: "Facts only, no recommendations. Each section shows when its data was received.", coins: "Crypto", fx: "Exchange rates", filings: "Filings", stocks: "Korean stocks",
+      coinNote: "Prices are averaged across exchanges and shown in won, so they differ from your exchange. Tap a row for more. The line shows the last 7 days in US dollars.",
+      fxNote: "Calculated in won from the ECB reference rates published once each working day. Banks use different rates. The line shows the last 90 days.",
+      fileNote: "Sorted by words in the title only. Topics do not mean good or bad news. Titles are in Korean.",
+      stockNote: "The Korea Exchange does not allow its prices to be republished, so these links open pages that show them.",
+      kospi: "KOSPI index", kosdaq: "KOSDAQ index", krx: "Korea Exchange data", dart: "Search filings (DART)",
+      disclaimer: "For reference only. This is not advice to buy or sell, and you are responsible for your own decisions. Check prices with your exchange or broker before trading.", source: "Sources",
+      got: "Received", stale: "New data could not be received, so earlier data is shown.", none: "No data yet.", fail: "Could not load the data. Please try again later.", nofile: "No filings on this topic.",
+      p24: "24 hours", p7: "7 days", p30: "30 days", ath: "All-time high", from: "Below the high", prev: "vs. previous day", range: "90-day range", won: " KRW", basis: "As of", all: "All", more: "Show more",
+      BTC: "Bitcoin", ETH: "Ethereum", XRP: "XRP", SHIB: "Shiba Inu", DOGE: "Dogecoin", USD: "US dollar", JPY: "Japanese yen", EUR: "Euro", CNY: "Chinese yuan",
+      risk: "Trading halts", capital: "Share and bond issues", treasury: "Treasury shares", dividend: "Dividends", contract: "Supply contracts", earnings: "Earnings", structure: "Mergers and ownership", KOSPI: "KOSPI", KOSDAQ: "KOSDAQ" },
+    ja: { title: "今日の市場ひと目で", lead: "おすすめはせず、事実だけを表示します。受信時刻は項目ごとに違います。", coins: "暗号資産", fx: "為替", filings: "企業の開示", stocks: "韓国株",
+      coinNote: "複数の取引所の価格をまとめたウォン換算値で、ご利用の取引所の価格とは異なります。押すと期間別の騰落が出ます。線は直近7日のドル価格です。",
+      fxNote: "欧州中央銀行が平日に1回出す参考レートをウォンに換算した値です。銀行のレートとは異なります。線は直近90日です。",
+      fileNote: "題名の言葉で分けただけで、良し悪しを示すものではありません。題名は韓国語です。",
+      stockNote: "韓国取引所は株価の再掲載を認めていないため、株価が見られる画面へのリンクを置いています。",
+      kospi: "KOSPI指数", kosdaq: "KOSDAQ指数", krx: "韓国取引所の統計", dart: "開示の原文 (DART)",
+      disclaimer: "公開資料をまとめた参考用の画面です。売買をすすめるものではなく、投資の判断と結果はご本人の責任です。取引の前に取引所や証券会社の画面で価格を確認してください。", source: "資料",
+      got: "受信時刻", stale: "新しい資料を受信できず、前回の資料を表示しています。", none: "まだ資料がありません。", fail: "資料を読み込めませんでした。しばらくしてから開いてください。", nofile: "この項目の開示はありません。",
+      p24: "24時間", p7: "7日", p30: "30日", ath: "過去最高", from: "最高値との差", prev: "前営業日比", range: "90日の範囲", won: "ウォン", basis: "基準日", all: "すべて", more: "もっと見る",
+      BTC: "ビットコイン", ETH: "イーサリアム", XRP: "XRP", SHIB: "柴犬コイン", DOGE: "ドージコイン", USD: "米ドル", JPY: "日本円", EUR: "ユーロ", CNY: "中国人民元",
+      risk: "売買停止・管理銘柄", capital: "増資・社債・減資", treasury: "自己株式", dividend: "配当", contract: "供給契約", earnings: "業績", structure: "合併・分割・筆頭株主", KOSPI: "KOSPI", KOSDAQ: "KOSDAQ" }
+  };
+  var want = (new URLSearchParams(location.search).get("lang") || navigator.language || "ko").slice(0, 2).toLowerCase();
+  var lang = T[want] ? want : "en", t = T[lang], topic = "all", showAll = false, data = null;
+  var $ = function (id) { return document.getElementById(id); };
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = t[e.dataset.t]; });
+  if (lang !== "ko") document.title = t.title + " | pomiai";
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+  function isNum(v) { return typeof v === "number" && isFinite(v); }
+  function won(v) {
+    if (!isNum(v)) return "-";
+    var o = v >= 1000 ? { maximumFractionDigits: 0 } : v >= 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumSignificantDigits: 4 };
+    return v.toLocaleString(lang, o) + t.won;
+  }
+  function pct(v) {
+    if (!isNum(v)) return '<span class="flat">-</span>';
+    var r = Math.round(v * 100) / 100;
+    return '<span class="' + (r > 0 ? "up" : r < 0 ? "down" : "flat") + '">' + (r > 0 ? "▲ +" : r < 0 ? "▼ " : "") + r.toFixed(2) + "%</span>";
+  }
+  function line(a) {
+    if (!a || a.length < 2) return "<span></span>";
+    var lo = Math.min.apply(null, a), hi = Math.max.apply(null, a), h = hi - lo || 1;
+    return '<svg viewBox="0 0 72 30" aria-hidden="true"><polyline points="' + a.map(function (v, i) {
+      return (1 + i / (a.length - 1) * 70).toFixed(1) + "," + (28 - (v - lo) / h * 26).toFixed(1);
+    }).join(" ") + '"/></svg>';
+  }
+  function ymd(s) { return /^\d{8}$/.test(s) ? s.slice(0, 4) + "." + s.slice(4, 6) + "." + s.slice(6) : ""; }
+  function stamp(s) {
+    var d = new Date(s || "");
+    return isNaN(d) ? "" : d.toLocaleString(lang, { timeZone: "Asia/Seoul", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" }) + " (KST)";
+  }
+  function head(name, extra) {
+    var s = (data.sources || {})[name] || {}, has = (data[name] || []).length > 0, at = stamp(s.received_at);
+    // 예약 수집이 통째로 멈추면 ok 값이 옛것이라, 받은 지 하루가 넘었는지도 본다
+    var old = !s.ok || Date.now() - new Date(s.received_at) > 864e5;
+    $(name + "-at").innerHTML = has ? [extra, at && esc(t.got + " " + at)].filter(Boolean).join(" · ") + (old ? '<br><span class="warn">' + esc(t.stale) + "</span>" : "") : "";
+    if (!has) $(name + "-list").innerHTML = '<p class="empty">' + esc(t.none) + "</p>";
+    return has;
+  }
+  function name(sym, sub) { return '<span class="nm"><b>' + esc(t[sym] || sym) + "</b><small>" + esc(sub) + "</small></span>"; }
+  function cell(k, v) { return "<div><dt>" + esc(k) + "</dt><dd>" + v + "</dd></div>"; }
+
+  function filings() {
+    if (!head("filings")) { $("topics").innerHTML = ""; return; }
+    var all = data.filings, keys = ["all"].concat(["risk", "capital", "treasury", "dividend", "contract", "earnings", "structure"].filter(function (k) { return all.some(function (f) { return f.topic === k; }); }));
+    if (keys.indexOf(topic) < 0) topic = "all";
+    $("topics").innerHTML = keys.map(function (k) { return '<button class="chip" type="button" data-k="' + k + '" aria-pressed="' + (k === topic) + '">' + esc(t[k]) + "</button>"; }).join("");
+    var hit = all.filter(function (f) { return (topic === "all" || f.topic === topic) && /^\d{14}$/.test(f.no); });
+    $("more").hidden = showAll || hit.length <= 8;
+    $("more").textContent = t.more + " (" + (hit.length - 8) + ")";
+    $("filings-list").innerHTML = hit.slice(0, showAll ? hit.length : 8).map(function (f) {
+      return '<a class="file" target="_blank" rel="noopener" href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=' + f.no + '"><b>' + esc(f.name) + "</b> " + esc(f.title) +
+        "<small>" + esc([ymd(f.date) + " " + f.time, t[f.market] || f.market, t[f.topic] || ""].join(" · ")) + "</small></a>";
+    }).join("") || '<p class="empty">' + esc(t.nofile) + "</p>";
+  }
+  function render() {
+    // 코인 자료를 한 번도 받은 적이 없으면(열쇠 등록 전) 빈 칸 대신 숨긴다
+    var hide = !(data.coins || []).length;
+    $("coins").hidden = hide;
+    document.querySelector('nav a[href="#coins"]').hidden = hide;
+    if (head("coins")) $("coins-list").innerHTML = data.coins.map(function (c) {
+      return "<details><summary>" + name(c.symbol, c.symbol) + line(c.spark) + '<span class="val"><b>' + won(c.price) + "</b>" + pct(c.pct_24h) + "</span></summary><dl>" +
+        cell(t.p24, pct(c.pct_24h)) + cell(t.p7, pct(c.pct_7d)) + cell(t.p30, pct(c.pct_30d)) +
+        cell(t.from, pct(c.from_ath_pct)) + cell(t.ath, won(c.ath) + "<br><small>" + esc(c.ath_date) + "</small>") + "</dl></details>";
+    }).join("");
+    if (head("fx", esc(t.basis + " " + ymd(((data.fx || [])[0] || {}).date)))) $("fx-list").innerHTML = data.fx.map(function (f) {
+      return "<details><summary>" + name(f.symbol, f.unit + " " + f.symbol) + line(f.spark) + '<span class="val"><b>' + won(f.price) + "</b>" + pct(f.pct) + "</span></summary><dl>" +
+        cell(t.prev, pct(f.pct)) + cell(t.range, won(f.low) + " ~ " + won(f.high)) + "</dl></details>";
+    }).join("");
+    filings();
+  }
+  $("topics").addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (b) { topic = b.dataset.k; showAll = false; filings(); }
+  });
+  $("more").addEventListener("click", function () { showAll = true; filings(); });
+  function load() {
+    fetch("data/market/latest.json?t=" + Math.floor(Date.now() / 6e4)).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (d) { data = d; render(); }).catch(function () {
+      if (!data) ["coins", "fx", "filings"].forEach(function (n) { $(n + "-list").innerHTML = '<p class="empty">' + esc(t.fail) + "</p>"; });
+    });
+  }
+  load();
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) load(); });
+})();
+</script>
+</body>
+</html>
