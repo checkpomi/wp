@@ -49,6 +49,7 @@ dt{color:var(--mute);font-size:13px}dd{margin:0}
 .chips{display:flex;gap:6px;overflow-x:auto;margin:10px -16px 0;padding:0 16px;scrollbar-width:none}
 .file{display:block;padding:12px 14px;color:var(--ink);text-decoration:none}
 .file small{display:block;color:var(--mute);font-size:13px}
+.more{margin-top:8px}
 .links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .links a{min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 10px;border:1px solid var(--gold);border-radius:12px;text-decoration:none}
 .empty{padding:16px 14px;color:var(--mute);margin:0}
@@ -65,7 +66,7 @@ footer p{margin:0 0 8px}
 <nav><a href="#coins" data-t="coins"></a><a href="#fx" data-t="fx"></a><a href="#filings" data-t="filings"></a><a href="#stocks" data-t="stocks"></a></nav>
 <section id="coins"><h2 data-t="coins"></h2><p class="at" id="coins-at"></p><div class="list" id="coins-list"></div><p class="note" data-t="coinNote"></p></section>
 <section id="fx"><h2 data-t="fx"></h2><p class="at" id="fx-at"></p><div class="list" id="fx-list"></div><p class="note" data-t="fxNote"></p></section>
-<section id="filings"><h2 data-t="filings"></h2><p class="at" id="filings-at"></p><div class="chips" id="topics"></div><div class="list" id="filings-list"></div><p class="note" data-t="fileNote"></p></section>
+<section id="filings"><h2 data-t="filings"></h2><p class="at" id="filings-at"></p><div class="chips" id="topics"></div><div class="list" id="filings-list"></div><button class="chip more" type="button" id="more" hidden></button><p class="note" data-t="fileNote"></p></section>
 <section id="stocks"><h2 data-t="stocks"></h2><p class="lead" data-t="stockNote"></p><div class="links">
 <a href="https://finance.naver.com/sise/sise_index.naver?code=KOSPI" target="_blank" rel="noopener" data-t="kospi"></a>
 <a href="https://finance.naver.com/sise/sise_index.naver?code=KOSDAQ" target="_blank" rel="noopener" data-t="kosdaq"></a>
@@ -89,7 +90,7 @@ footer p{margin:0 0 8px}
       kospi: "코스피 지수 보기", kosdaq: "코스닥 지수 보기", krx: "한국거래소 통계", dart: "공시 원문 찾기",
       disclaimer: "이 화면은 공개된 자료를 정리한 참고용이에요. 사거나 팔라는 뜻이 아니며, 투자 판단과 결과의 책임은 본인에게 있어요. 거래하기 전에 거래소나 증권사 화면에서 값을 다시 확인하세요.", source: "자료",
       got: "받은 시각", stale: "새 자료를 받지 못해 지난 자료를 보여 드려요.", none: "아직 받은 자료가 없어요.", fail: "자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.", nofile: "이 주제의 공시가 없어요.",
-      p24: "24시간", p7: "7일", p30: "30일", ath: "역대 최고", from: "최고가와 차이", prev: "전 영업일보다", range: "90일 범위", won: "원", basis: "기준일", all: "전체",
+      p24: "24시간", p7: "7일", p30: "30일", ath: "역대 최고", from: "최고가와 차이", prev: "전 영업일보다", range: "90일 범위", won: "원", basis: "기준일", all: "전체", more: "더 보기",
       BTC: "비트코인", ETH: "이더리움", XRP: "XRP", SHIB: "시바이누", DOGE: "도지코인", USD: "미국 달러", JPY: "일본 엔", EUR: "유로", CNY: "중국 위안",
       risk: "거래정지·관리종목", capital: "증자·사채·감자", treasury: "자기주식", dividend: "배당", contract: "공급계약", earnings: "실적", structure: "합병·분할·최대주주", KOSPI: "코스피", KOSDAQ: "코스닥" },
     en: { title: "Market at a Glance", lead: "Facts only, no recommendations. Each section shows when its data was received.", coins: "Crypto", fx: "Exchange rates", filings: "Filings", stocks: "Korean stocks",
@@ -100,7 +101,7 @@ footer p{margin:0 0 8px}
       kospi: "KOSPI index", kosdaq: "KOSDAQ index", krx: "Korea Exchange data", dart: "Search filings (DART)",
       disclaimer: "For reference only. This is not advice to buy or sell, and you are responsible for your own decisions. Check prices with your exchange or broker before trading.", source: "Sources",
       got: "Received", stale: "New data could not be received, so earlier data is shown.", none: "No data yet.", fail: "Could not load the data. Please try again later.", nofile: "No filings on this topic.",
-      p24: "24 hours", p7: "7 days", p30: "30 days", ath: "All-time high", from: "Below the high", prev: "vs. previous day", range: "90-day range", won: " KRW", basis: "As of", all: "All",
+      p24: "24 hours", p7: "7 days", p30: "30 days", ath: "All-time high", from: "Below the high", prev: "vs. previous day", range: "90-day range", won: " KRW", basis: "As of", all: "All", more: "Show more",
       BTC: "Bitcoin", ETH: "Ethereum", XRP: "XRP", SHIB: "Shiba Inu", DOGE: "Dogecoin", USD: "US dollar", JPY: "Japanese yen", EUR: "Euro", CNY: "Chinese yuan",
       risk: "Trading halts", capital: "Share and bond issues", treasury: "Treasury shares", dividend: "Dividends", contract: "Supply contracts", earnings: "Earnings", structure: "Mergers and ownership", KOSPI: "KOSPI", KOSDAQ: "KOSDAQ" },
     ja: { title: "今日の市場ひと目で", lead: "おすすめはせず、事実だけを表示します。受信時刻は項目ごとに違います。", coins: "暗号資産", fx: "為替", filings: "企業の開示", stocks: "韓国株",
@@ -111,12 +112,12 @@ footer p{margin:0 0 8px}
       kospi: "KOSPI指数", kosdaq: "KOSDAQ指数", krx: "韓国取引所の統計", dart: "開示の原文 (DART)",
       disclaimer: "公開資料をまとめた参考用の画面です。売買をすすめるものではなく、投資の判断と結果はご本人の責任です。取引の前に取引所や証券会社の画面で価格を確認してください。", source: "資料",
       got: "受信時刻", stale: "新しい資料を受信できず、前回の資料を表示しています。", none: "まだ資料がありません。", fail: "資料を読み込めませんでした。しばらくしてから開いてください。", nofile: "この項目の開示はありません。",
-      p24: "24時間", p7: "7日", p30: "30日", ath: "過去最高", from: "最高値との差", prev: "前営業日比", range: "90日の範囲", won: "ウォン", basis: "基準日", all: "すべて",
+      p24: "24時間", p7: "7日", p30: "30日", ath: "過去最高", from: "最高値との差", prev: "前営業日比", range: "90日の範囲", won: "ウォン", basis: "基準日", all: "すべて", more: "もっと見る",
       BTC: "ビットコイン", ETH: "イーサリアム", XRP: "XRP", SHIB: "柴犬コイン", DOGE: "ドージコイン", USD: "米ドル", JPY: "日本円", EUR: "ユーロ", CNY: "中国人民元",
       risk: "売買停止・管理銘柄", capital: "増資・社債・減資", treasury: "自己株式", dividend: "配当", contract: "供給契約", earnings: "業績", structure: "合併・分割・筆頭株主", KOSPI: "KOSPI", KOSDAQ: "KOSDAQ" }
   };
   var want = (new URLSearchParams(location.search).get("lang") || navigator.language || "ko").slice(0, 2).toLowerCase();
-  var lang = T[want] ? want : "en", t = T[lang], topic = "all", data = null;
+  var lang = T[want] ? want : "en", t = T[lang], topic = "all", showAll = false, data = null;
   var $ = function (id) { return document.getElementById(id); };
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = t[e.dataset.t]; });
@@ -162,7 +163,10 @@ footer p{margin:0 0 8px}
     var all = data.filings, keys = ["all"].concat(["risk", "capital", "treasury", "dividend", "contract", "earnings", "structure"].filter(function (k) { return all.some(function (f) { return f.topic === k; }); }));
     if (keys.indexOf(topic) < 0) topic = "all";
     $("topics").innerHTML = keys.map(function (k) { return '<button class="chip" type="button" data-k="' + k + '" aria-pressed="' + (k === topic) + '">' + esc(t[k]) + "</button>"; }).join("");
-    $("filings-list").innerHTML = all.filter(function (f) { return (topic === "all" || f.topic === topic) && /^\d{14}$/.test(f.no); }).map(function (f) {
+    var hit = all.filter(function (f) { return (topic === "all" || f.topic === topic) && /^\d{14}$/.test(f.no); });
+    $("more").hidden = showAll || hit.length <= 8;
+    $("more").textContent = t.more + " (" + (hit.length - 8) + ")";
+    $("filings-list").innerHTML = hit.slice(0, showAll ? hit.length : 8).map(function (f) {
       return '<a class="file" target="_blank" rel="noopener" href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=' + f.no + '"><b>' + esc(f.name) + "</b> " + esc(f.title) +
         "<small>" + esc([ymd(f.date) + " " + f.time, t[f.market] || f.market, t[f.topic] || ""].join(" · ")) + "</small></a>";
     }).join("") || '<p class="empty">' + esc(t.nofile) + "</p>";
@@ -185,8 +189,9 @@ footer p{margin:0 0 8px}
   }
   $("topics").addEventListener("click", function (e) {
     var b = e.target.closest("button");
-    if (b) { topic = b.dataset.k; filings(); }
+    if (b) { topic = b.dataset.k; showAll = false; filings(); }
   });
+  $("more").addEventListener("click", function () { showAll = true; filings(); });
   function load() {
     fetch("data/market/latest.json?t=" + Math.floor(Date.now() / 6e4)).then(function (r) {
       if (!r.ok) throw new Error(r.status);
