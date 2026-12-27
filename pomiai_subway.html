@@ -733,7 +733,7 @@ const I18N = {
   const params = new URLSearchParams(location.search);
   const urlLang = normalizeLang(params.get('lang'));
   const browserLang = normalizeLang(navigator.language||'ko');
-  const LANG = (urlLang && I18N[urlLang]) ? urlLang : (I18N[browserLang] ? browserLang : 'ko');
+  const LANG = (urlLang && I18N[urlLang]) ? urlLang : (I18N[browserLang] ? browserLang : 'en');
   window._LANG=LANG; window._T=I18N[LANG];
   const root = document.getElementById('html-root');
   root.lang = LANG;
