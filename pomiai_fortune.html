@@ -37,7 +37,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{overflow-y:scroll;overflow-x:hidden;min-height:100%}
 body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;
-  overflow:visible;min-height:100vh;width:100%}
+  overflow:visible;overflow-x:clip;min-height:100vh;width:100%}
 #bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:.45}
 #app{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:0 16px 160px;overflow:visible}
 
@@ -743,6 +743,17 @@ const NOW=new Date();
 const YEAR=NOW.getFullYear();
 const NEXTYEAR=NOW.getMonth()>=10?YEAR+1:YEAR; // 11월 이후면 내년
 const WD=['일','월','화','수','목','금','토'];
+// 한국 음력(브라우저에 들어 있는 단기 달력). 지원하지 않으면 null
+function getLunar(date){
+  try{
+    const f=new Intl.DateTimeFormat('en-u-ca-dangi',{month:'numeric',day:'numeric'});
+    if(f.resolvedOptions().calendar!=='dangi')return null;
+    const p={};
+    f.formatToParts(date).forEach(x=>{p[x.type]=x.value;});
+    const m=parseInt(p.month,10),d=parseInt(p.day,10);
+    return m&&d?{m,d,leap:/bis/i.test(p.month)}:null;
+  }catch(e){return null;}
+}
 function renderDateBar(){
   const wd=W('wd',NOW.getDay());
   const l=LANG();
@@ -757,12 +768,15 @@ function renderDateBar(){
     :l==='ja'?`${gj.gan}${gj.ji}年 ${gj.emoji}${animalName}${ofyear}`
     :`${gj.gan}${gj.ji} · ${gj.emoji} Year of the ${animalName}`;
   document.getElementById('today-gan').textContent=ganTxt;
-  const lunarOffset=NOW.getMonth()*29.5+NOW.getDate()-15;
-  const lm=Math.max(1,Math.floor((lunarOffset%354)/29.5)+1);
-  const ld=Math.max(1,Math.floor(lunarOffset%29.5)+1);
+  const lunar=getLunar(NOW);
+  const lunarEl=document.getElementById('today-lunar');
   const lunarLabel=W('lunar');
-  const lunarTxt=l==='ko'?`${lunarLabel} ${lm}월 ${ld}일`:l==='ja'?`${lunarLabel} ${lm}月${ld}日`:`${lunarLabel} ${lm}/${ld}`;
-  document.getElementById('today-lunar').textContent=lunarTxt;
+  const leap=!lunar||!lunar.leap?'':l==='ko'?'윤':/^(ja|zh)/.test(l)?'閏':'leap ';
+  const lunarTxt=!lunar?'':l==='ko'?`${lunarLabel} ${leap}${lunar.m}월 ${lunar.d}일`:l==='ja'?`${lunarLabel} ${leap}${lunar.m}月${lunar.d}日`:`${lunarLabel} ${leap}${lunar.m}/${lunar.d}`;
+  // 음력을 모르는 브라우저에서는 틀린 날짜 대신 칸을 숨김
+  lunarEl.hidden=!lunar;
+  if(lunarEl.nextElementSibling)lunarEl.nextElementSibling.hidden=!lunar;
+  lunarEl.textContent=lunarTxt;
   // 신년운세 부제목 동적 설정
   const nyGj=getGanJi(NEXTYEAR);
   const nyAnimal=W('animal',nyGj.animalIdx);
