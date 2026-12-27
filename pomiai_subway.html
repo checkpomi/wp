@@ -8,6 +8,7 @@
 pomiai_subway.html — 버전 로그 (원본: seoul-subway-search.html)
 ===================================================
 현재 버전: 2026.12.27 | 최종 수정: 2026.12.27
+2026.12.27: 글자를 13px 이상으로 키우고 흐린 글씨를 진하게, 휴대폰에서 두 손가락 확대를 허용, 입력 칸 이름표 연결
 변경 내역:
 - 2026.12.27 지난 GTX-A 전 구간 개통 예정 문구(2026년 8월경)를 12개 언어에서 삭제,
   별도 요금이 붙는 노선 예에 GTX-A 추가, 일본어·중국어 안내의 깨진 글자 수정.
@@ -68,7 +69,7 @@ pomiai_subway.html — 버전 로그 (원본: seoul-subway-search.html)
   .wrap{max-width:640px;margin:0 auto;}
 
   header{margin-bottom:14px;}
-  .eyebrow{font-size:11px; letter-spacing:.14em; font-weight:800; color:var(--muted); text-transform:uppercase; margin-bottom:6px;}
+  .eyebrow{font-size:13px; letter-spacing:.14em; font-weight:800; color:var(--muted); text-transform:uppercase; margin-bottom:6px;}
   h1{font-size:24px; font-weight:900; margin:0 0 4px; letter-spacing:-.02em;}
   .sub{font-size:13.5px; color:var(--muted); margin:0;}
 
@@ -84,7 +85,7 @@ pomiai_subway.html — 버전 로그 (원본: seoul-subway-search.html)
 
   /* ---- search mode ---- */
   .search-box{position:relative; margin:0 0 10px;}
-  .search-hint{font-size:11.5px; color:var(--muted); font-weight:600; margin:-4px 2px 10px; display:none;}
+  .search-hint{font-size:13px; color:var(--muted); font-weight:600; margin:-4px 2px 10px; display:none;}
   .search-hint.show{display:block;}
   input[type="text"], input[type="time"]{
     width:100%; padding:14px 44px 14px 16px; font-size:16px;
@@ -95,44 +96,44 @@ pomiai_subway.html — 버전 로그 (원본: seoul-subway-search.html)
   .clear-btn{position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none;border:none;font-size:18px;color:var(--muted);cursor:pointer; padding:6px; display:none;}
 
   .line-tabs{display:flex; flex-wrap:wrap; gap:6px; padding:4px 0 12px;}
-  .pill{flex:0 0 auto; padding:7px 13px; border-radius:20px; font-size:13px; font-weight:800; border:2px solid transparent; cursor:pointer; color:#fff; white-space:nowrap; opacity:.55;}
-  .pill.active{opacity:1; box-shadow:0 0 0 2px var(--ink) inset;}
+  .pill{flex:0 0 auto; padding:7px 13px; border-radius:20px; font-size:13px; font-weight:800; border:2px solid transparent; cursor:pointer; color:#fff; white-space:nowrap;}
+  .pill.active{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink);}
   .category-tabs{display:flex; gap:6px; margin:0 0 8px; flex-wrap:wrap;}
   .cat-pill{
-    flex:0 0 auto; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:800;
+    flex:0 0 auto; padding:6px 12px; border-radius:8px; font-size:13px; font-weight:800;
     background:var(--card); border:1.5px solid var(--line-border); color:var(--muted); cursor:pointer;
   }
   .cat-pill.active{border-color:var(--ink); color:var(--ink); background:#fff;}
-  .meta-row{font-size:12.5px; color:var(--muted); font-weight:700; margin:2px 2px 10px;}
+  .meta-row{font-size:13px; color:var(--muted); font-weight:700; margin:2px 2px 10px;}
   .station-list{display:flex; flex-direction:column; gap:8px;}
   .station-card{background:var(--card); border:1px solid var(--line-border); border-radius:12px; padding:13px 14px; cursor:pointer;}
   .station-card.selected{border-color:var(--ink); border-width:2px; padding:12px 13px;}
   .card-top{display:flex; align-items:center; justify-content:space-between; gap:8px;}
   .station-name{font-size:16.5px; font-weight:800; letter-spacing:-.01em;}
-  .station-roman{font-size:11px; color:var(--muted); font-weight:600; margin-top:1px; letter-spacing:.01em;}
+  .station-roman{font-size:13px; color:var(--muted); font-weight:600; margin-top:1px; letter-spacing:.01em;}
   .badges{display:flex; gap:5px; flex-wrap:wrap;}
-  .badge{min-width:24px; height:22px; padding:0 6px; border-radius:11px; color:#fff; font-size:10.5px; font-weight:800; display:flex; align-items:center; justify-content:center; flex:0 0 auto; white-space:nowrap;}
-  .transfer-tag{font-size:10.5px; font-weight:800; color:var(--l8); margin-top:5px;}
+  .badge{min-width:24px; height:22px; padding:0 6px; border-radius:11px; color:#fff; font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center; flex:0 0 auto; white-space:nowrap;}
+  .transfer-tag{font-size:13px; font-weight:800; color:var(--l8); margin-top:5px;}
   .sign-board{margin-top:10px; border-radius:14px; overflow:hidden; border:1px solid var(--line-border); background:var(--card);}
   .sign-strip{height:8px; width:100%;}
   .sign-body{padding:16px;}
-  .sign-line-label{font-size:11px; font-weight:800; color:#fff; padding:3px 9px; border-radius:6px; display:inline-block; margin-bottom:10px;}
+  .sign-line-label{font-size:13px; font-weight:800; color:#fff; padding:3px 9px; border-radius:6px; display:inline-block; margin-bottom:10px;}
   .sign-station{font-size:22px; font-weight:900; letter-spacing:-.02em; margin-bottom:14px;}
   .adjacency{display:flex; align-items:stretch; gap:0; border-top:1px dashed var(--line-border); padding-top:12px;}
   .adj-cell{flex:1; text-align:center; padding:4px 6px;}
   .adj-cell.mid{flex:0 0 auto; padding:0 10px; display:flex; align-items:center; color:var(--muted); font-weight:900;}
-  .adj-dir{font-size:10px; color:var(--muted); font-weight:800; margin-bottom:3px;}
+  .adj-dir{font-size:13px; color:var(--muted); font-weight:800; margin-bottom:3px;}
   .adj-name{font-size:14px; font-weight:800;}
-  .adj-name.empty{color:var(--muted); font-weight:600; font-size:12.5px;}
+  .adj-name.empty{color:var(--muted); font-weight:600; font-size:13px;}
   .other-lines{margin-top:12px; padding-top:12px; border-top:1px solid var(--line-border);}
-  .other-lines-label{font-size:11px; font-weight:800; color:var(--muted); margin-bottom:7px;}
+  .other-lines-label{font-size:13px; font-weight:800; color:var(--muted); margin-bottom:7px;}
   .empty-state{text-align:center; padding:48px 20px; color:var(--muted);}
   .empty-state .big{font-size:34px; margin-bottom:8px;}
   .empty-state p{font-size:13.5px; margin:2px 0;}
 
   /* ---- route mode ---- */
   .field-group{margin-bottom:12px;}
-  .field-label{font-size:12px; font-weight:800; color:var(--muted); margin-bottom:5px; display:flex; align-items:center; justify-content:space-between;}
+  .field-label{font-size:13px; font-weight:800; color:var(--muted); margin-bottom:5px; display:flex; align-items:center; justify-content:space-between;}
   .waypoint-row{display:flex; gap:6px; margin-bottom:8px;}
   .waypoint-row input{flex:1;}
   .rm-btn{flex:0 0 auto; width:44px; border-radius:10px; border:2px solid var(--line-border); background:var(--card); font-weight:800; color:var(--warn); cursor:pointer;}
@@ -153,50 +154,50 @@ pomiai_subway.html — 버전 로그 (원본: seoul-subway-search.html)
   .route-tabs{display:flex; gap:8px; margin:22px 0 12px;}
   .route-tab{flex:1; padding:12px 6px; border-radius:12px; border:2px solid var(--line-border); background:var(--card); text-align:center; cursor:pointer;}
   .route-tab.active{border-color:var(--ink);}
-  .route-tab .rt-label{font-size:11px; font-weight:800; color:var(--muted); margin-bottom:4px;}
+  .route-tab .rt-label{font-size:13px; font-weight:800; color:var(--muted); margin-bottom:4px;}
   .route-tab .rt-value{font-size:17px; font-weight:900;}
   .route-detail{background:var(--card); border:1px solid var(--line-border); border-radius:14px; padding:16px;}
   .rd-summary{display:flex; flex-wrap:wrap; gap:10px 18px; padding-bottom:14px; border-bottom:1px solid var(--line-border); margin-bottom:14px;}
   .rd-stat .rd-num{font-size:19px; font-weight:900;}
-  .rd-stat .rd-cap{font-size:10.5px; color:var(--muted); font-weight:800;}
-  .rd-note{font-size:11.5px; color:var(--muted); margin-top:2px; margin-bottom:14px; line-height:1.5;}
+  .rd-stat .rd-cap{font-size:13px; color:var(--muted); font-weight:800;}
+  .rd-note{font-size:13px; color:var(--muted); margin-top:2px; margin-bottom:14px; line-height:1.5;}
   .seg{display:flex; gap:10px; margin-bottom:2px;}
   .seg-track{display:flex; flex-direction:column; align-items:center; width:18px;}
   .seg-dot{width:12px;height:12px;border-radius:50%;border:3px solid; background:#fff;}
   .seg-line-bar{width:4px; flex:1; min-height:26px; border-radius:2px;}
   .seg-content{flex:1; padding-bottom:16px;}
   .seg-station-name{font-weight:800; font-size:14.5px;}
-  .seg-line-tag{display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:800; color:#fff; padding:2px 8px; border-radius:6px; margin:4px 0;}
-  .seg-detail{font-size:12px; color:var(--muted);}
-  .seg-dir{font-size:11.5px; font-weight:700; color:var(--ink); margin:2px 0;}
-  .transfer-marker{display:flex; align-items:center; gap:8px; margin:2px 0 2px 0; padding-left:28px; font-size:11.5px; font-weight:800; color:var(--warn);}
-  .transfer-tip{padding-left:28px; padding-bottom:10px; font-size:11px; color:var(--ink); line-height:1.5; font-weight:600; display:flex; flex-direction:column; align-items:flex-start; gap:2px;}
+  .seg-line-tag{display:inline-flex; align-items:center; gap:5px; font-size:13px; font-weight:800; color:#fff; padding:2px 8px; border-radius:6px; margin:4px 0;}
+  .seg-detail{font-size:13px; color:var(--muted);}
+  .seg-dir{font-size:13px; font-weight:700; color:var(--ink); margin:2px 0;}
+  .transfer-marker{display:flex; align-items:center; gap:8px; margin:2px 0 2px 0; padding-left:28px; font-size:13px; font-weight:800; color:var(--warn);}
+  .transfer-tip{padding-left:28px; padding-bottom:10px; font-size:13px; color:var(--ink); line-height:1.5; font-weight:600; display:flex; flex-direction:column; align-items:flex-start; gap:2px;}
   .transfer-tip.muted{color:var(--muted); font-weight:500;}
   .tip-link{
     display:inline-flex; align-items:center; gap:3px; margin-top:5px; margin-left:0;
     padding:5px 10px; border-radius:8px; background:var(--paper); border:1px solid var(--line-border);
-    color:var(--ink); font-size:11px; font-weight:800; text-decoration:none; width:fit-content;
+    color:var(--ink); font-size:13px; font-weight:800; text-decoration:none; width:fit-content;
   }
   .tip-link:active{opacity:.7;}
   .tip-link-row{display:flex; gap:6px; flex-wrap:wrap; margin-top:5px;}
-  .tip-hint{font-size:10.5px; color:var(--muted); font-weight:500; margin-top:4px; font-style:italic;}
+  .tip-hint{font-size:13px; color:var(--muted); font-weight:500; margin-top:4px; font-style:italic;}
   .warn-banner{
     background:#FBEFE7; border:1px solid #E8C4A8; color:var(--warn); border-radius:10px; padding:10px 12px;
-    font-size:12px; font-weight:700; margin-bottom:14px; line-height:1.5;
+    font-size:13px; font-weight:700; margin-bottom:14px; line-height:1.5;
   }
   .route-empty{text-align:center; padding:32px 20px; color:var(--muted); font-size:13px;}
 
-  footer{margin-top:28px; padding-top:16px; border-top:1px solid var(--line-border); font-size:11.5px; color:var(--muted); line-height:1.6;}
+  footer{margin-top:28px; padding-top:16px; border-top:1px solid var(--line-border); font-size:13px; color:var(--muted); line-height:1.6;}
 
   .brand-footer{
     margin-top:18px; padding:16px; border-radius:12px; background:var(--card); border:1px solid var(--line-border);
     display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
   }
   .brand-name{font-weight:900; font-size:14px; letter-spacing:-.01em; color:var(--ink);}
-  .brand-by{font-weight:600; font-size:12px; color:var(--muted); margin-right:4px;}
+  .brand-by{font-weight:600; font-size:13px; color:var(--muted); margin-right:4px;}
   .brand-links{display:flex; gap:10px; flex-wrap:wrap;}
   .brand-links a{
-    font-size:12px; font-weight:700; color:var(--ink); text-decoration:none; padding:6px 12px;
+    font-size:13px; font-weight:700; color:var(--ink); text-decoration:none; padding:6px 12px;
     border-radius:8px; background:var(--paper); border:1px solid var(--line-border); white-space:nowrap;
   }
   .brand-links a:active{opacity:.7;}
@@ -205,11 +206,11 @@ pomiai_subway.html — 버전 로그 (원본: seoul-subway-search.html)
   @media (max-width: 480px){
     body{padding:14px 10px 48px;}
     h1{font-size:20px;}
-    .sub{font-size:12.5px;}
-    .mode-tab{padding:10px 4px; font-size:12.5px;}
-    .pill{padding:6px 10px; font-size:12px;}
-    .cat-pill{padding:5px 10px; font-size:11.5px;}
-    .badge{min-width:20px; height:20px; font-size:9.5px; padding:0 5px;}
+    .sub{font-size:13px;}
+    .mode-tab{padding:10px 4px; font-size:13px;}
+    .pill{padding:6px 10px; font-size:13px;}
+    .cat-pill{padding:5px 10px; font-size:13px;}
+    .badge{min-width:20px; height:20px; font-size:13px; padding:0 5px;}
     .station-name{font-size:15px;}
     .sign-station{font-size:19px;}
     .rd-summary{gap:8px 12px;}
@@ -231,7 +232,7 @@ pomiai_subway.html — 버전 로그 (원본: seoul-subway-search.html)
   .route-tab{min-height:52px; display:flex; flex-direction:column; align-items:center; justify-content:center;}
   .station-card{min-height:38px;}
   html{-webkit-text-size-adjust:100%;}
-#lang-switch{background:#fff;border:1px solid #ddd;color:#444;font-size:11px;font-weight:700;padding:5px 8px;border-radius:8px;cursor:pointer;max-width:150px}
+#lang-switch{background:#fff;border:1px solid #ddd;color:#444;font-size:13px;font-weight:700;padding:5px 8px;border-radius:8px;cursor:pointer;max-width:150px}
 
   /* ---- RTL (Arabic) ---- */
   html[dir="rtl"] header{text-align:right;}
@@ -246,6 +247,10 @@ pomiai_subway.html — 버전 로그 (원본: seoul-subway-search.html)
   html[dir="rtl"] .seg-content{padding-right:10px;padding-left:0;}
   html[dir="rtl"] .transfer-marker, html[dir="rtl"] .transfer-tip{padding-right:28px;padding-left:0;}
   html[dir="rtl"] .clear-btn{right:auto;left:10px;}
+/* 읽기 편하게 (2026.12.27): 휴대폰에서 입력 칸을 누를 때 화면이 저절로 커지지 않게 16px, 키보드로 옮길 때 테두리 표시 */
+@media(pointer:coarse){input:not([type=range]):not([type=color]),select,textarea{font-size:16px!important}}
+:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+  @media(max-width:480px){#lang-switch{position:static!important;display:block;margin:0 0 10px auto;min-height:40px}}
 </style>
 </head>
 <body>
@@ -266,19 +271,19 @@ pomiai_subway.html — 버전 로그 (원본: seoul-subway-search.html)
       <option value="ar">🇸🇦 العربية</option>
     </select>
     <div class="eyebrow">Seoul Capital Area Rail · Station Tool</div>
-    <h1 data-i18n="h1">지하철 역 검색 · 경로 찾기</h1>
+    <h1 id="sub-h1" data-i18n="h1">지하철 역 검색 · 경로 찾기</h1>
     <p class="sub" data-i18n="sub">서울 지하철부터 광역철도·경전철까지, 역 정보를 찾고 최적 경로를 계산해요.</p>
   </header>
 
   <div class="mode-tabs">
-    <div class="mode-tab active" data-mode="search" data-i18n="mode_search">🔍 역 검색</div>
-    <div class="mode-tab" data-mode="route" data-i18n="mode_route">🧭 경로 찾기</div>
+    <div role="button" tabindex="0" class="mode-tab active" data-mode="search" data-i18n="mode_search">🔍 역 검색</div>
+    <div role="button" tabindex="0" class="mode-tab" data-mode="route" data-i18n="mode_route">🧭 경로 찾기</div>
   </div>
 
   <!-- ===== SEARCH MODE ===== -->
   <div class="mode-panel active" id="panel-search">
     <div class="search-box">
-      <input type="text" id="searchInput" data-i18n-placeholder="search_ph" placeholder="역 이름을 입력하세요 (예: 강남, 홍대입구)" autocomplete="off">
+      <input type="text" id="searchInput" aria-labelledby="sub-h1" data-i18n-placeholder="search_ph" placeholder="역 이름을 입력하세요 (예: 강남, 홍대입구)" autocomplete="off">
       <button class="clear-btn" id="clearBtn">✕</button>
     </div>
     <div class="search-hint" id="searchHint" data-i18n="roman_search_hint">🔤 로마자(예: Gangnam)로도 검색할 수 있어요.</div>
@@ -311,8 +316,8 @@ pomiai_subway.html — 버전 로그 (원본: seoul-subway-search.html)
     <div class="field-group">
       <div class="field-label" data-i18n="daytype_label">요일 유형</div>
       <div class="daytype-pills">
-        <div class="day-pill active" data-day="weekday" data-i18n="weekday">평일</div>
-        <div class="day-pill" data-day="weekend" data-i18n="weekend">주말·공휴일</div>
+        <div role="button" tabindex="0" class="day-pill active" data-day="weekday" data-i18n="weekday">평일</div>
+        <div role="button" tabindex="0" class="day-pill" data-day="weekend" data-i18n="weekend">주말·공휴일</div>
       </div>
     </div>
 
@@ -766,7 +771,7 @@ function renderCategoryTabs(){
   const CATEGORY_LABEL = {all:t.cat_all, metro:t.cat_metro, wide:t.cat_wide, light:t.cat_light};
   let html = '';
   Object.keys(CATEGORY_LABEL).forEach(cat=>{
-    html += `<div class="cat-pill${activeCategory===cat?' active':''}" data-cat="${cat}">${CATEGORY_LABEL[cat]}</div>`;
+    html += `<div role="button" tabindex="0" class="cat-pill${activeCategory===cat?' active':''}" data-cat="${cat}">${CATEGORY_LABEL[cat]}</div>`;
   });
   categoryTabsEl.innerHTML = html;
   categoryTabsEl.querySelectorAll('.cat-pill').forEach(p=>{
@@ -783,8 +788,8 @@ function renderCategoryTabs(){
 
 function renderTabs(){
   const t = window._T;
-  let html = `<div class="pill active" style="background:#1a1a1a" data-line="">${t.line_all}</div>`;
-  linesInCategory(activeCategory).forEach(no=>{ html += `<div class="pill" style="background:${lineColor(no)}" data-line="${no}">${lineName(no)}</div>`; });
+  let html = `<div class="pill active" role="button" tabindex="0" style="background:#1a1a1a" data-line="">${t.line_all}</div>`;
+  linesInCategory(activeCategory).forEach(no=>{ html += `<div class="pill" role="button" tabindex="0" style="background:${lineColor(no)};color:${lineInk(no)}" data-line="${no}">${lineName(no)}</div>`; });
   lineTabsEl.innerHTML = html;
   lineTabsEl.querySelectorAll('.pill').forEach(p=>{
     p.addEventListener('click', ()=>{
@@ -795,7 +800,9 @@ function renderTabs(){
     });
   });
 }
-function badgeHtml(no){ const label = LINES[no].badge || no; return `<div class="badge" style="background:${lineColor(no)}">${label}</div>`; }
+/* 노선 색 위의 글자: 흰색과 검정 가운데 더 잘 보이는 쪽 */
+function lineInk(no){ const h=lineColor(no).replace('#',''); const l=[0,2,4].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255; return v<=.03928?v/12.92:((v+.055)/1.055)**2.4;}); return .2126*l[0]+.7152*l[1]+.0722*l[2]>.179?'#000':'#fff'; }
+function badgeHtml(no){ const label = LINES[no].badge || no; return `<div class="badge" style="background:${lineColor(no)};color:${lineInk(no)}">${label}</div>`; }
 function getResults(){
   const q = input.value.trim();
   let names = ALL_STATIONS;
@@ -822,7 +829,7 @@ function renderCard(name){
   const t = window._T;
   const lines = stationLines(name);
   const isTransfer = lines.length>1;
-  return `<div class="station-card${selectedStation===name?' selected':''}" data-name="${name}">
+  return `<div role="button" tabindex="0" class="station-card${selectedStation===name?' selected':''}" data-name="${name}">
     <div class="card-top"><div><div class="station-name">${name}</div>${romanTag(name)}</div><div class="badges">${lines.map(badgeHtml).join('')}</div></div>
     ${isTransfer ? `<div class="transfer-tag">${tr(t.transfer_tag,{lines: lines.map(l=>lineName(l)).join(' · ')})}</div>` : ''}
   </div>`;
@@ -1143,6 +1150,25 @@ renderTabs();
 renderSearch();
 updateWaypointCount();
 applyI18n();
+</script>
+<script>
+/* 읽기 편하게 (2026.12.27): 이름 없는 입력 칸에 가까운 이름표를 잇고, 누르는 칸을 키보드로도 쓰게 한다 */
+(() => {
+  let n = 0;
+  const NAME = '.fl,.cl,label,.sr-label,.fx-label,.conv-label';
+  for (const e of document.querySelectorAll('input:not([type=hidden]):not([type=file]),select,textarea')) {
+    if (e.labels && e.labels.length || e.getAttribute('aria-label') || e.getAttribute('aria-labelledby')) continue;
+    if (e.id === 'lang-switch') { e.setAttribute('aria-label', 'Language'); continue; }
+    let t = null;
+    for (let b = e, i = 0; b && b !== document.body && i < 3 && !t; b = b.parentElement, i++) {
+      for (let p = b.previousElementSibling; p && !t; p = p.previousElementSibling) t = p.matches(NAME) ? p : null;
+      if (!t && b.nextElementSibling && b.nextElementSibling.matches('label')) t = b.nextElementSibling;
+    }
+    if (t) { t.id = t.id || 'nm' + ++n; e.setAttribute('aria-labelledby', t.id); }
+  }
+  for (const e of document.querySelectorAll('.htab,.tab,.ctry,.ttab')) if (!/^(BUTTON|A)$/.test(e.tagName)) { e.setAttribute('role', 'button'); e.tabIndex = 0; }
+  document.addEventListener('keydown', k => { const e = k.target; if ((k.key === 'Enter' || k.key === ' ') && e.getAttribute && e.getAttribute('role') === 'button' && e.tagName !== 'BUTTON') { k.preventDefault(); e.click(); } });
+})();
 </script>
 </body>
 </html>

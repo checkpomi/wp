@@ -2,13 +2,14 @@
 <html lang="ko" id="html-root">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <!--
 ===================================================
 pomiai_calculator.html — 버전 로그
 ===================================================
-현재 버전: 2026.08.18
-최종 수정: 2026.08.18
+현재 버전: 2026.12.27
+2026.12.27: 글자를 13px 이상으로 키우고 흐린 글씨를 진하게, 휴대폰에서 두 손가락 확대를 허용, 입력 칸 이름표 연결
+최종 수정: 2026.12.27
 변경 내역 (최신순):
   - 2026.08.18  11개 언어(ko/en/ja + zh_CN/zh_TW/de/fr/nl/sv/no/da/ar) UI 완전 지원
       · I18N 키를 6개(탭+타이틀)→48개로 확장: mode-badge, 히스토리, 메모,
@@ -46,7 +47,7 @@ pomiai_calculator.html — 버전 로그
   --accent:#8b82f0;--accent2:#c8c4f8;--accent-glow:rgba(139,130,240,.25);
   --amber:#f5c842;--amber2:#fde68a;
   --red:#f87171;--green:#6ee7b7;
-  --text:#f0f0f8;--text2:#9090b8;--text3:#4a4a6a;
+  --text:#f0f0f8;--text2:#b0b0d0;--text3:#9090b4;
   --btn-num:#181828;--btn-op:#1e1832;--btn-fn:#121220;
   --r:14px;--r-sm:10px;--r-xs:8px;
 }
@@ -63,7 +64,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
 #logo{font-size:13px;font-weight:600;color:var(--accent2);letter-spacing:1.5px}
 #logo span{color:var(--text3);font-weight:400}
 #theme-tog{background:none;border:1px solid var(--border2);color:var(--text3);border-radius:20px;
-  padding:4px 10px;font-size:11px;cursor:pointer;transition:.2s}
+  padding:4px 10px;font-size:13px;cursor:pointer;transition:.2s}
 #theme-tog:hover{border-color:var(--accent);color:var(--accent)}
 
 /* ── DISPLAY ── */
@@ -82,17 +83,17 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
 #result.error{color:var(--red)!important}
 #result.flash{animation:flash .12s ease-out}
 @keyframes flash{0%{opacity:.4}100%{opacity:1}}
-#memory-ind{position:absolute;top:10px;left:14px;font-size:10px;color:var(--amber);
+#memory-ind{position:absolute;top:10px;left:14px;font-size:13px;color:var(--amber);
   background:rgba(245,200,66,.1);border:1px solid rgba(245,200,66,.2);border-radius:4px;
   padding:1px 6px;display:none}
 #memory-ind.show{display:block}
-#mode-badge{position:absolute;top:10px;right:14px;font-size:10px;color:var(--accent);
+#mode-badge{position:absolute;top:10px;right:14px;font-size:13px;color:var(--accent);
   background:var(--accent-glow);border:1px solid rgba(139,130,240,.3);border-radius:4px;padding:1px 6px}
 
 /* ── TABS ── */
 #tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--border);
   border-radius:var(--r-sm);padding:4px}
-.tab{flex:1;padding:6px 4px;font-size:12px;font-weight:500;color:var(--text3);
+.tab{flex:1;padding:6px 4px;font-size:13px;font-weight:500;color:var(--text3);
   background:transparent;border:none;border-radius:var(--r-xs);cursor:pointer;transition:.18s;
   white-space:nowrap}
 .tab:hover{color:var(--text2);background:var(--surface2)}
@@ -137,9 +138,9 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
   display:flex;flex-direction:column;overflow:hidden}
 .side-head{padding:11px 14px;border-bottom:1px solid var(--border);display:flex;
   align-items:center;justify-content:space-between;flex-shrink:0}
-.side-head-title{font-size:12px;font-weight:600;color:var(--text2);letter-spacing:1px;text-transform:uppercase}
+.side-head-title{font-size:13px;font-weight:600;color:var(--text2);letter-spacing:1px;text-transform:uppercase}
 .side-head-btn{background:none;border:1px solid var(--border2);color:var(--text3);
-  border-radius:6px;padding:3px 9px;font-size:11px;cursor:pointer;transition:.15s}
+  border-radius:6px;padding:3px 9px;font-size:13px;cursor:pointer;transition:.15s}
 .side-head-btn:hover{border-color:var(--red);color:var(--red)}
 
 /* 히스토리 */
@@ -148,21 +149,21 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
 #hist-list::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
 .hist-item{padding:8px 14px;cursor:pointer;transition:.1s;border-bottom:1px solid rgba(255,255,255,.03)}
 .hist-item:hover{background:var(--surface2)}
-.hist-expr{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist-expr{font-size:13px;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hist-res{font-size:14px;font-weight:500;color:var(--accent2);font-family:'DM Mono',monospace}
-.hist-memo{font-size:10px;color:var(--amber);margin-top:2px;font-style:italic}
-.hist-time{font-size:10px;color:var(--text3);float:right;margin-top:2px}
-#hist-empty{padding:24px;text-align:center;color:var(--text3);font-size:12px}
+.hist-memo{font-size:13px;color:var(--amber);margin-top:2px;font-style:italic}
+.hist-time{font-size:13px;color:var(--text3);float:right;margin-top:2px}
+#hist-empty{padding:24px;text-align:center;color:var(--text3);font-size:13px}
 
 /* 메모 */
 #memo-wrap{padding:10px 12px;border-top:1px solid var(--border);flex-shrink:0}
 #memo-input{width:100%;background:var(--surface2);border:1px solid var(--border2);color:var(--text);
-  border-radius:var(--r-xs);padding:7px 10px;font-size:12px;font-family:'DM Sans',sans-serif;
+  border-radius:var(--r-xs);padding:7px 10px;font-size:13px;font-family:'DM Sans',sans-serif;
   outline:none;resize:none;height:52px;transition:.15s}
 #memo-input:focus{border-color:var(--accent);background:var(--surface3)}
 #memo-input::placeholder{color:var(--text3)}
 #memo-save{margin-top:6px;width:100%;background:linear-gradient(135deg,var(--accent),#6d64e8);
-  border:none;color:#fff;border-radius:var(--r-xs);padding:7px;font-size:12px;font-weight:600;
+  border:none;color:#fff;border-radius:var(--r-xs);padding:7px;font-size:13px;font-weight:600;
   cursor:pointer;transition:.15s}
 #memo-save:hover{filter:brightness(1.1)}
 
@@ -180,7 +181,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
 .conv-result{font-size:22px;font-weight:500;font-family:'DM Mono',monospace;color:var(--accent2);
   text-align:center;padding:10px 0 4px;min-height:40px}
 .conv-type-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
-.conv-type{padding:5px 10px;font-size:11px;font-weight:500;border:1px solid var(--border2);
+.conv-type{padding:5px 10px;font-size:13px;font-weight:500;border:1px solid var(--border2);
   color:var(--text3);background:transparent;border-radius:20px;cursor:pointer;transition:.15s}
 .conv-type:hover{color:var(--text2);border-color:var(--accent)}
 .conv-type.active{background:var(--accent-glow);color:var(--accent2);border-color:var(--accent)}
@@ -196,10 +197,10 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
 .fx-input:focus{border-color:var(--accent)}
 .fx-result{font-size:28px;font-weight:500;font-family:'DM Mono',monospace;color:var(--accent2);
   text-align:center;padding:14px 0 6px}
-.fx-rate{font-size:11px;color:var(--text3);text-align:center;margin-bottom:4px}
-#fx-update{font-size:11px;color:var(--text3);text-align:center;margin-top:6px}
+.fx-rate{font-size:13px;color:var(--text3);text-align:center;margin-bottom:4px}
+#fx-update{font-size:13px;color:var(--text3);text-align:center;margin-top:6px}
 #fx-refresh{background:none;border:1px solid var(--border2);color:var(--text3);border-radius:6px;
-  padding:5px 12px;font-size:12px;cursor:pointer;transition:.15s;width:100%;margin-top:8px}
+  padding:5px 12px;font-size:13px;cursor:pointer;transition:.15s;width:100%;margin-top:8px}
 #fx-refresh:hover{border-color:var(--accent2);color:var(--accent2)}
 .fx-loading{color:var(--text3);text-align:center;padding:20px;font-size:13px}
 
@@ -218,12 +219,16 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
-.langbtn{background:var(--surface3);border:1px solid var(--border2);color:var(--accent2);font-size:10px;font-weight:700;padding:4px 8px;border-radius:7px;cursor:pointer}
+.langbtn{background:var(--surface3);border:1px solid var(--border2);color:var(--accent2);font-size:13px;font-weight:700;padding:4px 8px;border-radius:7px;cursor:pointer}
 .langsel{margin-left:auto;background:var(--surface3);border:1px solid var(--border2);color:var(--accent2);
-  font-size:11px;font-weight:600;padding:4px 8px;border-radius:7px;cursor:pointer;outline:none;max-width:120px}
+  font-size:13px;font-weight:600;padding:4px 8px;border-radius:7px;cursor:pointer;outline:none;max-width:120px}
 .langsel:hover{border-color:var(--accent)}
 .pomiai-brand-footer{max-width:900px;margin:16px auto 4px;padding:14px;border-radius:12px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.pomiai-brand-footer a{font-size:11px;font-weight:700;color:var(--accent2);text-decoration:none;padding:6px 10px;border-radius:8px;background:var(--surface3);border:1px solid var(--border2);margin-left:6px}
+.pomiai-brand-footer a{font-size:13px;font-weight:700;color:var(--accent2);text-decoration:none;padding:6px 10px;border-radius:8px;background:var(--surface3);border:1px solid var(--border2);margin-left:6px}
+/* 읽기 편하게 (2026.12.27): 휴대폰에서 입력 칸을 누를 때 화면이 저절로 커지지 않게 16px, 키보드로 옮길 때 테두리 표시 */
+@media(pointer:coarse){input:not([type=range]):not([type=color]),select,textarea{font-size:16px!important}}
+:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+#mode-badge{color:#b3acff}
 </style>
 </head>
 <body>
@@ -297,21 +302,21 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
 
       <!-- 공학 키패드 -->
       <div class="keypad" id="kp-sci">
-        <button class="btn btn-fn" onclick="sciFn('sin')" style="font-size:12px">sin</button>
-        <button class="btn btn-fn" onclick="sciFn('cos')" style="font-size:12px">cos</button>
-        <button class="btn btn-fn" onclick="sciFn('tan')" style="font-size:12px">tan</button>
-        <button class="btn btn-fn" onclick="sciFn('log')" style="font-size:12px">log</button>
-        <button class="btn btn-fn" onclick="sciFn('ln')" style="font-size:12px">ln</button>
-        <button class="btn btn-fn" onclick="sciFn('asin')" style="font-size:11px">sin⁻¹</button>
-        <button class="btn btn-fn" onclick="sciFn('acos')" style="font-size:11px">cos⁻¹</button>
-        <button class="btn btn-fn" onclick="sciFn('atan')" style="font-size:11px">tan⁻¹</button>
+        <button class="btn btn-fn" onclick="sciFn('sin')" style="font-size:13px">sin</button>
+        <button class="btn btn-fn" onclick="sciFn('cos')" style="font-size:13px">cos</button>
+        <button class="btn btn-fn" onclick="sciFn('tan')" style="font-size:13px">tan</button>
+        <button class="btn btn-fn" onclick="sciFn('log')" style="font-size:13px">log</button>
+        <button class="btn btn-fn" onclick="sciFn('ln')" style="font-size:13px">ln</button>
+        <button class="btn btn-fn" onclick="sciFn('asin')" style="font-size:13px">sin⁻¹</button>
+        <button class="btn btn-fn" onclick="sciFn('acos')" style="font-size:13px">cos⁻¹</button>
+        <button class="btn btn-fn" onclick="sciFn('atan')" style="font-size:13px">tan⁻¹</button>
         <button class="btn btn-fn" onclick="sciFn('sqrt')" style="font-size:13px">√</button>
-        <button class="btn btn-fn" onclick="sciFn('sq')" style="font-size:12px">x²</button>
+        <button class="btn btn-fn" onclick="sciFn('sq')" style="font-size:13px">x²</button>
         <button class="btn btn-fn" onclick="sciFn('pi')" style="font-size:14px">π</button>
         <button class="btn btn-fn" onclick="sciFn('e')" style="font-size:14px">e</button>
-        <button class="btn btn-fn" onclick="sciFn('pow')" style="font-size:12px">xʸ</button>
-        <button class="btn btn-fn" onclick="sciFn('fact')" style="font-size:12px">n!</button>
-        <button class="btn btn-fn" onclick="sciFn('inv')" style="font-size:12px">1/x</button>
+        <button class="btn btn-fn" onclick="sciFn('pow')" style="font-size:13px">xʸ</button>
+        <button class="btn btn-fn" onclick="sciFn('fact')" style="font-size:13px">n!</button>
+        <button class="btn btn-fn" onclick="sciFn('inv')" style="font-size:13px">1/x</button>
         <button class="btn btn-clear" onclick="clearAll()">AC</button>
         <button class="btn btn-fn" onclick="backspace()">⌫</button>
         <button class="btn btn-fn" onclick="calcFn('pct')">%</button>
@@ -382,7 +387,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
       </div>
       <div id="hist-list"><div id="hist-empty" data-i18n="hist_empty">계산 기록이 여기에 표시됩니다</div></div>
       <div id="memo-wrap">
-        <textarea id="memo-input" placeholder="다음 계산에 메모를 추가하세요..." data-i18n-placeholder="memo_placeholder"></textarea>
+        <textarea id="memo-input" aria-labelledby="memo-save" placeholder="다음 계산에 메모를 추가하세요..." data-i18n-placeholder="memo_placeholder"></textarea>
         <button id="memo-save" onclick="saveMemo()" data-i18n="memo_save">메모 저장</button>
       </div>
     </div>
@@ -391,7 +396,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
 </div>
 
 <div class="pomiai-brand-footer">
-  <div style="font-size:13px;font-weight:700;color:var(--accent2)"><span style="color:var(--border2);font-weight:600;font-size:11px" data-i18n="footer_by">Product by</span> pomiai</div>
+  <div style="font-size:13px;font-weight:700;color:var(--accent2)"><span style="color:var(--text3);font-weight:600;font-size:13px" data-i18n="footer_by">Product by</span> pomiai</div>
   <div>
     <a href="https://checkpomi.com" target="_blank" rel="noopener">🌐 checkpomi.com</a>
     <a href="https://www.youtube.com/@pomiai_official" target="_blank" rel="noopener">▶ YouTube</a>
@@ -902,7 +907,7 @@ function saveMemo(){
 function showToast(msg){
   let t = document.getElementById('toast-msg');
   if(!t){ t=document.createElement('div'); t.id='toast-msg';
-    t.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1e1e30;border:1px solid #2e2e48;color:#c8c4f8;padding:8px 16px;border-radius:20px;font-size:12px;z-index:999;pointer-events:none;opacity:0;transition:opacity .2s';
+    t.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1e1e30;border:1px solid #2e2e48;color:#c8c4f8;padding:8px 16px;border-radius:20px;font-size:13px;z-index:999;pointer-events:none;opacity:0;transition:opacity .2s';
     document.body.appendChild(t);
   }
   t.textContent=msg; t.style.opacity='1';
@@ -1111,6 +1116,25 @@ if (langSelEl) {
     try{ const url = new URL(location.href); url.searchParams.set('lang', lang); history.replaceState(null,'',url); }catch(e){}
   });
 }
+</script>
+<script>
+/* 읽기 편하게 (2026.12.27): 이름 없는 입력 칸에 가까운 이름표를 잇고, 누르는 칸을 키보드로도 쓰게 한다 */
+(() => {
+  let n = 0;
+  const NAME = '.fl,.cl,label,.sr-label,.fx-label,.conv-label';
+  for (const e of document.querySelectorAll('input:not([type=hidden]):not([type=file]),select,textarea')) {
+    if (e.labels && e.labels.length || e.getAttribute('aria-label') || e.getAttribute('aria-labelledby')) continue;
+    if (e.id === 'lang-switch') { e.setAttribute('aria-label', 'Language'); continue; }
+    let t = null;
+    for (let b = e, i = 0; b && b !== document.body && i < 3 && !t; b = b.parentElement, i++) {
+      for (let p = b.previousElementSibling; p && !t; p = p.previousElementSibling) t = p.matches(NAME) ? p : null;
+      if (!t && b.nextElementSibling && b.nextElementSibling.matches('label')) t = b.nextElementSibling;
+    }
+    if (t) { t.id = t.id || 'nm' + ++n; e.setAttribute('aria-labelledby', t.id); }
+  }
+  for (const e of document.querySelectorAll('.htab,.tab,.ctry,.ttab')) if (!/^(BUTTON|A)$/.test(e.tagName)) { e.setAttribute('role', 'button'); e.tabIndex = 0; }
+  document.addEventListener('keydown', k => { const e = k.target; if ((k.key === 'Enter' || k.key === ' ') && e.getAttribute && e.getAttribute('role') === 'button' && e.tagName !== 'BUTTON') { k.preventDefault(); e.click(); } });
+})();
 </script>
 </body>
 </html>
