@@ -6,6 +6,7 @@
 - 출처 표시만 하면 다시 실을 수 있거나 원문 링크로 안내하는 자료만 모은다.
   한국거래소의 주가·지수는 재배포가 금지되어 있어 싣지 않는다
   (https://www.data.go.kr/data/15094808/openapi.do).
+- 코인 시세는 화면이 코인로어(CoinLore) 공개 API에서 바로 받으므로 여기서 모으지 않는다.
 - 개인의 관심 종목, 보유 현황, 알림 기준은 여기에 넣지 않는다. 이 저장소는 공개되어 있다.
 - 판정, 신호, 점수, 추천은 만들지 않는다.
 - 한 곳이 실패하면 지난 자료를 그대로 두고 sources 에 실패를 남긴다.
@@ -25,7 +26,6 @@ KST = dt.timezone(dt.timedelta(hours=9))
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "market", "latest.json")
 UA = {"User-Agent": "Mozilla/5.0 (compatible; market-collect/1.0)", "Accept-Language": "ko-KR,ko;q=0.9"}
 
-COINS = [("BTC", "bitcoin"), ("ETH", "ethereum"), ("XRP", "ripple"), ("SHIB", "shiba-inu"), ("DOGE", "dogecoin")]
 FX = [("USD", 1), ("JPY", 100), ("EUR", 1), ("CNY", 1)]
 
 # 공시 제목에 든 말로 주제만 나눈다. 좋고 나쁨은 판단하지 않는다. 위에서부터 먼저 맞는 것을 쓴다.
@@ -44,41 +44,6 @@ def get(url, **kw):
     r = requests.get(url, headers={**UA, **kw.pop("headers", {})}, timeout=20, **kw)
     r.raise_for_status()
     return r
-
-
-def parse_coins(rows):
-    by = {r["id"]: r for r in rows}
-    out = []
-    for symbol, cid in COINS:
-        r = by.get(cid)
-        if not r or not r.get("current_price"):
-            continue
-        spark = (r.get("sparkline_in_7d") or {}).get("price") or []
-        out.append({
-            "symbol": symbol, "price": r["current_price"], "currency": "KRW",
-            "pct_24h": r.get("price_change_percentage_24h_in_currency"),
-            "pct_7d": r.get("price_change_percentage_7d_in_currency"),
-            "pct_30d": r.get("price_change_percentage_30d_in_currency"),
-            "ath": r.get("ath"), "ath_date": (r.get("ath_date") or "")[:10],
-            "from_ath_pct": r.get("ath_change_percentage"),
-            "at": r.get("last_updated"),
-            # 7일 시간별 값이 달러 기준이라 선의 모양을 그리는 데만 쓴다
-            "spark": [float("%.6g" % v) for v in spark[::6]],
-        })
-    if len(out) != len(COINS):
-        raise ValueError("코인 %d개 가운데 %d개만 받음" % (len(COINS), len(out)))
-    return out
-
-
-def fetch_coins():
-    key = os.environ.get("COINGECKO_DEMO_KEY", "").strip()
-    if not key:
-        raise LookupError("COINGECKO_DEMO_KEY 가 아직 없음")
-    return parse_coins(get(
-        "https://api.coingecko.com/api/v3/coins/markets",
-        params={"vs_currency": "krw", "ids": ",".join(c for _, c in COINS),
-                "sparkline": "true", "price_change_percentage": "24h,7d,30d"},
-        headers={"x-cg-demo-api-key": key}).json())
 
 
 def parse_fx(content):
@@ -166,7 +131,7 @@ def collect(previous, now, fetchers):
 
 def main():
     now = dt.datetime.now(KST).isoformat(timespec="seconds")
-    doc = collect(load_previous(), now, {"coins": fetch_coins, "fx": fetch_fx, "filings": fetch_filings})
+    doc = collect(load_previous(), now, {"fx": fetch_fx, "filings": fetch_filings})
     print(json.dumps(doc["sources"], ensure_ascii=False, indent=1))
     if not any(s["ok"] for s in doc["sources"].values()):
         print("받은 자료가 하나도 없어 파일을 바꾸지 않음")

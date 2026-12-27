@@ -26,8 +26,6 @@ jobs:
       - name: Install
         run: pip install --quiet requests beautifulsoup4
       - name: Collect
-        env:
-          COINGECKO_DEMO_KEY: ${{ secrets.COINGECKO_DEMO_KEY }}
         run: python scripts/market_collect.py
       - name: Commit data
         run: |
