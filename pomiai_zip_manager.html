@@ -7,17 +7,18 @@
 ===================================================
 pomiai_zip_manager.html — 버전 로그
 ===================================================
-현재 버전: 2026.08.16 | 최종 수정: 2026.08.16
+현재 버전: 2026.12.27 | 최종 수정: 2026.12.27
+2026.12.27: zip.js 주소가 404라 파일이 열리지 않던 오류 수정(cdnjs → jsDelivr, 같은 2.7.44 판)
 변경 내역: §5 표준 다국어 구조(I18N 객체 + data-i18n) 적용, ko/en/ja 지원.
 범위: 툴바·빈 상태·테이블 헤더 등 정적 UI 텍스트(약 20개)만 번역.
 토스트 메시지·비밀번호 모달 설명문 등 JS 템플릿 리터럴 안에 깊게
 박힌 동적 문구는 이번 범위에서 제외 — 추후 별도 작업으로 전체 전환 필요.
-캐시 무효화: ?v=2026.08.16
+캐시 무효화: ?v=2026.12.27
 ===================================================
 -->
 <title id="page-title">pomiai 압축 관리자</title>
 <!-- zip.js: AES-256 암호화/복호화 지원 -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/zip.js/2.7.44/zip-full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@zip.js/zip.js@2.7.44/dist/zip-full.min.js" integrity="sha384-7GshUYqoMlCybKDtW9FagJFKc0J661S4wg5hhOBoUpABULytipfIEPLJB+E8MsFz" crossorigin="anonymous"></script>
 <style>
 :root{
   --bg:#0b0b0d;--panel:#131317;--panel2:#1a1a20;--border:#25252d;
