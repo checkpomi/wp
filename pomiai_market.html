@@ -3,11 +3,12 @@
 <head>
 <!--
 VERSION LOG
-현재 버전: 2026.12.27 | 최종 수정: 2026.12.27
+현재 버전: 2026.12.27b | 최종 수정: 2026.12.27
+2026.12.27b 코인 시세를 화면이 열릴 때 코인로어(CoinLore) 공개 API에서 바로 받음(열쇠 없음, 상업적 이용 가능, 출처 링크 표시).
 2026.12.27 처음 만듦. 데일리 주식 리포트(pomiai_stockreport.html)를 대신함.
   자료는 scripts/market_collect.py 가 만든 data/market/latest.json. 판정·신호·추천·개인 관심 종목은 싣지 않음.
   한국거래소 주가·지수는 재배포가 금지되어 있어 공식 화면으로 연결만 함.
-캐시 갱신: 주소 뒤에 ?v=2026.12.27
+캐시 갱신: 주소 뒤에 ?v=2026.12.27b
 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -74,7 +75,7 @@ footer p{margin:0 0 8px}
 <a href="https://dart.fss.or.kr/" target="_blank" rel="noopener" data-t="dart"></a></div></section>
 <footer>
 <p data-t="disclaimer"></p>
-<p><span data-t="source"></span>: <a href="https://www.coingecko.com/" target="_blank" rel="noopener">Price data by CoinGecko</a> · <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB</a> · <a href="https://dart.fss.or.kr/" target="_blank" rel="noopener">DART</a></p>
+<p><span data-t="source"></span>: <a href="https://www.coinlore.com/" target="_blank" rel="noopener">Data provided by CoinLore</a> · <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB</a> · <a href="https://dart.fss.or.kr/" target="_blank" rel="noopener">DART</a></p>
 <p><a href="https://checkpomi.com/" target="_blank" rel="noopener">pomiai</a></p>
 </footer>
 </main>
@@ -83,36 +84,36 @@ footer p{margin:0 0 8px}
   "use strict";
   var T = {
     ko: { title: "오늘의 시장 한눈에", lead: "추천 없이 사실만 보여 드려요. 자료마다 받은 시각이 달라요.", coins: "코인 시세", fx: "환율", filings: "기업 공시", stocks: "국내 주식",
-      coinNote: "여러 거래소의 값을 모은 원화 환산 가격이라 쓰시는 거래소 가격과 달라요. 누르면 기간별 등락이 나와요. 선은 최근 7일 달러 가격의 흐름이에요.",
+      coinNote: "코인로어가 낸 달러 가격을 원화로 바꾼 값이라 쓰시는 거래소 가격과 달라요. 누르면 기간별 등락이 나와요. 선과 30일 범위는 달러 가격을 지금 환율로 바꾼 값이에요.",
       fxNote: "유럽중앙은행이 평일에 한 번 내는 기준환율을 원화로 바꿔 계산한 값이에요. 은행에서 바꾸는 금액과 달라요. 선은 최근 90일이에요.",
       fileNote: "제목에 든 말로 주제만 나눴어요. 좋고 나쁨을 뜻하지 않으니 규모와 조건은 원문에서 확인하세요.",
       stockNote: "주가와 지수는 한국거래소가 다른 곳에 다시 싣지 못하게 해서, 시세가 나오는 화면으로 바로 연결해요.",
       kospi: "코스피 지수 보기", kosdaq: "코스닥 지수 보기", krx: "한국거래소 통계", dart: "공시 원문 찾기",
       disclaimer: "이 화면은 공개된 자료를 정리한 참고용이에요. 사거나 팔라는 뜻이 아니며, 투자 판단과 결과의 책임은 본인에게 있어요. 거래하기 전에 거래소나 증권사 화면에서 값을 다시 확인하세요.", source: "자료",
       got: "받은 시각", stale: "새 자료를 받지 못해 지난 자료를 보여 드려요.", none: "아직 받은 자료가 없어요.", fail: "자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.", nofile: "이 주제의 공시가 없어요.",
-      p24: "24시간", p7: "7일", p30: "30일", ath: "역대 최고", from: "최고가와 차이", prev: "전 영업일보다", range: "90일 범위", won: "원", basis: "기준일", all: "전체", more: "더 보기",
+      p24: "24시간", p7: "7일", p30: "30일", r30: "30일 범위", prev: "전 영업일보다", range: "90일 범위", won: "원", basis: "기준일", all: "전체", more: "더 보기",
       BTC: "비트코인", ETH: "이더리움", XRP: "XRP", SHIB: "시바이누", DOGE: "도지코인", USD: "미국 달러", JPY: "일본 엔", EUR: "유로", CNY: "중국 위안",
       risk: "거래정지·관리종목", capital: "증자·사채·감자", treasury: "자기주식", dividend: "배당", contract: "공급계약", earnings: "실적", structure: "합병·분할·최대주주", KOSPI: "코스피", KOSDAQ: "코스닥" },
     en: { title: "Market at a Glance", lead: "Facts only, no recommendations. Each section shows when its data was received.", coins: "Crypto", fx: "Exchange rates", filings: "Filings", stocks: "Korean stocks",
-      coinNote: "Prices are averaged across exchanges and shown in won, so they differ from your exchange. Tap a row for more. The line shows the last 7 days in US dollars.",
+      coinNote: "These are CoinLore prices converted to won, so they differ from your exchange. Tap a row for more. The line and 30-day range are US dollar prices converted at the current rate.",
       fxNote: "Calculated in won from the ECB reference rates published once each working day. Banks use different rates. The line shows the last 90 days.",
       fileNote: "Sorted by words in the title only. Topics do not mean good or bad news. Titles are in Korean.",
       stockNote: "The Korea Exchange does not allow its prices to be republished, so these links open pages that show them.",
       kospi: "KOSPI index", kosdaq: "KOSDAQ index", krx: "Korea Exchange data", dart: "Search filings (DART)",
       disclaimer: "For reference only. This is not advice to buy or sell, and you are responsible for your own decisions. Check prices with your exchange or broker before trading.", source: "Sources",
       got: "Received", stale: "New data could not be received, so earlier data is shown.", none: "No data yet.", fail: "Could not load the data. Please try again later.", nofile: "No filings on this topic.",
-      p24: "24 hours", p7: "7 days", p30: "30 days", ath: "All-time high", from: "Below the high", prev: "vs. previous day", range: "90-day range", won: " KRW", basis: "As of", all: "All", more: "Show more",
+      p24: "24 hours", p7: "7 days", p30: "30 days", r30: "30-day range", prev: "vs. previous day", range: "90-day range", won: " KRW", basis: "As of", all: "All", more: "Show more",
       BTC: "Bitcoin", ETH: "Ethereum", XRP: "XRP", SHIB: "Shiba Inu", DOGE: "Dogecoin", USD: "US dollar", JPY: "Japanese yen", EUR: "Euro", CNY: "Chinese yuan",
       risk: "Trading halts", capital: "Share and bond issues", treasury: "Treasury shares", dividend: "Dividends", contract: "Supply contracts", earnings: "Earnings", structure: "Mergers and ownership", KOSPI: "KOSPI", KOSDAQ: "KOSDAQ" },
     ja: { title: "今日の市場ひと目で", lead: "おすすめはせず、事実だけを表示します。受信時刻は項目ごとに違います。", coins: "暗号資産", fx: "為替", filings: "企業の開示", stocks: "韓国株",
-      coinNote: "複数の取引所の価格をまとめたウォン換算値で、ご利用の取引所の価格とは異なります。押すと期間別の騰落が出ます。線は直近7日のドル価格です。",
+      coinNote: "CoinLoreの価格をウォンに換算した値で、ご利用の取引所の価格とは異なります。押すと期間別の騰落が出ます。線と30日の範囲は、ドル価格を現在のレートで換算した値です。",
       fxNote: "欧州中央銀行が平日に1回出す参考レートをウォンに換算した値です。銀行のレートとは異なります。線は直近90日です。",
       fileNote: "題名の言葉で分けただけで、良し悪しを示すものではありません。題名は韓国語です。",
       stockNote: "韓国取引所は株価の再掲載を認めていないため、株価が見られる画面へのリンクを置いています。",
       kospi: "KOSPI指数", kosdaq: "KOSDAQ指数", krx: "韓国取引所の統計", dart: "開示の原文 (DART)",
       disclaimer: "公開資料をまとめた参考用の画面です。売買をすすめるものではなく、投資の判断と結果はご本人の責任です。取引の前に取引所や証券会社の画面で価格を確認してください。", source: "資料",
       got: "受信時刻", stale: "新しい資料を受信できず、前回の資料を表示しています。", none: "まだ資料がありません。", fail: "資料を読み込めませんでした。しばらくしてから開いてください。", nofile: "この項目の開示はありません。",
-      p24: "24時間", p7: "7日", p30: "30日", ath: "過去最高", from: "最高値との差", prev: "前営業日比", range: "90日の範囲", won: "ウォン", basis: "基準日", all: "すべて", more: "もっと見る",
+      p24: "24時間", p7: "7日", p30: "30日", r30: "30日の範囲", prev: "前営業日比", range: "90日の範囲", won: "ウォン", basis: "基準日", all: "すべて", more: "もっと見る",
       BTC: "ビットコイン", ETH: "イーサリアム", XRP: "XRP", SHIB: "柴犬コイン", DOGE: "ドージコイン", USD: "米ドル", JPY: "日本円", EUR: "ユーロ", CNY: "中国人民元",
       risk: "売買停止・管理銘柄", capital: "増資・社債・減資", treasury: "自己株式", dividend: "配当", contract: "供給契約", earnings: "業績", structure: "合併・分割・筆頭株主", KOSPI: "KOSPI", KOSDAQ: "KOSDAQ" }
   };
@@ -172,20 +173,51 @@ footer p{margin:0 0 8px}
     }).join("") || '<p class="empty">' + esc(t.nofile) + "</p>";
   }
   function render() {
-    // 코인 자료를 한 번도 받은 적이 없으면(열쇠 등록 전) 빈 칸 대신 숨긴다
-    var hide = !(data.coins || []).length;
-    $("coins").hidden = hide;
-    document.querySelector('nav a[href="#coins"]').hidden = hide;
-    if (head("coins")) $("coins-list").innerHTML = data.coins.map(function (c) {
-      return "<details><summary>" + name(c.symbol, c.symbol) + line(c.spark) + '<span class="val"><b>' + won(c.price) + "</b>" + pct(c.pct_24h) + "</span></summary><dl>" +
-        cell(t.p24, pct(c.pct_24h)) + cell(t.p7, pct(c.pct_7d)) + cell(t.p30, pct(c.pct_30d)) +
-        cell(t.from, pct(c.from_ath_pct)) + cell(t.ath, won(c.ath) + "<br><small>" + esc(c.ath_date) + "</small>") + "</dl></details>";
-    }).join("");
     if (head("fx", esc(t.basis + " " + ymd(((data.fx || [])[0] || {}).date)))) $("fx-list").innerHTML = data.fx.map(function (f) {
       return "<details><summary>" + name(f.symbol, f.unit + " " + f.symbol) + line(f.spark) + '<span class="val"><b>' + won(f.price) + "</b>" + pct(f.pct) + "</span></summary><dl>" +
         cell(t.prev, pct(f.pct)) + cell(t.range, won(f.low) + " ~ " + won(f.high)) + "</dl></details>";
     }).join("");
     filings();
+  }
+  // 코인: 저장소를 거치지 않고 화면에서 바로 받는다. 순서는 COINS 그대로.
+  var COINS = [["90", "BTC"], ["80", "ETH"], ["58", "XRP"], ["45088", "SHIB"], ["2", "DOGE"]];
+  var coins = null, spark = {}, sparkAt = 0, busy = false;
+  function api(path) {
+    return fetch("https://api.coinlore.net/api/v2/" + path).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
+  }
+  function renderCoins(failed) {
+    if (!coins) { $("coins-list").innerHTML = '<p class="empty">' + esc(t.fail) + "</p>"; return; }
+    var old = failed || Date.now() - new Date(coins.at) > 36e5, list = $("coins-list");
+    var open = Array.prototype.map.call(list.querySelectorAll("details[open]"), function (d) { return d.dataset.k; });
+    $("coins-at").innerHTML = esc(t.got + " " + stamp(coins.at)) + (old ? '<br><span class="warn">' + esc(t.stale) + "</span>" : "");
+    list.innerHTML = COINS.map(function (c) {
+      var q = coins.by[c[0]] || {}, usd = parseFloat(q.price_usd), a = (spark[c[0]] || []).concat(isNum(usd) ? usd : []), many = a.length > 1;
+      return '<details data-k="' + c[1] + '"' + (open.indexOf(c[1]) < 0 ? "" : " open") + "><summary>" + name(c[1], c[1]) + line(a) +
+        '<span class="val"><b>' + won(parseFloat(q.price)) + "</b>" + pct(parseFloat(q.percent_change_24h)) + "</span></summary><dl>" +
+        cell(t.p24, pct(parseFloat(q.percent_change_24h))) + cell(t.p7, pct(parseFloat(q.percent_change_7d))) +
+        cell(t.p30, pct(many ? (usd / a[0] - 1) * 100 : NaN)) +
+        cell(t.r30, many ? won(Math.min.apply(null, a) * coins.rate) + " ~ " + won(Math.max.apply(null, a) * coins.rate) : "-") + "</dl></details>";
+    }).join("");
+  }
+  function loadCoins() {
+    if (busy) return;
+    busy = true;
+    var ids = COINS.map(function (c) { return c[0]; }).join(",");
+    // 30일 흐름은 6시간마다 한 점이라 한 시간에 한 번만 받는다. 못 받아도 가격은 보여 준다.
+    var trend = Date.now() - sparkAt < 36e5 ? Promise.resolve() : api("sparklines/?ids=" + ids + "&period=30d").then(function (d) {
+      Object.keys(d.data).forEach(function (k) { spark[d.data[k].id] = d.data[k].prices.filter(isNum); });
+      sparkAt = Date.now();
+    }).catch(function () {});
+    Promise.all([api("ticker/?id=" + ids + "&currency=KRW"), trend]).then(function (res) {
+      var d = res[0], by = {};
+      if (d.meta.currency !== "KRW") throw new Error("currency");
+      d.data.forEach(function (q) { by[q.id] = q; });
+      coins = { by: by, at: d.meta.synced_at, rate: parseFloat(d.meta.rate_per_usd) };
+      renderCoins(false);
+    }).catch(function () { renderCoins(true); }).then(function () { busy = false; });
   }
   $("topics").addEventListener("click", function (e) {
     var b = e.target.closest("button");
@@ -197,11 +229,13 @@ footer p{margin:0 0 8px}
       if (!r.ok) throw new Error(r.status);
       return r.json();
     }).then(function (d) { data = d; render(); }).catch(function () {
-      if (!data) ["coins", "fx", "filings"].forEach(function (n) { $(n + "-list").innerHTML = '<p class="empty">' + esc(t.fail) + "</p>"; });
+      if (!data) ["fx", "filings"].forEach(function (n) { $(n + "-list").innerHTML = '<p class="empty">' + esc(t.fail) + "</p>"; });
     });
   }
   load();
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) load(); });
+  loadCoins();
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { load(); loadCoins(); } });
+  setInterval(function () { if (!document.hidden) loadCoins(); }, 6e4);
 })();
 </script>
 </body>
