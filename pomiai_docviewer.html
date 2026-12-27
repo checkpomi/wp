@@ -20,8 +20,8 @@ JS 템플릿 리터럴 안에 깊게 박힌 동적 문구는 이번 범위에서
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
 :root{
-  --bg:#0e0e10;--panel:#16161a;--border:#242428;--accent:#7F77DD;--accent2:#5DCAA5;
-  --text:#e2e2e8;--text2:#b0b0b8;--text3:#94949e;
+  --bg:#0b0b0b;--panel:#151412;--border:#332d20;--accent:#d4af37;--accent2:#f0d98a;
+  --text:#f3eee2;--text2:#c9c0ae;--text3:#b5ab9a;
   --toolbar-h:52px;--sidebar-w:250px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -37,9 +37,9 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 .tb-btn{display:flex;align-items:center;gap:4px;background:transparent;border:1px solid var(--border);
   color:var(--text2);border-radius:6px;padding:5px 9px;font-size:13px;cursor:pointer;
   transition:.15s;white-space:nowrap;flex-shrink:0}
-.tb-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(127,119,221,.08)}
+.tb-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(212,175,55,.08)}
 #search-wrap{flex:1;max-width:260px;min-width:80px;position:relative;display:flex;align-items:center}
-#search-input{width:100%;background:#0a0a0d;border:1px solid var(--border);color:var(--text);
+#search-input{width:100%;background:#0b0b0b;border:1px solid var(--border);color:var(--text);
   border-radius:6px;padding:5px 60px 5px 9px;font-size:13px;outline:none;transition:.15s}
 #search-input:focus{border-color:var(--accent)}
 #search-input::placeholder{color:var(--text3)}
@@ -73,8 +73,8 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 #toc-list::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
 .toc-item{padding:5px 12px;font-size:13px;color:var(--text2);cursor:pointer;transition:.1s;
   border-left:2px solid transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.toc-item:hover{background:#1e1e24;color:var(--text);border-left-color:var(--border)}
-.toc-item.toc-active{color:var(--accent);border-left-color:var(--accent);background:rgba(127,119,221,.06)}
+.toc-item:hover{background:#1e1c17;color:var(--text);border-left-color:var(--border)}
+.toc-item.toc-active{color:var(--accent);border-left-color:var(--accent);background:rgba(212,175,55,.06)}
 .toc-h1{font-weight:600}
 .toc-h2{padding-left:22px;font-size:13px}
 .toc-h3{padding-left:32px;font-size:13px;color:var(--text3)}
@@ -91,17 +91,17 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
 #drop-zone{width:100%;max-width:520px;border:2px dashed var(--border);border-radius:14px;
   padding:60px 40px;text-align:center;cursor:pointer;transition:.2s;
   display:flex;flex-direction:column;align-items:center;gap:14px}
-#drop-zone:hover,#drop-zone.drag{border-color:var(--accent);background:rgba(127,119,221,.04)}
+#drop-zone:hover,#drop-zone.drag{border-color:var(--accent);background:rgba(212,175,55,.04)}
 #drop-zone .dz-icon{font-size:46px;opacity:.35}
 #drop-zone h2{font-size:17px;font-weight:600;color:var(--text)}
 #drop-zone p{font-size:13px;color:var(--text2);line-height:1.7}
 .dz-formats{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
 .fmt-badge{background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:3px 9px;font-size:13px;color:var(--text2)}
-.fmt-badge.word{border-color:rgba(127,119,221,.5);color:var(--accent)}
-.fmt-badge.hwp{border-color:rgba(93,202,165,.5);color:var(--accent2)}
-#open-btn-dz{background:#665dc9;border:none;color:#fff;border-radius:7px;
+.fmt-badge.word{border-color:rgba(212,175,55,.5);color:var(--accent)}
+.fmt-badge.hwp{border-color:rgba(240,217,138,.5);color:var(--accent2)}
+#open-btn-dz{background:#d4af37;border:none;color:#1a1405;border-radius:7px;
   padding:9px 26px;font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
-#open-btn-dz:hover{background:#6d65cc}
+#open-btn-dz:hover{background:#e6c65c}
 
 /* LOADING */
 #loading{display:none;flex-direction:column;align-items:center;justify-content:center;
@@ -737,7 +737,7 @@ function buildTOC(page){
   const list=document.getElementById('toc-list');
   list.innerHTML='';tocItems=[];
   const hs=page.querySelectorAll('h1,h2,h3,h4');
-  if(!hs.length){list.innerHTML='<div style="padding:12px 14px;font-size:13px;color:#444">목차 없음</div>';return;}
+  if(!hs.length){list.innerHTML='<div style="padding:12px 14px;font-size:13px;color:var(--text3)">목차 없음</div>';return;}
   hs.forEach((h,i)=>{
     h.id='hd-'+i;
     const d=document.createElement('div');

@@ -34,13 +34,13 @@ pomiai_qr.html — 버전 로그
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap');
 :root{
-  --bg:#08080e;--s1:#0e0e18;--s2:#131320;--s3:#191928;--s4:#202032;
-  --bd:#1c1c2e;--bd2:#262640;--bd3:#303050;
-  --ac:#6c5ce8;--ac2:#9b8ff5;--ac3:rgba(108,92,232,.15);--ac4:rgba(108,92,232,.08);
+  --bg:#0b0b0b;--s1:#121110;--s2:#171613;--s3:#1e1c17;--s4:#26231c;
+  --bd:#2a261c;--bd2:#3a3425;--bd3:#4a4230;
+  --ac:#d4af37;--ac2:#f0d98a;--ac3:rgba(212,175,55,.15);--ac4:rgba(212,175,55,.08);
   --go:#d4924a;--go2:#f0b060;--go3:rgba(212,146,74,.12);
   --te:#28c4a0;--te2:#4eddb8;--te3:rgba(40,196,160,.12);
   --re:#e05555;--re2:#ff8080;--re3:rgba(224,85,85,.12);
-  --tx:#eeeaf8;--tx2:#b7b3cd;--tx3:#9591b0;--tx4:#2c2a3c;
+  --tx:#f3eee2;--tx2:#c9c0ae;--tx3:#b5ab9a;--tx4:#3a3425;
   --sh:0 4px 24px rgba(0,0,0,.5);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -73,7 +73,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .card-title{font-size:14px;font-weight:600;color:var(--tx2);letter-spacing:.5px;
   text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px}
 .card-title::before{content:'';width:3px;height:14px;
-  background:linear-gradient(var(--ac2),var(--te));border-radius:2px}
+  background:linear-gradient(var(--ac2),var(--ac));border-radius:2px}
 
 /* ── 폼 공통 ── */
 .fl{font-size:13px;color:var(--tx3);font-weight:600;letter-spacing:1.2px;
@@ -82,7 +82,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
   border-radius:10px;padding:10px 13px;font-size:14px;font-family:'DM Sans',sans-serif;
   outline:none;transition:.15s;width:100%;-webkit-appearance:none}
 .fi:focus,.fs:focus{border-color:var(--ac);background:var(--s4)}
-.fi::placeholder{color:#8a87a3}
+.fi::placeholder{color:#b5ab9a}
 .fm{background:var(--s3);border:1px solid var(--bd2);color:var(--tx);
   border-radius:10px;padding:10px 13px;font-size:13px;
   font-family:'DM Mono',monospace;outline:none;transition:.15s;width:100%;
@@ -90,14 +90,14 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .fm:focus{border-color:var(--ac)}
 
 /* ── 버튼 ── */
-.btn{background:linear-gradient(135deg,var(--ac),#4a38c0);border:none;color:#fff;
+.btn{background:linear-gradient(135deg,#e6c65c,var(--ac));border:none;color:#1a1405;
   border-radius:11px;padding:12px 20px;font-size:14px;font-weight:600;
   cursor:pointer;transition:.2s;font-family:'DM Sans',sans-serif;
-  box-shadow:0 4px 16px rgba(108,92,232,.28)}
+  box-shadow:0 4px 16px rgba(212,175,55,.28)}
 .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .btn:active{transform:none;filter:brightness(.96)}
 .btn.full{width:100%}
-.btn.go{background:linear-gradient(135deg,var(--te),#1a8c72);box-shadow:0 4px 16px rgba(40,196,160,.22)}
+.btn.go{background:linear-gradient(135deg,#f7e7ae,var(--ac2));box-shadow:0 4px 16px rgba(240,217,138,.18)}
 .btn.sm{padding:8px 14px;font-size:13px;border-radius:8px}
 .btn.outline{background:transparent;border:1px solid var(--bd2);color:var(--tx2);box-shadow:none}
 .btn.outline:hover{border-color:var(--ac);color:var(--ac2);filter:none;transform:none;background:var(--ac4)}
@@ -111,7 +111,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .result{background:var(--s2);border:1px solid var(--bd2);border-radius:12px;
   padding:16px;margin-top:14px;display:none}
 .result.show{display:block;animation:fadeIn .25s ease}
-.res-val{font-family:'DM Mono',monospace;font-size:15px;color:var(--te2);
+.res-val{font-family:'DM Mono',monospace;font-size:15px;color:var(--ac2);
   word-break:break-all;line-height:1.7}
 .res-label{font-size:13px;color:var(--tx3);letter-spacing:1px;margin-bottom:6px;font-weight:600;text-transform:uppercase}
 .res-actions{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
@@ -124,7 +124,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 #qr-canvas{border-radius:12px;max-width:220px;display:block;margin:0 auto;display:none}
 #qr-placeholder{width:200px;height:200px;margin:0 auto;background:var(--s3);
   border:2px dashed var(--bd2);border-radius:12px;display:flex;align-items:center;
-  justify-content:center;color:#8a87a3;font-size:13px}
+  justify-content:center;color:#b5ab9a;font-size:13px}
 .qr-type-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .qt{padding:6px 14px;font-size:13px;font-weight:500;border:1px solid var(--bd2);
   color:var(--tx3);background:transparent;border-radius:20px;cursor:pointer;transition:.15s}
@@ -148,7 +148,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
 /* ── 비밀번호 ── */
 .pw-display{background:var(--s2);border:1px solid var(--bd2);border-radius:12px;
   padding:18px;margin-bottom:14px;display:flex;align-items:center;gap:10px;min-height:60px}
-.pw-text{font-family:'DM Mono',monospace;font-size:17px;color:var(--te2);
+.pw-text{font-family:'DM Mono',monospace;font-size:17px;color:var(--ac2);
   flex:1;word-break:break-all;line-height:1.5;user-select:all}
 .pw-strength{display:flex;gap:3px;margin-bottom:12px}
 .ps-bar{flex:1;height:4px;border-radius:2px;background:var(--bd2);transition:.3s}
@@ -224,7 +224,7 @@ html[dir="rtl"] .export-row, html[dir="rtl"] .color-pick-wrap{direction:rtl;}
 /* 읽기 편하게 (2026.12.27): 휴대폰에서 입력 칸을 누를 때 화면이 저절로 커지지 않게 16px, 키보드로 옮길 때 테두리 표시 */
 @media(pointer:coarse){input:not([type=range]):not([type=color]),select,textarea{font-size:16px!important}}
 :focus-visible{outline:2px solid #d4af37;outline-offset:2px}
-.sec-note{font-size:14px;line-height:1.6;color:var(--te2);margin:-6px 0 16px}
+.sec-note{font-size:14px;line-height:1.6;color:var(--ac2);margin:-6px 0 16px}
 </style>
 </head>
 <body>

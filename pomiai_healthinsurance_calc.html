@@ -33,13 +33,13 @@ pomiai 건강보험료 계산기 (pomiai_healthinsurance_calc.html)
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
 :root{
-  --bg:#08080e;--s1:#0e0e18;--s2:#131320;--s3:#191928;--s4:#202032;
-  --bd:#1c1c2e;--bd2:#262640;--bd3:#303050;
-  --ac:#6c5ce8;--ac2:#9b8ff5;--ac3:rgba(108,92,232,.15);
+  --bg:#0b0b0b;--s1:#121110;--s2:#171613;--s3:#1e1c17;--s4:#26231c;
+  --bd:#2a261c;--bd2:#3a3425;--bd3:#4a4230;
+  --ac:#d4af37;--ac2:#f0d98a;--ac3:rgba(212,175,55,.15);
   --go:#c9963a;--go2:#e8b84b;--go3:rgba(201,150,58,.12);
   --te:#28c4a0;--te2:#4eddb8;--te3:rgba(40,196,160,.12);
   --re:#e05555;--re2:#ff9090;--re3:rgba(224,85,85,.12);
-  --tx:#eeeaf8;--tx2:#b7b3cd;--tx3:#9591b0;--tx4:#2c2a3c;
+  --tx:#f3eee2;--tx2:#c9c0ae;--tx3:#b5ab9a;--tx4:#3a3425;
   --sh:0 4px 24px rgba(0,0,0,.5);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -69,21 +69,21 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .sec-sub{font-size:13px;color:var(--tx2);margin-bottom:18px;line-height:1.6}
 .card{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:var(--sh)}
 .card-title{font-size:13px;font-weight:700;color:var(--tx2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
-.card-title::before{content:'';width:3px;height:12px;background:linear-gradient(var(--ac2),var(--te));border-radius:2px}
+.card-title::before{content:'';width:3px;height:12px;background:linear-gradient(var(--ac2),var(--ac));border-radius:2px}
 .fl{font-size:13px;color:var(--tx3);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;display:block}
 .fi{background:var(--s3);border:1px solid var(--bd2);color:var(--tx);border-radius:10px;padding:10px 12px;font-size:14px;font-family:'DM Mono',monospace;outline:none;transition:.15s;width:100%}
 .fi:focus{border-color:var(--ac)}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .fld{margin-bottom:12px}
 .hint{font-size:13px;color:var(--tx3);margin-top:4px;line-height:1.5}
-.btn{background:linear-gradient(135deg,var(--ac),#4a38c0);border:none;color:#fff;border-radius:11px;padding:13px 20px;font-size:14px;font-weight:700;cursor:pointer;transition:.2s;font-family:'DM Sans',sans-serif;box-shadow:0 4px 16px rgba(108,92,232,.28);width:100%}
+.btn{background:linear-gradient(135deg,#e6c65c,var(--ac));border:none;color:#1a1405;border-radius:11px;padding:13px 20px;font-size:14px;font-weight:700;cursor:pointer;transition:.2s;font-family:'DM Sans',sans-serif;box-shadow:0 4px 16px rgba(212,175,55,.28);width:100%}
 .btn:hover{filter:brightness(1.08)}
 .res-box{background:var(--s2);border:1px solid var(--bd2);border-radius:14px;padding:18px;margin-top:14px;display:none}
 .res-box.show{display:block;animation:fi .25s ease}
 .res-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--bd)}
 .res-row:last-child{border-bottom:none}
 .res-label{font-size:13px;color:var(--tx2)}
-.res-val{font-size:14.5px;font-weight:600;font-family:'DM Mono',monospace;color:var(--te2)}
+.res-val{font-size:14.5px;font-weight:600;font-family:'DM Mono',monospace;color:var(--ac2)}
 .res-total{background:var(--ac3);border:1px solid var(--ac);border-radius:12px;padding:14px 16px;margin-top:10px;display:flex;justify-content:space-between;align-items:center}
 .res-total .res-label{color:var(--ac2);font-weight:700;font-size:13px}
 .res-total .res-val{color:#fff;font-size:20px}
