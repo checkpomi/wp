@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!--
+VERSION LOG
+현재 버전: 2026.12.27 | 최종 수정: 2026.12.27
+2026.12.27 처음 만듦. SNS에서 화제인 상품을 유행 하나에 카드 한 장으로 모음.
+  고치는 곳은 아래 <script id="data"> 하나. 카드마다 근거 문장(ev)에 숫자, 누가 냈는지, 날짜, 주소를 적음.
+  남의 사진과 영상은 싣지 않고 각 앱의 검색 화면으로 연결함. 광고·제휴 링크 없음.
+  서로 다른 곳의 숫자는 더하거나 견주지 않으므로 순위 번호를 매기지 않음.
+캐시 갱신: 주소 뒤에 ?v=2026.12.27
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>요즘 SNS에서 본 그거 – 화제 상품 모음 | pomiai</title>
+<meta name="claude:search" content="틱톡, 인스타그램, 유튜브에서 화제인 상품을 한 장씩 모아 보여 주는 한국어 화면. 왜 화제인지 숫자와 출처, 날짜를 함께 적고, 줄임말로도 찾을 수 있다. 검은 바탕에 금색 카드 목록.">
+<meta name="description" content="틱톡·인스타그램에서 자꾸 보이는 그 상품, 이름과 화제인 까닭을 출처와 날짜까지 한 화면에서 봅니다. 줄임말로도 찾을 수 있고 광고 링크가 없습니다.">
+<link rel="canonical" href="https://checkpomi.github.io/wp/pomiai_trends.html">
+<meta property="og:title" content="요즘 SNS에서 본 그거">
+<meta property="og:description" content="자꾸 보이는 그 상품, 이름과 화제인 까닭을 출처와 함께.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{color-scheme:dark;--bg:#0b0b0b;--card:#151412;--line:#332d20;--ink:#f3eee2;--mute:#b5ab9a;--gold:#d4af37;--gold2:#f0d98a;--warn:#ffb38a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+@media(max-width:760px){html{scroll-padding-top:136px}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1080px;margin:0 auto;padding:22px 16px 40px}
+h1,h2,h3{font-family:"Noto Serif KR",serif;margin:0;line-height:1.35}
+h1{font-size:clamp(28px,7vw,42px);color:var(--gold2)}
+h2{font-size:21px;color:var(--gold2)}
+h3{font-size:20px}
+p{margin:0}a{color:var(--gold)}
+.lead{margin-top:6px;max-width:36em}
+.note{color:var(--mute);font-size:14px;margin-top:4px}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);margin:14px -16px 0;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px}
+input{flex:1 1 260px;min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit}
+input::placeholder{color:var(--mute);opacity:1}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+button,.go a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;text-decoration:none;white-space:nowrap;cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1405;font-weight:700}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+section{padding-top:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin-top:12px}
+article{display:flex;flex-direction:column;gap:12px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+article:target{border-color:var(--gold)}
+.top{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;align-items:center}
+svg{width:60px;height:60px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.aka{color:var(--mute);font-size:14px}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+li{padding-left:12px;border-left:2px solid var(--gold)}
+li a{display:inline-block;padding:4px 0;font-size:14px}
+.care{font-size:15px;color:var(--warn)}
+.care a{color:inherit}
+.go{display:grid;grid-template-columns:auto auto auto auto;gap:6px;margin-top:auto}
+.go a{padding:0 4px;font-size:14px;border-color:#5b4c1e}
+.empty{padding:18px 0;color:var(--mute)}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);display:grid;gap:8px;max-width:48em}
+</style>
+</head>
+<body>
+<main>
+<h1>요즘 SNS에서 본 그거</h1>
+<p class="lead">자꾸 보이는 그 상품, 이름과 화제인 까닭을 출처와 함께 모았어요.</p>
+<p class="note" id="at"></p>
+<div class="bar"><input id="q" type="search" placeholder="두쫀쿠처럼 줄임말로도 찾아요" aria-label="상품 이름으로 찾기" autocomplete="off"><div class="chips" id="chips" role="group" aria-label="종류"></div></div>
+<div id="list" aria-live="polite"></div>
+<footer>
+<p>순위는 매기지 않아요. 조회수, 판매량, 검색량은 재는 방법이 서로 달라서 한 줄로 세우면 틀리기 때문이에요. 대신 숫자마다 누가 언제 냈는지 적었어요.</p>
+<p>이름이 여러 가지인 상품은 카드 하나로 묶고, 이름이 비슷해도 다른 상품은 나눠 두었어요.</p>
+<p>광고비를 받거나 제휴 링크를 넣지 않았어요. 가격과 재고는 바뀔 수 있으니 파는 곳에서 확인하세요.</p>
+<p><a href="https://checkpomi.com/" target="_blank" rel="noopener">pomiai</a></p>
+</footer>
+</main>
+<script id="data" type="application/json">
+{"date":"2026-12-27",
+"groups":{"now":["지금 화제","11월과 12월 자료가 있는 상품이에요."],"year":["올해 화제였던 상품","지금도 뜨는지는 새 자료로 확인하지 못했어요."],"past":["한풀 꺾인 유행","검색량이 가장 높던 때의 절반 아래로 내려갔어요."]},
+"items":[
+{"id":"meringue-roll","g":"now","c":"먹거리","i":"roll","n":"머랭롤","aka":["피스타치오 머랭롤","라즈베리요거트 머랭롤","딸기머랭롤"],"d":"바삭한 머랭으로 크림을 말아 만든 디저트예요. 편의점 것은 4,900원, 백화점 것은 한 조각 8,000원에서 13,000원이에요.","ev":[
+ ["네이버 검색이 12월 12일에 가장 많았고, 23일에도 그때의 80.9%였어요.","한국경제TV, 연합뉴스 분석 인용","12.25","https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612250044"],
+ ["CU가 12월 17일 피스타치오 맛을 4,900원에 내놓았어요.","뉴스웨이","12.26","https://www.newsway.co.kr/news/view?ud=2026122411150063549"]]},
+{"id":"haribo-frozen","g":"now","c":"먹거리","i":"jelly","n":"하리보 파스타바스타 얼려 먹기","q":"하리보 파스타바스타","aka":["하리보 얼먹","젤리 얼먹"],"d":"젤리를 냉동실에 얼려 바삭하게 먹는 방법이에요.","ev":[
+ ["인스타그램 릴스 한 편이 올라온 지 약 이틀 만에 45만 회 재생됐어요.","hypenow, 12월 12~15일 릴스 집계","12.18","https://www.hypenow.io/contents/2026-12-12_2026-12-15/analysis-report"]],"care":["얼린 젤리는 단단해요. 어린이와 어르신은 목에 걸리지 않게 조심하세요."]},
+{"id":"starbucks-hellokitty","g":"now","c":"장난감·굿즈","i":"cup","n":"스타벅스 헬로키티 텀블러","aka":["스위트 헬로키티 단테 텀블러","스위트 헬로키티 조이 콜드컵"],"d":"12월 2일에 나온 두 번째 협업 상품이에요. 같은 캐릭터의 세븐일레븐 다이어리와는 다른 상품이에요.","ev":[
+ ["온라인 스토어에서 8분 만에 품절됐어요.","헤럴드경제","12.05","https://biz.heraldcorp.com/article/10960021"]],"care":["중고 거래에서는 정가보다 비싼 글이 많다고 해요. 정가부터 확인하세요."]},
+{"id":"seven-hellokitty-diary","g":"now","c":"장난감·굿즈","i":"book","n":"세븐일레븐 헬로키티 다이어리","aka":["편의점 헬로키티 다이어리"],"d":"11월에 나온 편의점 다이어리예요. 12월 9일에는 키링 같은 상품 4종이 더 나왔어요.","ev":[
+ ["준비한 6만 개가 일주일 만에 모두 팔렸어요.","이투데이","12.11","https://www.etoday.co.kr/news/view/2659822"]]},
+{"id":"mini-heater","g":"now","c":"생활·뷰티","i":"heater","n":"미니 온풍기","aka":["탁상용 온풍기","미니 히터"],"d":"책상 위나 발밑에 두는 작은 전기 온풍기예요.","ev":[
+ ["지그재그의 11월 거래액이 1년 전의 18배가 넘었어요.","뉴스핌, 지그재그 발표","12.02","https://www.newspim.com/news/view/20261202000045"]],"care":["전기 제품이니 KC 인증 표시를 확인하고, 자리를 비울 때는 끄세요."]},
+{"id":"lucky-charm","g":"now","c":"생활·뷰티","i":"fish","n":"액막이 명태와 행운템","q":"액막이 명태","aka":["액막이 북어","명태 키링","명태 도어벨","행운 거북이"],"d":"나쁜 기운을 막아 준다는 뜻을 담은 장식이에요. 키링과 현관 종으로 많이 나와요.","ev":[
+ ["29CM에서 액막이 상품이 1월부터 11월까지 3만 개 넘게 팔렸어요.","시대, 29CM 발표","12.25","https://www.sidae.com/article/2026122414105493830"],
+ ["에이블리에서는 행운 거북이 검색이 1년 전의 약 61배가 됐어요.","시대, 에이블리 발표","12.25","https://www.sidae.com/article/2026122414105493830"]]},
+{"id":"daiso-seagrape-pack","g":"year","c":"생활·뷰티","i":"pack","n":"마미케어 바다포도 스킨팩","aka":["다이소 바다포도","바다포도 패드"],"d":"다이소에서 파는 80매짜리 스킨팩이에요.","ev":[
+ ["다이소몰 올해 결산에서 뷰티 판매 1위와 조회수 1위를 함께 했어요.","매일일보, 아성다이소 발표","12.07","https://www.m-i.kr/news/articleView.html?idxno=2027675"]]},
+{"id":"daiso-star-bank","g":"year","c":"장난감·굿즈","i":"star","n":"다이소 별 저금통","aka":["치이카와 별똥별 만들기","별 모양 저금통"],"d":"2,000원짜리 저금통에 얼굴을 그려 캐릭터처럼 꾸미는 놀이로 알려졌어요.","ev":[
+ ["만드는 법을 담은 인스타그램 릴스가 283만 회를 넘었어요.","한국경제","11.04","https://www.hankyung.com/article/202611045771H"],
+ ["10월 매출이 9월보다 약 400% 늘었어요.","한국경제","11.04","https://www.hankyung.com/article/202611045771H"]]},
+{"id":"squishy","g":"year","c":"장난감·굿즈","i":"ball","n":"말랑이와 왁뿌볼","q":"왁뿌볼","aka":["스퀴시","슬랑이","왁스볼","크런치 말랑이"],"d":"손으로 주무르거나 겉의 왁스를 부수며 노는 촉감 장난감이에요.","ev":[
+ ["5월 19일부터 한 달 동안 네이버에서 왁뿌볼은 17만 번, 말랑이는 12만 번 넘게 검색됐어요.","위키트리, 블랙키위 집계","7.27","https://www.wikitree.co.kr/articles/1148722"]],
+ "care":["한국소비자원이 15개를 검사했더니 9개에서 기준을 넘거나 쓰면 안 되는 물질이 나왔어요. KC 표시를 확인하고, 전자레인지에 데우지 마세요.","서울경제, 9월 23일 발표","https://m.sedaily.com/article/20094450"]},
+{"id":"yogurt-chapssaltteok","g":"past","c":"먹거리","i":"mochi","n":"요거트 찹쌀떡","aka":["한정선 요거트 찹쌀떡","요거트 모찌"],"d":"요거트 크림을 넣은 찹쌀떡이에요. GS25와 찹쌀떡 가게 한정선이 함께 냈어요.","ev":[
+ ["GS25에서 한 달 만에 70만 개 넘게 팔렸어요.","뉴스웨이","12.26","https://www.newsway.co.kr/news/view?ud=2026122411150063549"],
+ ["네이버 검색은 10월 28일에 가장 많았고, 44일 뒤 절반 아래로 내려갔어요.","한국경제TV, 연합뉴스 분석 인용","12.25","https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612250044"]]},
+{"id":"fruit-chapssaltteok","g":"past","c":"먹거리","i":"mochi","n":"과일 찹쌀떡","aka":["과일모찌","과일 모찌","딸기 찹쌀떡"],"d":"과일을 넣은 찹쌀떡이에요. 요거트 찹쌀떡과는 따로 유행했어요.","ev":[
+ ["네이버 검색은 9월 26일에 가장 많았고, 절반 아래로 내려가기까지 55일이 걸렸어요.","한국경제TV, 연합뉴스 분석 인용","12.25","https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612250044"]]},
+{"id":"dubai-cookie","g":"past","c":"먹거리","i":"cookie","n":"두바이 쫀득 쿠키","aka":["두쫀쿠","두바이식 쫀득 쿠키"],"d":"피스타치오와 카다이프를 넣은 쫀득한 디저트예요.","ev":[
+ ["CU에서 지금까지 400만 개 넘게 팔렸어요.","뉴스웨이","12.26","https://www.newsway.co.kr/news/view?ud=2026122411150063549"],
+ ["네이버 검색은 1월 15일에 가장 많았고, 17일 뒤 절반 아래로 내려갔어요.","한국경제TV, 연합뉴스 분석 인용","12.25","https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612250044"]]}
+]}
+</script>
+<script>
+{
+  "use strict";
+  // 직접 그린 그림. 남의 상품 사진은 쓰지 않는다
+  const ICON = {
+    roll: '<circle cx="30" cy="31" r="21"/><path d="M30 31c0-4 6-4 6 1s-9 7-12 1 2-14 9-13 13 7 11 15"/><path d="M14 13l-4-5M46 13l4-5M30 8V3"/>',
+    jelly: '<path d="M12 40c0-18 8-28 18-28s18 10 18 28c0 5-5 7-8 4-3 4-7 4-10 0-3 4-7 4-10 0-3 3-8 1-8-4z"/><path d="M24 27v2M36 27v2M27 35c2 2 4 2 6 0M6 14l5 3M54 14l-5 3"/>',
+    cup: '<path d="M17 18h26l-4 36H21zM14 12h32v6H14zM34 12l4-9"/><path d="M22 32h16"/>',
+    book: '<path d="M14 8h30a4 4 0 014 4v40H18a4 4 0 01-4-4zM22 8v44M30 20h10M30 27h10"/><path d="M10 18h8M10 30h8M10 42h8"/>',
+    heater: '<rect x="12" y="8" width="36" height="38" rx="6"/><path d="M20 17h20M20 24h20M20 31h20M18 46v7M42 46v7M27 39h6"/>',
+    fish: '<path d="M8 32c9-14 26-15 36-3l9-8v22l-9-8C34 47 17 46 8 32z"/><path d="M17 30v1M26 24c4 5 4 11 0 16M30 20V5"/>',
+    pack: '<rect x="13" y="17" width="34" height="36" rx="5"/><path d="M18 17V9h24v8"/><circle cx="25" cy="33" r="4"/><circle cx="35" cy="31" r="4"/><circle cx="30" cy="41" r="4"/>',
+    star: '<path d="M30 6l7 16 17 2-13 11 4 17-15-9-15 9 4-17L6 24l17-2z"/><path d="M25 28v2M35 28v2M27 35c2 2 4 2 6 0"/>',
+    ball: '<path d="M30 10c14 0 22 8 22 20S44 50 30 50 8 42 8 30s8-20 22-20z"/><path d="M20 20l6 6-3 7 7 5M42 19l-5 7 5 6"/>',
+    mochi: '<path d="M7 42c0-16 10-26 23-26s23 10 23 26c0 5-46 5-46 0z"/><path d="M20 28c3-4 7-6 12-6M4 49h52"/>',
+    cookie: '<circle cx="30" cy="30" r="22"/><path d="M20 22h3M34 18h3M40 31h3M27 33h3M19 39h3M35 42h3"/>'
+  };
+  const D = JSON.parse(document.getElementById("data").textContent), $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+  const key = s => s.toLowerCase().replace(/[\s·,]/g, "");
+  const out = (u, t, label) => `<a href="${esc(u)}" target="_blank" rel="noopener"${label ? ` aria-label="${esc(label)}"` : ""}>${esc(t)}</a>`;
+  let cat = "전체";
+
+  const card = x => {
+    const w = x.q || x.n, q = encodeURIComponent(w);
+    const go = [["틱톡", "https://www.tiktok.com/search?q=" + q], ["인스타", "https://www.instagram.com/explore/tags/" + encodeURIComponent(w.replace(/\s/g, "")) + "/"],
+      ["유튜브", "https://www.youtube.com/results?search_query=" + q], ["파는 곳", "https://search.shopping.naver.com/search/all?query=" + q]];
+    return `<article id="${esc(x.id)}"><div class="top"><svg viewBox="0 0 60 60" aria-hidden="true">${ICON[x.i] || ""}</svg><div><h3>${esc(x.n)}</h3><p class="aka">${esc(x.aka.join(", "))}</p></div></div>
+      <p>${esc(x.d)}</p>
+      <ul>${x.ev.map(e => `<li>${esc(e[0])}<br>${out(e[3], e[1] + " · " + e[2])}</li>`).join("")}</ul>
+      ${x.care ? `<p class="care">${esc(x.care[0])}${x.care[2] ? " " + out(x.care[2], x.care[1]) : ""}</p>` : ""}
+      <div class="go">${go.map(g => out(g[1], g[0], w + " " + g[0] + "에서 찾기")).join("")}</div></article>`;
+  };
+  const draw = () => {
+    const k = key($("q").value);
+    const hit = D.items.filter(x => (cat === "전체" || x.c === cat) && (!k || [x.n, x.d, ...x.aka].some(s => key(s).includes(k))));
+    $("list").innerHTML = Object.entries(D.groups).map(([g, t]) => {
+      const a = hit.filter(x => x.g === g);
+      return a.length ? `<section><h2>${esc(t[0])}</h2><p class="note">${esc(t[1])}</p><div class="grid">${a.map(card).join("")}</div></section>` : "";
+    }).join("") || '<p class="empty">아직 모으지 않은 상품이에요. 다른 이름으로 찾아보세요.</p>';
+  };
+  const [y, m, d] = D.date.split("-").map(Number);
+  $("at").textContent = `${y}년 ${m}월 ${d}일에 정리했어요.`;
+  $("chips").innerHTML = ["전체", ...new Set(D.items.map(x => x.c))].map(c => `<button type="button" aria-pressed="${c === cat}">${esc(c)}</button>`).join("");
+  $("chips").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    cat = b.textContent;
+    $("chips").querySelectorAll("button").forEach(o => o.setAttribute("aria-pressed", o === b));
+    draw();
+  });
+  $("q").addEventListener("input", draw);
+  draw();
+  const to = location.hash && $(location.hash.slice(1));
+  if (to) to.scrollIntoView();
+}
+</script>
+</body>
+</html>
