@@ -7,7 +7,8 @@
 ===================================================
 pomiai_docviewer.html — 버전 로그
 ===================================================
-현재 버전: 2026.12.27 | 최종 수정: 2026.12.27
+현재 버전: 2026.12.30 | 최종 수정: 2026.12.30
+2026.12.30: PDF 단추가 인쇄 창을 바로 엶, 인쇄 창이 두 번 뜨던 것과 새 창이 막히면 인쇄가 안 되던 것 고침, hwpx 수식·그림 자리 표시, 언어를 바꿔도 파일 이름 유지, 안내·오류 글 12개 언어
 2026.12.27: 글자를 13px 이상으로 키우고 흐린 글씨를 진하게, 휴대폰에서 두 손가락 확대를 허용, 입력 칸 이름표 연결, 휴대폰에서 화면 밖에 있던 복사·인쇄·PDF·언어 단추가 보이게 함
 변경 내역: §5 표준 다국어 구조(I18N 객체 + data-i18n) 적용, ko/en/ja 지원.
 범위: 툴바·드롭존 등 정적 UI 텍스트만 번역. 파일 파싱 오류 메시지 등
@@ -154,6 +155,7 @@ mark.hl.cur{background:#ff7800;color:#fff}
 #doc-page h4,#doc-page h5,#doc-page h6{
   font-size:14px!important;font-weight:600!important;margin:.8em 0 .2em!important;color:#333!important}
 #doc-page p{margin:.45em 0;line-height:1.85}
+#doc-page .miss{color:#666;font-size:13px}
 #doc-page p:empty{min-height:0;margin:.1em 0}
 
 /* 목록 */
@@ -297,7 +299,7 @@ mark.hl.cur{background:#ff7800;color:#fff}
     <button class="zoom-btn" aria-label="−10%" onclick="setZoom(zoomLevel-10)">−</button>
     <span id="zoom-val">100%</span>
     <button class="zoom-btn" aria-label="+10%" onclick="setZoom(zoomLevel+10)">+</button>
-    <button class="zoom-btn" onclick="setZoom(100)" style="width:auto;padding:0 5px;font-size:13px">맞춤</button>
+    <button class="zoom-btn" onclick="setZoom(100)" style="width:auto;padding:0 5px;font-size:13px" id="zoom-fit">맞춤</button>
   </div>
   <div class="tb-sep"></div>
   <button class="tb-btn need-doc" onclick="copyText()">
@@ -462,6 +464,22 @@ const I18N = {
   document.getElementById('html-root').setAttribute('dir', LANG === 'ar' ? 'rtl' : 'ltr');
 })();
 
+/* 2026.12.30: 안내와 오류 글도 12개 언어로 */
+const MSG = {
+  ko: {"loading": "문서를 불러오는 중...", "hwp_old": ".hwp(구버전) 파일은 지원되지 않습니다.<br>한글 프로그램에서 .hwpx로 다시 저장하거나<br>Word(.docx)로 변환 후 열어주세요.", "bad_type": "지원하지 않는 파일 형식입니다.<br>(.docx · .hwpx 만 지원)", "word_fail": "Word 파일을 열 수 없습니다.", "hwpx_fail": "한컴 파일을 열 수 없습니다.", "hwpx_bad": "한컴 문서 구조를 인식할 수 없습니다.<br>(.hwpx 파일이 올바른지 확인하세요)", "no_text": "내용을 추출할 수 없습니다.", "loaded": "✅ 문서를 불러왔습니다", "open_first": "⚠️ 문서를 먼저 열어주세요", "copied": "✅ 텍스트 복사 완료", "popup": "⚠️ 새 창이 막혀 이 화면에서 바로 인쇄합니다", "pdf_hint": "인쇄 창에서 \"PDF로 저장\"을 고르세요", "no_toc": "목차 없음", "no_title": "(제목 없음)", "not_found": "없음", "fit": "맞춤", "fmt": "형식", "words": "단어", "chars": "글자", "pic": "그림: 원본에서 확인", "eq": "수식"},
+  en: {"loading": "Loading document...", "hwp_old": "Old .hwp files are not supported.<br>Save the file as .hwpx in Hangul,<br>or convert it to Word (.docx) first.", "bad_type": "Unsupported file type.<br>(.docx and .hwpx only)", "word_fail": "Could not open the Word file.", "hwpx_fail": "Could not open the Hancom file.", "hwpx_bad": "Could not read the document structure.<br>(Check that this is a valid .hwpx file)", "no_text": "No content could be extracted.", "loaded": "✅ Document opened", "open_first": "⚠️ Open a document first", "copied": "✅ Text copied", "popup": "⚠️ New window blocked. Printing from this page instead", "pdf_hint": "Choose \"Save as PDF\" in the print window", "no_toc": "No contents", "no_title": "(Untitled)", "not_found": "None", "fit": "Fit", "fmt": "Type", "words": "Words", "chars": "Characters", "pic": "Picture: see the original file", "eq": "Equation"},
+  ja: {"loading": "読み込み中...", "hwp_old": "旧形式の .hwp には対応していません。<br>.hwpx または Word(.docx)で保存し直して<br>開いてください。", "bad_type": "対応していないファイル形式です。<br>(.docx・.hwpx のみ)", "word_fail": "Wordファイルを開けませんでした。", "hwpx_fail": "Hancomファイルを開けませんでした。", "hwpx_bad": "文書の構造を読み取れませんでした。<br>(正しい .hwpx か確認してください)", "no_text": "内容を取り出せませんでした。", "loaded": "✅ 文書を開きました", "open_first": "⚠️ 先に文書を開いてください", "copied": "✅ テキストをコピーしました", "popup": "⚠️ 新しいウィンドウがブロックされたため、この画面から印刷します", "pdf_hint": "印刷画面で「PDFに保存」を選んでください", "no_toc": "目次なし", "no_title": "(無題)", "not_found": "なし", "fit": "等倍", "fmt": "形式", "words": "単語", "chars": "文字", "pic": "画像: 元のファイルで確認", "eq": "数式"},
+  zh_CN: {"loading": "正在加载文档...", "hwp_old": "不支持旧版 .hwp 文件。<br>请另存为 .hwpx<br>或转换为 Word(.docx) 后再打开。", "bad_type": "不支持的文件格式。<br>(仅支持 .docx、.hwpx)", "word_fail": "无法打开 Word 文件。", "hwpx_fail": "无法打开 Hancom 文件。", "hwpx_bad": "无法识别文档结构。<br>(请确认 .hwpx 文件是否正确)", "no_text": "无法提取内容。", "loaded": "✅ 文档已打开", "open_first": "⚠️ 请先打开文档", "copied": "✅ 文本已复制", "popup": "⚠️ 新窗口被拦截，将直接在此页面打印", "pdf_hint": "请在打印窗口中选择“另存为 PDF”", "no_toc": "无目录", "no_title": "(无标题)", "not_found": "无", "fit": "原始大小", "fmt": "格式", "words": "单词", "chars": "字符", "pic": "图片：请查看原文件", "eq": "公式"},
+  zh_TW: {"loading": "正在載入文件...", "hwp_old": "不支援舊版 .hwp 檔案。<br>請另存為 .hwpx<br>或轉換為 Word(.docx) 後再開啟。", "bad_type": "不支援的檔案格式。<br>(僅支援 .docx、.hwpx)", "word_fail": "無法開啟 Word 檔案。", "hwpx_fail": "無法開啟 Hancom 檔案。", "hwpx_bad": "無法辨識文件結構。<br>(請確認 .hwpx 檔案是否正確)", "no_text": "無法擷取內容。", "loaded": "✅ 文件已開啟", "open_first": "⚠️ 請先開啟文件", "copied": "✅ 文字已複製", "popup": "⚠️ 新視窗遭封鎖，將直接在此頁面列印", "pdf_hint": "請在列印視窗中選擇「另存為 PDF」", "no_toc": "無目錄", "no_title": "(無標題)", "not_found": "無", "fit": "原始大小", "fmt": "格式", "words": "單字", "chars": "字元", "pic": "圖片：請查看原始檔案", "eq": "公式"},
+  de_DE: {"loading": "Dokument wird geladen...", "hwp_old": "Alte .hwp-Dateien werden nicht unterstützt.<br>Bitte als .hwpx speichern<br>oder in Word (.docx) umwandeln.", "bad_type": "Nicht unterstütztes Dateiformat.<br>(nur .docx und .hwpx)", "word_fail": "Die Word-Datei konnte nicht geöffnet werden.", "hwpx_fail": "Die Hancom-Datei konnte nicht geöffnet werden.", "hwpx_bad": "Die Dokumentstruktur wurde nicht erkannt.<br>(Ist die .hwpx-Datei gültig?)", "no_text": "Es konnte kein Inhalt gelesen werden.", "loaded": "✅ Dokument geöffnet", "open_first": "⚠️ Bitte zuerst ein Dokument öffnen", "copied": "✅ Text kopiert", "popup": "⚠️ Neues Fenster blockiert. Es wird von dieser Seite gedruckt", "pdf_hint": "Im Druckfenster „Als PDF speichern“ wählen", "no_toc": "Kein Inhaltsverzeichnis", "no_title": "(Ohne Titel)", "not_found": "Keine", "fit": "100 %", "fmt": "Format", "words": "Wörter", "chars": "Zeichen", "pic": "Bild: siehe Originaldatei", "eq": "Formel"},
+  fr_FR: {"loading": "Chargement du document...", "hwp_old": "Les anciens fichiers .hwp ne sont pas pris en charge.<br>Enregistrez le fichier en .hwpx<br>ou convertissez-le en Word (.docx).", "bad_type": "Format de fichier non pris en charge.<br>(.docx et .hwpx uniquement)", "word_fail": "Impossible d’ouvrir le fichier Word.", "hwpx_fail": "Impossible d’ouvrir le fichier Hancom.", "hwpx_bad": "Structure du document non reconnue.<br>(Vérifiez que le fichier .hwpx est valide)", "no_text": "Aucun contenu n’a pu être extrait.", "loaded": "✅ Document ouvert", "open_first": "⚠️ Ouvrez d’abord un document", "copied": "✅ Texte copié", "popup": "⚠️ Nouvelle fenêtre bloquée. Impression depuis cette page", "pdf_hint": "Choisissez « Enregistrer au format PDF » dans la fenêtre d’impression", "no_toc": "Pas de sommaire", "no_title": "(Sans titre)", "not_found": "Aucun", "fit": "100 %", "fmt": "Format", "words": "Mots", "chars": "Caractères", "pic": "Image : voir le fichier d’origine", "eq": "Formule"},
+  nl_NL: {"loading": "Document laden...", "hwp_old": "Oude .hwp-bestanden worden niet ondersteund.<br>Sla het bestand op als .hwpx<br>of zet het om naar Word (.docx).", "bad_type": "Niet-ondersteund bestandstype.<br>(alleen .docx en .hwpx)", "word_fail": "Het Word-bestand kan niet worden geopend.", "hwpx_fail": "Het Hancom-bestand kan niet worden geopend.", "hwpx_bad": "De documentstructuur is niet herkend.<br>(Controleer of het .hwpx-bestand geldig is)", "no_text": "Er kon geen inhoud worden gelezen.", "loaded": "✅ Document geopend", "open_first": "⚠️ Open eerst een document", "copied": "✅ Tekst gekopieerd", "popup": "⚠️ Nieuw venster geblokkeerd. Er wordt vanaf deze pagina afgedrukt", "pdf_hint": "Kies \"Opslaan als pdf\" in het afdrukvenster", "no_toc": "Geen inhoudsopgave", "no_title": "(Zonder titel)", "not_found": "Geen", "fit": "100%", "fmt": "Type", "words": "Woorden", "chars": "Tekens", "pic": "Afbeelding: zie het originele bestand", "eq": "Formule"},
+  sv_SE: {"loading": "Läser in dokumentet...", "hwp_old": "Äldre .hwp-filer stöds inte.<br>Spara filen som .hwpx<br>eller konvertera den till Word (.docx).", "bad_type": "Filformatet stöds inte.<br>(endast .docx och .hwpx)", "word_fail": "Det gick inte att öppna Word-filen.", "hwpx_fail": "Det gick inte att öppna Hancom-filen.", "hwpx_bad": "Dokumentets struktur kunde inte läsas.<br>(Kontrollera att .hwpx-filen är giltig)", "no_text": "Inget innehåll kunde läsas.", "loaded": "✅ Dokumentet är öppnat", "open_first": "⚠️ Öppna ett dokument först", "copied": "✅ Texten är kopierad", "popup": "⚠️ Nytt fönster blockerades. Skriver ut från den här sidan", "pdf_hint": "Välj ”Spara som PDF” i utskriftsfönstret", "no_toc": "Ingen innehållsförteckning", "no_title": "(Utan titel)", "not_found": "Inga", "fit": "100 %", "fmt": "Format", "words": "Ord", "chars": "Tecken", "pic": "Bild: se originalfilen", "eq": "Formel"},
+  nn_NO: {"loading": "Lastar dokumentet...", "hwp_old": "Gamle .hwp-filer er ikkje støtta.<br>Lagre fila som .hwpx<br>eller gjer henne om til Word (.docx).", "bad_type": "Filtypen er ikkje støtta.<br>(berre .docx og .hwpx)", "word_fail": "Kunne ikkje opne Word-fila.", "hwpx_fail": "Kunne ikkje opne Hancom-fila.", "hwpx_bad": "Kunne ikkje lese dokumentstrukturen.<br>(Sjekk at .hwpx-fila er gyldig)", "no_text": "Kunne ikkje hente ut noko innhald.", "loaded": "✅ Dokumentet er opna", "open_first": "⚠️ Opne eit dokument først", "copied": "✅ Teksten er kopiert", "popup": "⚠️ Nytt vindauge vart blokkert. Skriv ut frå denne sida", "pdf_hint": "Vel «Lagre som PDF» i utskriftsvindauget", "no_toc": "Inga innhaldsliste", "no_title": "(Utan tittel)", "not_found": "Ingen", "fit": "100 %", "fmt": "Format", "words": "Ord", "chars": "Teikn", "pic": "Bilete: sjå originalfila", "eq": "Formel"},
+  da_DK: {"loading": "Indlæser dokumentet...", "hwp_old": "Ældre .hwp-filer understøttes ikke.<br>Gem filen som .hwpx<br>eller konvertér den til Word (.docx).", "bad_type": "Filtypen understøttes ikke.<br>(kun .docx og .hwpx)", "word_fail": "Word-filen kunne ikke åbnes.", "hwpx_fail": "Hancom-filen kunne ikke åbnes.", "hwpx_bad": "Dokumentets struktur kunne ikke læses.<br>(Tjek, at .hwpx-filen er gyldig)", "no_text": "Der kunne ikke hentes noget indhold.", "loaded": "✅ Dokumentet er åbnet", "open_first": "⚠️ Åbn først et dokument", "copied": "✅ Teksten er kopieret", "popup": "⚠️ Nyt vindue blev blokeret. Udskriver fra denne side", "pdf_hint": "Vælg \"Gem som PDF\" i udskriftsvinduet", "no_toc": "Ingen indholdsfortegnelse", "no_title": "(Uden titel)", "not_found": "Ingen", "fit": "100 %", "fmt": "Format", "words": "Ord", "chars": "Tegn", "pic": "Billede: se originalfilen", "eq": "Formel"},
+  ar: {"loading": "جارٍ تحميل المستند...", "hwp_old": "ملفات ‎.hwp القديمة غير مدعومة.<br>احفظ الملف بصيغة ‎.hwpx<br>أو حوّله إلى Word ‏(‎.docx) أولاً.", "bad_type": "نوع الملف غير مدعوم.<br>(‎.docx و ‎.hwpx فقط)", "word_fail": "تعذّر فتح ملف Word.", "hwpx_fail": "تعذّر فتح ملف Hancom.", "hwpx_bad": "تعذّر التعرّف على بنية المستند.<br>(تأكد من صحة ملف ‎.hwpx)", "no_text": "تعذّر استخراج أي محتوى.", "loaded": "✅ تم فتح المستند", "open_first": "⚠️ افتح مستندًا أولاً", "copied": "✅ تم نسخ النص", "popup": "⚠️ تم حظر النافذة الجديدة، ستتم الطباعة من هذه الصفحة", "pdf_hint": "اختر «حفظ كملف PDF» في نافذة الطباعة", "no_toc": "لا توجد محتويات", "no_title": "(بدون عنوان)", "not_found": "لا يوجد", "fit": "100%", "fmt": "النوع", "words": "الكلمات", "chars": "الأحرف", "pic": "صورة: راجع الملف الأصلي", "eq": "معادلة"},
+};
+const M = k => (MSG[window._LANG] || MSG.en)[k];
 function applyI18n(){
   const t = window._T;
   document.querySelectorAll('[data-i18n]').forEach(el=>{
@@ -479,6 +497,9 @@ function applyI18n(){
   const pt = document.getElementById('page-title');
   if (pt) pt.textContent = t.page_title;
   document.title = t.page_title;
+  document.getElementById('zoom-fit').textContent = M('fit');
+  /* 문서를 연 뒤 언어를 바꿔도 파일 이름이 사라지지 않게 */
+  if (window._doc) { document.getElementById('file-name').textContent = window._doc.name; document.title = window._doc.name + ' — pomiai viewer'; showInfo(); }
 }
 applyI18n();
 (function(){
@@ -520,11 +541,11 @@ document.addEventListener('drop',e=>{
 /* ── 파일 로드 ── */
 function loadFile(file){
   const ext=file.name.split('.').pop().toLowerCase();
-  showLoading('문서를 불러오는 중...');
+  showLoading(M('loading'));
   if(ext==='docx') loadDocx(file);
   else if(ext==='hwpx') loadHwpx(file);
-  else if(ext==='hwp') showError('.hwp(구버전) 파일은 지원되지 않습니다.<br>한글 프로그램에서 .hwpx로 다시 저장하거나<br>Word(.docx)로 변환 후 열어주세요.');
-  else showError('지원하지 않는 파일 형식입니다.<br>(.docx · .hwpx 만 지원)');
+  else if(ext==='hwp') showError(M('hwp_old'));
+  else showError(M('bad_type'));
 }
 
 /* ── DOCX (mammoth.js) ── */
@@ -559,7 +580,7 @@ function loadDocx(file){
         }
       );
       showDocument(postProcess(result.value), file.name, 'docx');
-    }catch(err){showError('Word 파일을 열 수 없습니다.<br>'+escHtml(err.message));}
+    }catch(err){showError(M('word_fail')+'<br>'+escHtml(err.message));}
   };
   fr.readAsArrayBuffer(file);
 }
@@ -585,7 +606,7 @@ function postProcess(html){
 /* ── HWPX (JSZip + XML) ── */
 async function loadHwpx(file){
   try{
-    showLoading('한컴 문서 파싱 중...');
+    showLoading(M('loading'));
     const zip=await JSZip.loadAsync(await file.arrayBuffer());
     const secs=[];
     zip.forEach((path,f)=>{
@@ -597,7 +618,7 @@ async function loadHwpx(file){
         if(/section\d*\.xml$/i.test(path)) secs.push({path,f});
       });
     }
-    if(!secs.length){showError('한컴 문서 구조를 인식할 수 없습니다.<br>(.hwpx 파일이 올바른지 확인하세요)');return;}
+    if(!secs.length){showError(M('hwpx_bad'));return;}
     /* section10이 section2보다 앞에 오지 않도록 번호 순으로 정렬 */
     secs.sort((a,b)=>a.path.localeCompare(b.path,undefined,{numeric:true}));
     let styles={};
@@ -605,9 +626,9 @@ async function loadHwpx(file){
     if(hdr) styles=parseHwpxStyles(await hdr.async('string'));
     let html='';
     for(const {f} of secs) html+=parseHwpx(await f.async('string'), styles);
-    if(!html.trim()) html='<p style="color:#888">내용을 추출할 수 없습니다. 그림·수식만 있는 문서일 수 있습니다.</p>';
+    if(!html.trim()) html='<p style="color:#666">'+M('no_text')+'</p>';
     showDocument(html, file.name, 'hwpx');
-  }catch(err){showError('한컴 파일을 열 수 없습니다.<br>'+escHtml(err.message));}
+  }catch(err){showError(M('hwpx_fail')+'<br>'+escHtml(err.message));}
 }
 
 /* header.xml의 스타일 표(id → 이름)를 읽음. 본문 단락은 styleIDRef로 스타일을 가리킴 */
@@ -667,6 +688,9 @@ function parseHwpx(xmlStr, styles){
         if(n==='t'){ hasT=true; walkText(el); }
         else if(n==='tbl'||n==='table'){ flush(); out+=renderTable(el); }
         else if(n==='p'){ flush(); out+=renderPara(el, inCell); }
+        /* 2026.12.30: 수식과 그림이 아무 표시 없이 빠지던 것을 고침. 수식은 원문 그대로, 그림은 자리만 알림 */
+        else if(n==='equation'){ const q=[...el.children].find(c=>ln(c)==='script'); hasT=true; txt+=' ['+M('eq')+': '+(q?q.textContent.trim():'')+'] '; }
+        else if(n==='pic'){ flush(); out+='<p class="miss">['+M('pic')+']</p>\n'; walk(el); }
         else walk(el);
       }
     })(para);
@@ -722,28 +746,33 @@ function showDocument(html, name, type){
   document.getElementById('error-box').style.display='none';
   document.getElementById('file-name').textContent=name;
   document.title=name+' — pomiai viewer';
+  window._doc={name,type};
   buildTOC(page);
+  showInfo();
+  document.getElementById('sidebar').classList.remove('collapsed');
+  hideLoading();
+  toast(M('loaded'));
+}
+
+function showInfo(){
+  const page=document.getElementById('doc-page'), type=window._doc.type;
   const wc=page.textContent.replace(/\s+/g,' ').trim().split(' ').filter(w=>w).length;
   const cc=page.textContent.replace(/\s/g,'').length;
   document.getElementById('sb-info').innerHTML=
-    `<b>형식</b> ${type==='docx'?'Word .docx':'한컴 .hwpx'}<br><b>단어</b> ${wc.toLocaleString()}<br><b>글자</b> ${cc.toLocaleString()}`;
-  document.getElementById('sidebar').classList.remove('collapsed');
-  hideLoading();
-  toast('✅ 문서를 불러왔습니다');
+    `<b>${M('fmt')}</b> ${type==='docx'?'Word .docx':'Hancom .hwpx'}<br><b>${M('words')}</b> ${wc.toLocaleString()}<br><b>${M('chars')}</b> ${cc.toLocaleString()}`;
 }
-
 /* ── 목차 ── */
 function buildTOC(page){
   const list=document.getElementById('toc-list');
   list.innerHTML='';tocItems=[];
   const hs=page.querySelectorAll('h1,h2,h3,h4');
-  if(!hs.length){list.innerHTML='<div style="padding:12px 14px;font-size:13px;color:var(--text3)">목차 없음</div>';return;}
+  if(!hs.length){list.innerHTML='<div style="padding:12px 14px;font-size:13px;color:var(--text3)">'+M('no_toc')+'</div>';return;}
   hs.forEach((h,i)=>{
     h.id='hd-'+i;
     const d=document.createElement('div');
     const lv=parseInt(h.tagName[1]);
     d.className='toc-item toc-h'+Math.min(lv,3);
-    d.textContent=h.textContent.trim().slice(0,48)||'(제목 없음)';
+    d.textContent=h.textContent.trim().slice(0,48)||M('no_title');
     d.title=h.textContent.trim();
     d.addEventListener('click',()=>{
       h.scrollIntoView({behavior:'smooth',block:'start'});
@@ -820,7 +849,7 @@ function setCur(){
 }
 function updateCount(){
   document.getElementById('search-count').textContent=
-    searchMatches.length?`${searchIdx+1}/${searchMatches.length}`:'없음';
+    searchMatches.length?`${searchIdx+1}/${searchMatches.length}`:M('not_found');
 }
 
 /* ── 줌 — zoom 속성 사용 (레이아웃 공간도 함께 변경) ── */
@@ -840,14 +869,14 @@ function setZoom(v){
 /* ── 복사 ── */
 function copyText(){
   const t=document.getElementById('doc-page').textContent;
-  if(!t.trim()){toast('⚠️ 문서를 먼저 열어주세요');return;}
-  navigator.clipboard.writeText(t).then(()=>toast('✅ 텍스트 복사 완료'));
+  if(!t.trim()){toast(M('open_first'));return;}
+  navigator.clipboard.writeText(t).then(()=>toast(M('copied')));
 }
 
 /* ── 인쇄 / PDF ── */
-function openPrintWindow(autoPrint){
+function openPrintWindow(){
   const page=document.getElementById('doc-page');
-  if(!page.textContent.trim()){toast('⚠️ 문서를 먼저 열어주세요');return;}
+  if(!page.textContent.trim()){toast(M('open_first'));return;}
 
   const docHTML=page.innerHTML;
   const docTitle=document.getElementById('file-name').textContent||'문서';
@@ -897,32 +926,33 @@ function openPrintWindow(autoPrint){
 
   const win=window.open('','_blank','width=900,height=700,scrollbars=yes,resizable=yes');
   if(!win){
-    toast('⚠️ 팝업이 차단되었습니다. 브라우저에서 팝업 허용 후 다시 시도하세요.');
+    /* 2026.12.30: 새 창이 막혀도 이 화면의 인쇄 모양으로 바로 인쇄 */
+    toast(M('popup'));
+    setTimeout(()=>window.print(),300);
     return;
   }
   win.document.write(`<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>${docTitle}</title>
+<title>${escHtml(docTitle)}</title>
 <style>${printCSS}</style>
 </head>
 <body>${docHTML}</body>
 </html>`);
   win.document.close();
 
-  if(autoPrint){
-    /* 이미지 로드 완료 후 인쇄 */
-    win.onload=()=>{ win.focus(); win.print(); };
-    /* onload 미발생 대비 */
-    setTimeout(()=>{ try{win.focus();win.print();}catch(e){} },800);
-  }
+  /* 그림까지 읽은 뒤 인쇄. onload와 시간 대비책이 겹쳐 인쇄 창이 두 번 뜨던 것을 고침 */
+  let done=false;
+  const go=()=>{ if(done)return; done=true; try{win.focus();win.print();}catch(e){} };
+  win.onload=go;
+  setTimeout(go,1200);
 }
-
-function doPrint(){openPrintWindow(true);}
+function doPrint(){openPrintWindow();}
+/* 2026.12.30: PDF 단추를 눌러도 인쇄 창이 뜨지 않아 휴대폰에서는 저장할 길이 없던 것을 고침 */
 function doPDF(){
-  openPrintWindow(false);
-  toast('🖨️ 열린 창에서 Ctrl+P → "PDF로 저장"을 선택하세요');
+  if(window._doc)toast('🖨️ '+M('pdf_hint'));
+  openPrintWindow();
 }
 
 /* ── 사이드바 ── */
@@ -933,7 +963,7 @@ function showLoading(msg){
   ['drop-zone','error-box'].forEach(id=>document.getElementById(id).style.display='none');
   document.getElementById('doc-page').style.display='none';
   document.getElementById('loading').style.display='flex';
-  document.getElementById('loading-msg').textContent=msg||'불러오는 중...';
+  document.getElementById('loading-msg').textContent=msg||M('loading');
 }
 function hideLoading(){document.getElementById('loading').style.display='none';}
 function showError(msg){
