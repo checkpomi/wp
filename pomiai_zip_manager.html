@@ -7,7 +7,8 @@
 ===================================================
 pomiai_zip_manager.html — 버전 로그
 ===================================================
-현재 버전: 2026.12.27 | 최종 수정: 2026.12.27
+현재 버전: 2026.12.30 | 최종 수정: 2026.12.30
+2026.12.30: 윈도우에서 만든 ZIP의 한글·일본어·중국어 파일 이름과 옛 글 파일(CP949, UTF-16) 미리보기가 깨지던 것을 고침
 2026.12.27: 글자를 13px 이상으로 키우고 흐린 글씨를 진하게, 휴대폰에서 두 손가락 확대를 허용, 입력 칸 이름표 연결, 휴대폰에서 단추 이름이 보이고 여러 줄로 접히게 함
 2026.12.27: zip.js 주소가 404라 파일이 열리지 않던 오류 수정(cdnjs → jsDelivr, 같은 2.7.44 판)
 변경 내역: §5 표준 다국어 구조(I18N 객체 + data-i18n) 적용, ko/en/ja 지원.
@@ -679,18 +680,39 @@ async function openZip(file){
   hideProgress();
 }
 
+/* 2026.12.30: 윈도우에서 만든 ZIP은 파일 이름이 UTF-8이 아니라 그 나라 글자표(한국어 CP949 등)로 들어 있어 이름이 깨졌다.
+   UTF-8로 읽히면 그대로 쓰고, 아니면 화면 언어에 맞는 글자표를 골라 압축 파일 전체에 똑같이 쓴다 */
+const CP437='ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜ¢£¥₧ƒáíóúñÑªº¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■\u00a0';
+function tryDecode(bytes,enc){
+  if(enc==='cp437')return Array.from(bytes,b=>b<128?String.fromCharCode(b):CP437[b-128]).join('');
+  /* 서양 언어 화면에서는 모든 글자가 한글 완성형 짝일 때만 한국어로 본다 */
+  if(enc==='ks'){if(!/^(?:[\x00-\x7f]|[\xa1-\xa3\xb0-\xc8][\xa1-\xfe])*$/.test(Array.from(bytes,b=>String.fromCharCode(b)).join('')))return null;enc='euc-kr';}
+  try{return new TextDecoder(enc,{fatal:true}).decode(bytes);}catch(e){return null;}
+}
+function encOrder(){
+  return {ko:['euc-kr','shift_jis','gb18030'],ja:['shift_jis','euc-kr'],zh_CN:['gb18030','big5'],zh_TW:['big5','gb18030']}[window._LANG]||['ks','cp437'];
+}
+function decodeNames(zipEntries){
+  const raws=zipEntries.map(e=>e.rawFilename);
+  if(raws.some(r=>!r))return zipEntries.map(e=>e.filename);
+  const utf=raws.map(r=>tryDecode(r,'utf-8'));
+  const enc=[...encOrder(),'cp437'].find(c=>raws.every((r,i)=>utf[i]!==null||tryDecode(r,c)!==null));
+  return zipEntries.map((e,i)=>utf[i]!==null?e.filename:(enc?tryDecode(raws[i],enc):e.filename));
+}
 async function readZip(file,password){
   try{
     const buf=await file.arrayBuffer();
     const reader=new zip.ZipReader(new zip.Uint8ArrayReader(new Uint8Array(buf)),{password:password||undefined});
     const zipEntries=await reader.getEntries();
     await reader.close();
+    const names=decodeNames(zipEntries);
     const items=[];
-    for(const e of zipEntries){
+    for(const [i,e] of zipEntries.entries()){
+      const filename=names[i];
       if(e.directory)continue;
       let data=null;
       try{
-        data=await e.getData(new zip.Uint8ArrayWriter(),{password:password||undefined,onprogress:(c,t)=>setProgress(t>0?c/t*100:0,e.filename)});
+        data=await e.getData(new zip.Uint8ArrayWriter(),{password:password||undefined,onprogress:(c,t)=>setProgress(t>0?c/t*100:0,filename)});
       }catch(err){
         if(err.message&&(err.message.includes('password')||err.message.includes('Wrong')||err.message.includes('encrypted'))){
           return{needsPassword:true,entries:[]};
@@ -698,10 +720,10 @@ async function readZip(file,password){
         // 다른 에러(손상 등): 내용을 읽지 못한 항목으로 표시. 빈 파일로 취급하면 저장 시 0바이트로 덮어쓰게 됨
         data=null;
       }
-      const parts=e.filename.split('/');
+      const parts=filename.split('/');
       items.push({
-        name:parts[parts.length-1]||e.filename,
-        path:e.filename,
+        name:parts[parts.length-1]||filename,
+        path:filename,
         isDir:false,
         size:e.uncompressedSize||0,
         compSize:e.compressedSize||0,
@@ -1216,7 +1238,13 @@ async function previewFile(item){
       const blob=new Blob([item.data]);const url=URL.createObjectURL(blob);
       pb.innerHTML=`<img src="${url}" alt="${escAttr(item.name)}" onload="URL.revokeObjectURL(this.src)">`;
     }else if(TEXT_EXTS.has(ext)||item.size<100000){
-      const dec=new TextDecoder('utf-8',{fatal:false});const txt=dec.decode(item.data);
+      /* 2026.12.30: 메모장에서 저장한 옛 한글 글 파일(CP949, UTF-16)도 깨지지 않게 */
+      let txt=null;const d=item.data;
+      if(d[0]===0xFF&&d[1]===0xFE)txt=new TextDecoder('utf-16le').decode(d);
+      else if(d[0]===0xFE&&d[1]===0xFF)txt=new TextDecoder('utf-16be').decode(d);
+      else txt=tryDecode(d,'utf-8');
+      if(txt===null&&TEXT_EXTS.has(ext))for(const c of encOrder()){txt=tryDecode(d,c);if(txt!==null)break;}
+      if(txt===null)txt=new TextDecoder('utf-8').decode(d);
       const pre=document.createElement('pre');
       pre.textContent=txt.slice(0,10000)+(txt.length>10000?'\n\n… (이하 생략)':'');
       pb.innerHTML='';pb.appendChild(pre);
