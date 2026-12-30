@@ -220,6 +220,7 @@ def main():
                 failed.append(code)
             if i % 50 == 0:
                 print("지난 시세 %d/%d" % (i, len(new)), flush=True)
+    failed = [code for code in failed if not backfill(code)]      # 서버가 한가해진 뒤 한 번 더
     if failed:
         raise Stop("지난 시세를 못 받은 종목 %d개. 다음 실행 때 이어서 받습니다" % len(failed))
     stocks = []
