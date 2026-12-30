@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!--
+VERSION LOG
+현재 버전: 2026.12.31
+마지막 수정: 2026.12.31
+변경 내용(최신순):
+  - 2026.12.31  최초 제작. 질문 24개로 이야기 담기, 사진, 큰 글씨 A4 책과 소개장 인쇄, 화면으로 함께 보기, 파일 저장
+캐시 무효화: ?v=2026.12.31
+주소 매개변수: ?lang=ko|en|ja
+저장: 이 기기의 IndexedDB(pomiai-storybook)에만 저장한다. 서버로 보내는 것은 없다. 바깥 요청은 구글 글꼴뿐이다.
+질문과 문구는 모두 새로 썼다. 기관 양식의 문장을 옮기지 않았다. 대화 방법의 근거:
+  https://alzheimers.org.uk/blog/language-dementia-what-not-to-say
+  https://dementiauk.org/wp-content/uploads/dementia-uk-life-story-leaflet.pdf
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>어르신 이야기책 만들기 | pomiai</title>
+<meta name="description" content="어르신의 사진과 이야기를 큰 글씨 책과 한 장짜리 소개장으로 만들어 바로 인쇄합니다. 가입 없이 무료, 사진은 기기 안에만. Free large-print life story book maker for families and carers.">
+<link rel="canonical" href="https://checkpomi.github.io/wp/pomiai_storybook.html">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap');
+:root{--bg:#0b0b0b;--card:#141311;--line:#3d3626;--gold:#d4af37;--gold2:#f0d98a;--tx:#f3eee2;--tx2:#c2b89f;--serif:'Noto Serif KR','Noto Serif JP','Batang','AppleMyungjo','Hiragino Mincho ProN','Yu Mincho',Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Hiragino Sans","Noto Sans JP",sans-serif}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-size:18px;line-height:1.6}
+:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{font-family:var(--serif);font-weight:700;text-wrap:balance;line-height:1.35}
+h1{font-size:clamp(1.55rem,5.5vw,2.1rem);color:var(--gold2)}
+h2{font-size:1.25rem;color:var(--gold2)}
+h3{font-size:1.05rem;color:var(--gold)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line)}
+header a{color:var(--gold);text-decoration:none;font-weight:700;min-height:44px;display:flex;align-items:center}
+main{max-width:760px;margin:auto;padding:20px 16px 110px}
+.lead{color:var(--tx2);margin:8px 0 14px}
+[hidden]{display:none!important}
+label,.lb{display:block;font-size:1rem;color:var(--tx2);margin:18px 0 6px}
+input[type=text],textarea,select,button,.filebtn{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:50px;padding:10px 14px}
+input[type=text],textarea{width:100%}
+textarea{min-height:170px;line-height:1.7;font-size:1.1rem;resize:vertical;display:block}
+textarea.s{min-height:78px}
+::placeholder{color:#9b917c;opacity:1}
+button,.filebtn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+button:hover,.filebtn:hover{border-color:var(--gold)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible,.filebtn:focus-within{outline:3px solid var(--gold2);outline-offset:2px}
+.go{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
+.go:hover{background:var(--gold2)}
+.wide{width:100%;margin-top:22px;min-height:58px;font-size:1.1rem}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#0b0b0b;border-top:1px solid var(--line);display:flex;justify-content:center;padding:0 0 env(safe-area-inset-bottom)}
+nav button{flex:1;max-width:190px;border:0;border-top:3px solid transparent;border-radius:0;background:none;min-height:62px;padding:6px 4px;color:var(--tx2);font-size:1rem}
+nav button[aria-current=page]{color:var(--gold2);border-color:var(--gold);font-weight:700}
+.note{font-size:.95rem;color:var(--tx2);margin-top:12px}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px;background:var(--card)}
+.box input,.box textarea,.box button,.box .filebtn{background:#0b0b0b}.box .go{background:var(--gold)}
+.warn{border:1px solid var(--gold);border-radius:10px;padding:12px 14px;margin:0 0 16px}
+.warn button{margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.photo img{display:block;max-width:100%;max-height:340px;border-radius:10px;margin-bottom:10px;background:#fff}
+.filebtn{position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0;width:100%;height:100%}
+.chs{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px;margin:0 -4px}
+.chs button{flex:none;border-radius:99px;min-height:46px;padding:6px 16px}
+.chs button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
+@media(min-width:640px){.chs{flex-wrap:wrap}}
+.q{font-family:var(--serif);font-size:clamp(1.35rem,5vw,1.7rem);line-height:1.5;color:var(--tx);margin:4px 0 14px}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.words button{border-radius:99px;min-height:46px;padding:6px 14px}
+.pn{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:22px}
+.li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.li .th{width:64px;height:64px;border-radius:8px;object-fit:cover;background:#25221b;display:grid;place-items:center;color:var(--gold);font-family:var(--serif);font-size:1.4rem}
+.li b{display:block}
+.li .tx{color:var(--tx2);font-size:.95rem;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.li .row{grid-column:1/-1}
+.li .row button{min-height:44px;padding:4px 14px;font-size:.95rem}
+details summary{cursor:pointer;color:var(--gold);min-height:44px;display:flex;align-items:center;font-weight:600}
+details ul{padding-left:1.2em;display:grid;gap:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:22px;height:22px;border-radius:50%;border:1px solid #fff;display:inline-block}
+#st{font-size:.95rem;color:var(--tx2);min-height:1.6em}
+#toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#f3eee2;color:#1a1405;border-radius:10px;padding:10px 16px;display:flex;gap:14px;align-items:center;z-index:9;width:max-content;max-width:calc(100% - 24px)}
+#toast button{background:#1a1405;color:#f3eee2;border:0;min-height:44px;flex:none}
+/* 종이 */
+.frame{overflow:hidden;margin:0 auto 14px;box-shadow:0 0 0 1px var(--line)}
+.page{--c:#9a7414;width:210mm;height:297mm;background:#fff;color:#111;padding:15mm 16mm 12mm;display:flex;flex-direction:column;transform-origin:0 0;overflow:hidden;font-family:var(--serif);position:relative;word-break:keep-all;overflow-wrap:anywhere}
+.page:lang(ja){word-break:normal}
+.page h2{color:#111;font-size:28pt;border-bottom:1.6pt solid var(--c);padding-bottom:4mm;margin-bottom:7mm;flex:none}
+.body{flex:1;min-height:0;overflow:hidden}
+.ph{height:112mm;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:7mm}
+.ph.big{height:215mm}
+.ph img{flex:0 1 auto;min-height:0;max-width:100%;max-height:100%;object-fit:contain;border-radius:2mm}
+.ph p{flex:none;font-size:15pt;color:#333;margin-top:2.5mm;text-align:center}
+.txt{white-space:pre-wrap;line-height:1.75}
+.foot{flex:none;height:10mm;display:flex;justify-content:space-between;font-size:11pt;color:#444;padding-top:4mm}
+.cov{align-items:center;text-align:center;justify-content:center;gap:12mm}
+.cov .in{position:absolute;inset:10mm;border:2.4pt double var(--c)}
+.cov h1{color:#111;font-size:40pt}
+.cov img{max-width:140mm;max-height:140mm;object-fit:contain;border-radius:2mm}
+.cov p{font-size:16pt;color:#333}
+.me .hd{display:flex;gap:8mm;align-items:center;border-bottom:1.6pt solid var(--c);padding-bottom:5mm;margin-bottom:2mm;flex:none}
+.me .hd img{width:38mm;height:38mm;object-fit:cover;border-radius:3mm;flex:none}
+.me .hd h2{border:0;padding:0;margin:0;font-size:24pt}
+.me .hd p{font-size:19pt;font-weight:700}
+.me dl{display:grid;grid-template-columns:50mm 1fr;margin:0}
+.me dt,.me dd{border-bottom:.6pt solid #999;padding:3mm 2mm;margin:0;line-height:1.45;white-space:pre-wrap;min-width:0}
+.me dt{font-weight:700;font-size:.88em}
+#meas{position:absolute;left:-9999px;top:0;visibility:hidden}
+/* 함께 보기 */
+#rd{position:fixed;inset:0;border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#fffdf6;color:#1a1405}
+#rd[open]{display:flex;flex-direction:column}
+#rd .sc{flex:1;overflow:auto;padding:22px 20px;text-align:center}
+#rd .sc>div{max-width:820px;margin:auto}
+#rd h2{color:#1a1405;font-size:clamp(1.8rem,7vw,2.8rem);margin-bottom:16px}
+#rd img{max-width:100%;max-height:56vh;border-radius:12px}
+#rd .cp{font-size:1.15rem;color:#4a4231;margin-top:6px}
+#rd .tx{white-space:pre-wrap;text-align:left;font-family:var(--serif);font-size:clamp(1.6rem,5.6vw,2.2rem);line-height:1.7;margin-top:18px}
+#rd .bar{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #d9cfb4;align-items:center}
+#rd button{background:#1a1405;color:#fffdf6;border:0;min-height:64px;font-size:1.2rem}
+#rd .x{min-height:50px;font-size:1rem;align-self:flex-end;margin:10px 14px 0;background:none;color:#1a1405;border:1px solid #8a7d5c}
+#rd :focus-visible{outline-color:#8a6400}
+@page{size:A4;margin:0}
+@media print{
+html,body{background:#fff}
+body>*:not(main),main>*:not(#v4),#v4>*:not(#pages){display:none!important}
+main{padding:0;max-width:none;margin:0}
+.frame{width:210mm!important;height:297mm!important;margin:0;box-shadow:none;break-after:page;break-inside:avoid}
+.frame:last-child{break-after:auto}
+.page{transform:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header><a href="https://checkpomi.com/">pomiai</a><span id="st" role="status"></span>
+<select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></header>
+<main>
+<div id="warn" class="warn" role="alert" hidden></div>
+<div id="sbar" class="warn" hidden><span data-t="sampleOn"></span><br><button id="soff" data-t="sampleOff"></button></div>
+<section id="v1">
+<h1 data-t="title"></h1><p class="lead" data-t="lead"></p>
+<button id="son" data-t="sample"></button>
+<label for="name" data-t="name"></label><input type="text" id="name" maxlength="40" data-p="nameP" autocomplete="off">
+<label for="bt" data-t="bt"></label><input type="text" id="bt" maxlength="60" autocomplete="off">
+<label for="maker" data-t="maker"></label><input type="text" id="maker" maxlength="60" data-p="makerP" autocomplete="off">
+<p class="lb" data-t="cover"></p><div class="photo" id="cph"></div>
+<p class="note" data-t="consent"></p>
+<button class="go wide" id="start" data-t="startB"></button>
+</section>
+<section id="v2" hidden>
+<div class="chs" id="chs" role="group"></div>
+<div id="qa"></div>
+<div class="box"><details id="tips"><summary data-t="tipsT"></summary><ul><li data-t="tip1"></li><li data-t="tip2"></li><li data-t="tip3"></li><li data-t="tip4"></li></ul></details></div>
+<div class="box"><h2 data-t="listT"></h2><div id="list"></div></div>
+</section>
+<section id="v3" hidden>
+<h2 data-t="meT"></h2><p class="lead" data-t="meLead"></p>
+<div id="mef"></div><p class="note" data-t="meWarn"></p>
+</section>
+<section id="v4" hidden>
+<button class="go wide" id="read" style="margin-top:0" data-t="read"></button>
+<p class="lb" data-t="what"></p><div class="seg" id="oW" role="group"></div>
+<p class="lb" data-t="size"></p><div class="seg" id="oS" role="group"></div>
+<p class="lb" data-t="color"></p><div class="seg" id="oC" role="group"></div>
+<button class="go wide" id="print" data-t="print"></button>
+<p class="note" id="pmsg" role="status"></p>
+<div id="pages"></div>
+<div class="box" id="keep"><h2 data-t="keepT"></h2><p class="note" data-t="keep"></p><p class="note" data-t="shared"></p>
+<div class="row" style="margin-top:14px"><button id="exp" data-t="exp"></button><span class="filebtn"><span data-t="imp"></span><input type="file" id="imp" accept=".json,application/json"></span><button id="wipe"></button></div>
+<div id="impq" class="warn" style="margin:14px 0 0" hidden><p data-t="impQ"></p><div class="row"><button class="go" id="iy" data-t="yes"></button><button id="in" data-t="no"></button></div></div></div>
+</section>
+</main>
+<nav id="nav"></nav>
+<div id="toast" role="status" hidden></div>
+<div id="meas" aria-hidden="true"></div>
+<dialog id="rd"></dialog>
+<script>
+'use strict';
+const QS=[["h1","home",["내가 태어난 곳","Where I was born","生まれたところ"],["태어나고 자란 동네는 어떤 곳이었어요?","What was the place where you grew up like?","生まれ育った町は、どんなところでしたか？"],[["산골 마을","바닷가","논과 밭","시장 골목","기와집"],["a farm","a small town","by the sea","a busy city","a big garden"],["山の村","海の近く","田んぼ","商店街","古い家"]]],["h2","home",["우리 집 식구들","My family back then","家族のこと"],["어릴 때 한집에 살던 식구들 이야기를 들려주세요.","Tell me about the people you lived with as a child.","子どものころ、一緒に暮らした家族の話を聞かせてください。"],[["할머니","할아버지","형제자매","막내","강아지"],["my mother","my father","grandparents","brothers and sisters","our dog"],["おばあさん","おじいさん","きょうだい","末っ子","犬"]]],["h3","home",["즐겨 하던 놀이","Games we played","よくした遊び"],["동무들과 무엇을 하고 놀았어요?","What did you and your friends play?","友だちと何をして遊びましたか？"],[["고무줄놀이","딱지치기","제기차기","물놀이","연날리기"],["hide and seek","marbles","skipping rope","swimming","climbing trees"],["めんこ","おはじき","なわとび","川遊び","たこあげ"]]],["h4","home",["어머니의 밥상","Food from home","母の味"],["어릴 때 집에서 먹던 음식 가운데 무엇이 가장 맛있었어요?","Which food from your childhood home was the best?","子どものころ、家で食べたものでいちばんおいしかったのは？"],[["된장찌개","김치","보리밥","떡","고구마"],["fresh bread","soup","Sunday roast","apple pie","jam"],["みそ汁","おにぎり","煮物","おもち","さつまいも"]]],["y1","youth",["학교 가는 길","On the way to school","学校への道"],["학교 다니던 때 이야기가 궁금해요. 가는 길은 어땠어요?","I would love to hear about your school days. How did you get there?","学校に通っていたころの話を聞かせてください。道のりはどうでしたか？"],[["먼 길","책보","도시락","선생님","운동회"],["a long walk","my bicycle","lunch box","my teacher","sports day"],["遠い道","お弁当","先生","運動会","通学かばん"]]],["y2","youth",["나의 단짝","My best friend","いちばんの友だち"],["가장 친했던 동무는 어떤 사람이었어요?","What was your closest friend like?","いちばん仲のよかった友だちは、どんな人でしたか？"],[["웃음이 많은","의리 있는","장난꾸러기","얌전한","노래 잘하는"],["always laughing","loyal","full of mischief","quiet","a good singer"],["よく笑う","頼もしい","いたずら好き","おとなしい","歌が上手"]]],["y3","youth",["멋 부리던 날","Dressed up","おしゃれをした日"],["젊을 때 멋을 낸 날에는 어떤 차림이었어요?","What did you wear when you dressed up?","若いころ、おしゃれをした日はどんな服でしたか？"],[["한복","양복","구두","파마머리","모자"],["a suit","a dress","polished shoes","a hat","curled hair"],["着物","背広","革靴","パーマ","帽子"]]],["y4","youth",["그때 부르던 노래","Songs of my youth","あのころの歌"],["젊을 때 자주 듣거나 부르던 노래는 무엇이에요?","Which songs did you listen to or sing when you were young?","若いころ、よく聴いたり歌ったりした歌は何ですか？"],[["라디오","트로트","민요","가곡","극장 구경"],["the radio","dancing","the choir","records","the cinema"],["ラジオ","歌謡曲","民謡","唱歌","映画館"]]],["w1","work",["내가 하던 일","The work I did","してきた仕事"],["어떤 일을 하며 살아오셨어요?","What kind of work have you done in your life?","どんな仕事をしてこられましたか？"],[["농사","장사","공장","살림","운전"],["farming","a shop","a factory","raising a family","driving"],["農業","商売","工場","家事","運転"]]],["w2","work",["일하던 하루","A working day","仕事の一日"],["한창 일하실 때 하루는 어떻게 흘러갔어요?","What was a normal working day like?","よく働いていたころ、一日はどんなふうでしたか？"],[["새벽 일찍","새참","동료들","바쁜 장날","늦은 퇴근"],["early mornings","tea break","workmates","busy days","late nights"],["早起き","お茶の時間","仕事仲間","忙しい日","遅い帰り"]]],["w3","work",["나의 솜씨","Good with my hands","わたしの得意"],["손으로 하는 일 가운데 무엇을 잘하셨어요?","What were you good at making or doing?","手を使うことで、何が得意でしたか？"],[["바느질","음식","목공","글씨","꽃 가꾸기"],["sewing","cooking","woodwork","handwriting","gardening"],["裁縫","料理","大工仕事","字を書くこと","花の世話"]]],["w4","work",["자랑스러운 순간","A proud moment","誇らしかったこと"],["스스로 참 잘했다 싶은 일을 하나 들려주세요.","Tell me about something you are proud of.","自分でもよくやったと思うことを、ひとつ聞かせてください。"],[["집을 마련한 일","자식 키운 일","상 받은 일","끝까지 버틴 일","남을 도운 일"],["our own home","raising children","winning a prize","never giving up","helping others"],["家を建てたこと","子育て","賞をもらったこと","がんばり抜いたこと","人を助けたこと"]]],["l1","love",["소중한 사람","Someone dear to me","大切な人"],["마음에 늘 있는 사람은 누구예요? 어떤 분인지 들려주세요.","Who is always in your heart? Tell me about them.","いつも心にいる人はだれですか？どんな人か聞かせてください。"],[["남편","아내","어머니","자식","친구"],["my husband","my wife","my mother","my children","a friend"],["夫","妻","母","子ども","友だち"]]],["l2","love",["잔칫날","A day to celebrate","お祝いの日"],["식구들이 모여 크게 기뻐한 날은 어떤 날이었어요?","What was a day when everyone came together to celebrate?","家族が集まって喜んだ日は、どんな日でしたか？"],[["혼인날","돌잔치","환갑","졸업","이사"],["a wedding","a birthday","a christening","graduation","a new home"],["結婚式","誕生日","還暦","卒業","引っ越し"]]],["l3","love",["아이를 키우던 때","Raising children","子育てのころ"],["아이들이나 조카, 이웃 아이들과 지낸 이야기를 들려주세요.","Tell me about the children in your life.","子どもや、おい・めい、近所の子との思い出を聞かせてください。"],[["자장가","첫걸음","소풍","등에 업고","말썽"],["lullabies","first steps","picnics","bedtime stories","mischief"],["子守歌","はじめの一歩","遠足","おんぶ","いたずら"]]],["l4","love",["우리 집 명절","Holidays at home","わが家の行事"],["명절이나 특별한 날에는 집에서 무엇을 했어요?","What did your home do on holidays?","お正月やお祭りの日は、家で何をしましたか？"],[["설날","추석","송편","세배","윷놀이"],["Christmas","New Year","baking","presents","singing together"],["お正月","お盆","おせち","お年玉","夏祭り"]]],["j1","joy",["좋아하는 계절","My favourite season","好きな季節"],["어느 계절을 좋아하세요? 그 계절에는 무엇이 좋아요?","Which season do you like, and what is good about it?","どの季節が好きですか？どんなところがいいですか？"],[["봄꽃","여름 바람","가을 하늘","첫눈","단풍"],["spring flowers","summer evenings","autumn leaves","first snow","sunshine"],["春の花","夏の風","秋の空","初雪","もみじ"]]],["j2","joy",["다시 가고 싶은 곳","A place I would go again","もう一度行きたいところ"],["가 본 곳 가운데 어디가 참 좋았어요?","Which place did you enjoy visiting most?","行ったところで、どこがいちばんよかったですか？"],[["제주도","설악산","온천","고향","바닷가"],["the coast","the mountains","a big city","my hometown","a lake"],["温泉","京都","ふるさと","海","山"]]],["j3","joy",["나의 즐거움","What makes me happy","わたしの楽しみ"],["요즘 하루 가운데 가장 기분 좋은 때는 언제예요?","What is the nicest part of your day now?","このごろ、一日の中でいちばんうれしいのはいつですか？"],[["햇볕 쬐기","커피 한 잔","산책","텔레비전","전화 통화"],["sunshine","a cup of tea","a walk","television","a phone call"],["日なたぼっこ","お茶","散歩","テレビ","電話"]]],["j4","joy",["함께한 동물과 꽃","Animals and flowers","動物と花"],["기르던 동물이나 꽃, 나무 이야기를 들려주세요.","Tell me about an animal, a flower or a tree you cared for.","育てた動物や花、木の話を聞かせてください。"],[["강아지","고양이","소","감나무","봉숭아"],["a dog","a cat","a horse","roses","an apple tree"],["犬","猫","牛","柿の木","朝顔"]]],["m1","heart",["고마운 사람","Someone I thank","感謝している人"],["살아오며 고마웠던 사람 이야기를 들려주세요.","Tell me about someone you are thankful for.","これまでに、ありがたかった人の話を聞かせてください。"],[["이웃","선생님","형님","친구","의사 선생님"],["a neighbour","a teacher","my sister","a friend","a stranger"],["近所の人","先生","兄","友だち","お医者さん"]]],["m2","heart",["나를 지켜 준 말","Words I live by","支えになったことば"],["마음에 새기고 사는 말이나 자주 하시는 말씀이 있어요?","Is there a saying you live by, or one you often say?","大切にしていることばや、口ぐせはありますか？"],[["괜찮다","고맙다","밥은 먹었니","천천히 해라","다 지나간다"],["one day at a time","be kind","thank you","keep going","it will pass"],["ありがとう","だいじょうぶ","おかげさま","ぼちぼち","なんとかなる"]]],["m3","heart",["젊은 사람들에게","To younger people","若い人へ"],["자식이나 손주, 젊은 사람들에게 해 주고 싶은 말은 무엇이에요?","What would you like to tell younger people?","子どもや孫、若い人に伝えたいことは何ですか？"],[["건강해라","사이좋게","서두르지 마라","밥 잘 챙겨라","사랑한다"],["stay healthy","be good to each other","take your time","eat well","I love you"],["元気でね","仲よくね","急がないで","ちゃんと食べてね","大好きだよ"]]],["m4","heart",["앞으로 해 보고 싶은 일","What I look forward to","これからしたいこと"],["앞으로 해 보고 싶은 일이나 기다려지는 일이 있어요?","What would you like to do, or look forward to?","これからしてみたいことや、楽しみにしていることはありますか？"],[["꽃구경","외식","가족 만나기","노래 부르기","고향 가기"],["see the flowers","a meal out","seeing family","singing","going home for a visit"],["お花見","外食","家族に会う","歌を歌う","ふるさとへ行く"]]]],CH=[["home","어린 시절","Childhood","子どものころ"],["youth","젊은 날","Young days","若いころ"],["work","일과 솜씨","Work and skills","仕事と得意なこと"],["love","사랑과 가족","Love and family","愛と家族"],["joy","좋아하는 것","Things I love","好きなもの"],["heart","마음에 남은 말","Words from the heart","心に残ることば"]],UI={"ko":{"title":"어르신 이야기책 만들기","lead":"사진과 이야기를 큰 글씨 책으로 엮어 바로 인쇄합니다. 가입도 비용도 없고, 적은 내용과 사진은 이 기기 안에만 있습니다.","t1":"표지","t2":"이야기","t3":"소개장","t4":"보기·인쇄","sample":"예시 먼저 보기","sampleOn":"지어낸 예시를 보고 있습니다. 여기서 고친 것은 저장되지 않습니다.","sampleOff":"내 책으로 돌아가기","name":"이야기의 주인공","nameP":"이름이나 부르는 말","bt":"책 제목","btD":"{n}의 이야기","btD0":"나의 이야기","maker":"함께 만든 사람","makerP":"예: 딸 미영, ○○복지관","cover":"표지 사진","addPhoto":"사진 넣기","chPhoto":"사진 바꾸기","turn":"돌리기","rmPhoto":"사진 빼기","consent":"이 책의 주인은 이야기하는 분입니다. 넣을 이야기와 사진, 보여 줄 사람을 먼저 여쭤봐 주세요.","startB":"이야기 담으러 가기","tipsT":"편하게 이야기 나누는 법","tip1":"\"기억나세요?\"라고 묻지 않습니다. 시험처럼 느껴질 수 있습니다. \"저는 이런 일이 생각나요\" 하고 먼저 꺼내 보세요.","tip2":"한 번에 하나만 묻고 기다립니다. 순서나 사실이 달라도 바로잡지 않아도 됩니다.","tip3":"힘들어하시면 멈추고 다른 이야기로 넘어갑니다. 아픈 기억은 원하실 때만 담습니다.","tip4":"말씀하신 그대로 적습니다. 휴대폰 자판에 마이크가 있으면 말로 적을 수도 있습니다.","qn":"{a} / {b}번째 질문","write":"들은 이야기","writeP":"한 줄이어도 좋습니다","chips":"눌러서 낱말 넣기","ttl":"책에 찍힐 제목","cap":"사진 설명","capP":"예: 1968년 봄, 언니와","prev":"이전","next":"다음 질문","own":"내 질문 더하기","ownQ":"들려주고 싶은 다른 이야기를 자유롭게 적어 주세요.","ownT":"또 하나의 이야기","listT":"담은 이야기","listE":"아직 담은 이야기가 없습니다. 위 질문 가운데 마음 가는 것부터 시작해 보세요.","up":"위로","down":"아래로","del":"빼기","deleted":"이야기를 뺐습니다","undo":"되돌리기","meLead":"처음 만나는 돌봄 선생님이 1분 안에 읽는 한 장입니다. 아는 것만 적으면 빈칸은 인쇄되지 않습니다.","meWarn":"병명, 약, 알레르기는 여기에 적지 말고 시설이나 병원의 서류에 적어 주세요.","meT":"나를 소개합니다","what":"인쇄할 것","wBoth":"책과 소개장","wBook":"이야기책만","wMe":"소개장만","size":"책 글씨","s1":"크게","s2":"더 크게","s3":"아주 크게","color":"테두리 색","print":"인쇄하기 · PDF로 저장","read":"큰 화면으로 함께 보기","pages":"A4 {n}쪽","none":"아직 인쇄할 내용이 없습니다. 이야기나 소개장을 먼저 적어 주세요.","small":"내용이 많아 글씨를 줄였습니다. 몇 줄 줄이면 더 크게 찍힙니다.","over":"한 장에 다 들어가지 않습니다. 내용을 줄여 주세요. 잘린 채 인쇄될 수 있습니다.","keepT":"저장과 지우기","keep":"적는 대로 이 기기의 브라우저에 저장됩니다. 브라우저 기록을 지우면 함께 사라지니 파일로도 저장해 두세요. 파일에는 사진과 이야기가 그대로 들어 있습니다.","shared":"여럿이 쓰는 컴퓨터라면 파일로 저장한 뒤 모두 지워 주세요.","exp":"파일로 저장","imp":"파일 불러오기","impQ":"지금 내용을 이 파일로 바꿀까요? 지금 내용은 사라집니다.","yes":"바꾸기","no":"그만두기","wipe":"모두 지우기","wipe2":"정말 지우려면 한 번 더 누르세요","wiped":"모두 지웠습니다","saved":"저장됨","saving":"저장 중","eSave":"이 기기에 저장하지 못했습니다. 창을 닫기 전에 \"파일로 저장\"을 눌러 주세요.","eTab":"다른 창에서 이 책을 고쳤습니다. 덮어쓰지 않도록 여기서는 저장을 멈췄습니다. 새로 고친 뒤 이어서 써 주세요.","eImg":"이 사진은 열 수 없습니다. JPG나 PNG 사진으로 다시 골라 주세요.","eFile":"이야기책 파일이 아니거나 파일이 손상되었습니다. 지금 내용은 그대로입니다.","opened":"파일을 불러왔습니다","close":"닫기","end":"이야기를 들려주셔서 고맙습니다","with":"함께 만든 사람","nextP":"다음","edit":"고쳐 쓰기"},"en":{"title":"Life Story Book Maker","lead":"Turn photos and memories into a large-print book and print it right away. Free, no sign-up. What you write and your photos stay on this device.","t1":"Cover","t2":"Stories","t3":"About me","t4":"View & print","sample":"See an example","sampleOn":"This is a made-up example. Changes here are not saved.","sampleOff":"Back to my book","name":"Whose story is it?","nameP":"Name","bt":"Book title","btD":"The story of {n}","btD0":"My story","maker":"Made together with","makerP":"e.g. daughter Anna","cover":"Cover photo","addPhoto":"Add a photo","chPhoto":"Change photo","turn":"Rotate","rmPhoto":"Remove photo","consent":"This book belongs to the person telling the story. Ask first what to include and who may see it.","startB":"Start the stories","tipsT":"Tips for an easy talk","tip1":"Avoid \"Do you remember?\" It can feel like a test. Try starting with \"I remember when…\"","tip2":"Ask one thing at a time and wait. There is no need to correct dates or details.","tip3":"If it becomes upsetting, stop and move on. Include painful memories only if the person wishes.","tip4":"Write it in their own words. If your phone keyboard has a microphone, you can dictate.","qn":"Question {a} of {b}","write":"The story","writeP":"One line is enough","chips":"Tap to add a word","ttl":"Title in the book","cap":"Photo caption","capP":"e.g. Spring 1968, with my sister","prev":"Back","next":"Next question","own":"Add my own topic","ownQ":"Write any other story you would like to keep.","ownT":"Another story","listT":"Stories so far","listE":"Nothing yet. Start with any question you like.","up":"Move up","down":"Move down","del":"Remove","deleted":"Story removed","undo":"Undo","meLead":"One page a new carer can read in a minute. Fill in what you know. Empty boxes are not printed.","meWarn":"Do not write illnesses, medicines or allergies here. Put them in the care home or hospital records.","meT":"About me","what":"What to print","wBoth":"Book and card","wBook":"Book only","wMe":"Card only","size":"Text size","s1":"Large","s2":"Larger","s3":"Largest","color":"Border colour","print":"Print or save as PDF","read":"Read together on screen","pages":"{n} A4 pages","none":"Nothing to print yet. Add a story or fill in the card first.","small":"The text was made smaller to fit. Shorten it for larger print.","over":"This does not fit on one page. Please shorten it, or some text will be cut off.","keepT":"Saving and deleting","keep":"Everything is saved in this browser as you type. Clearing browser data deletes it, so keep a file too. The file contains the photos and stories as they are.","shared":"On a shared computer, save a file and then delete everything here.","exp":"Save to a file","imp":"Open a file","impQ":"Replace the current book with this file? The current book will be lost.","yes":"Replace","no":"Cancel","wipe":"Delete everything","wipe2":"Press again to delete","wiped":"Everything was deleted","saved":"Saved","saving":"Saving","eSave":"Could not save on this device. Use \"Save to a file\" before you close this page.","eTab":"This book was changed in another tab. Saving is paused here so nothing is overwritten. Reload to continue.","eImg":"This photo could not be opened. Please choose a JPG or PNG.","eFile":"This is not a story book file, or it is damaged. Your current book is unchanged.","opened":"File opened","close":"Close","end":"Thank you for sharing your story","with":"Made with","nextP":"Next","edit":"Edit"},"ja":{"title":"思い出の本づくり","lead":"写真と思い出を大きな字の本にして、すぐ印刷できます。登録も費用もいりません。書いた内容と写真は、この端末の中だけにあります。","t1":"表紙","t2":"思い出","t3":"紹介カード","t4":"見る・印刷","sample":"見本を見る","sampleOn":"架空の見本です。ここで変えた内容は保存されません。","sampleOff":"自分の本に戻る","name":"だれの本ですか","nameP":"お名前","bt":"本の題名","btD":"{n}の思い出","btD0":"わたしの思い出","maker":"一緒に作った人","makerP":"例: 長女 美穂","cover":"表紙の写真","addPhoto":"写真を入れる","chPhoto":"写真を変える","turn":"回転","rmPhoto":"写真を外す","consent":"この本の主人公は、話してくださるご本人です。入れる話と写真、見せる相手を先に聞いてください。","startB":"思い出を集める","tipsT":"楽に話すコツ","tip1":"「覚えていますか？」とは聞きません。試されているように感じることがあります。「わたしはこんなことを思い出します」と先に話してみましょう。","tip2":"一度にひとつだけ聞いて待ちます。順番や事実が違っていても、直さなくてかまいません。","tip3":"つらそうなら、やめて別の話に移ります。悲しい思い出は、ご本人が望むときだけ入れます。","tip4":"話したことばのまま書きます。スマホのキーボードにマイクがあれば、声でも入力できます。","qn":"質問 {a} / {b}","write":"聞いた話","writeP":"一行でもかまいません","chips":"押してことばを入れる","ttl":"本にのる題","cap":"写真の説明","capP":"例: 1968年の春、姉と","prev":"前へ","next":"次の質問","own":"自分の話題を足す","ownQ":"ほかに残したい話を自由に書いてください。","ownT":"もうひとつの思い出","listT":"集めた思い出","listE":"まだありません。好きな質問から始めてみてください。","up":"上へ","down":"下へ","del":"外す","deleted":"思い出を外しました","undo":"元に戻す","meLead":"初めて会う介護スタッフが1分で読める一枚です。わかることだけ書けば、空欄は印刷されません。","meWarn":"病名、薬、アレルギーはここに書かず、施設や病院の書類に書いてください。","meT":"わたしの紹介","what":"印刷するもの","wBoth":"本と紹介カード","wBook":"本だけ","wMe":"紹介カードだけ","size":"文字の大きさ","s1":"大","s2":"特大","s3":"最大","color":"枠の色","print":"印刷・PDFで保存","read":"画面で一緒に読む","pages":"A4 {n}ページ","none":"まだ印刷する内容がありません。思い出か紹介カードを先に書いてください。","small":"内容が多いので字を小さくしました。少し減らすと大きく印刷されます。","over":"1枚に入りきりません。内容を減らしてください。途中で切れて印刷されることがあります。","keepT":"保存と削除","keep":"書いた内容はこのブラウザーに自動で保存されます。閲覧データを消すと一緒に消えるので、ファイルでも保存してください。ファイルには写真と話がそのまま入っています。","shared":"共用のパソコンでは、ファイルに保存したあと全部消してください。","exp":"ファイルに保存","imp":"ファイルを開く","impQ":"今の内容をこのファイルに置きかえますか？今の内容は消えます。","yes":"置きかえる","no":"やめる","wipe":"全部消す","wipe2":"本当に消すならもう一度押してください","wiped":"全部消しました","saved":"保存しました","saving":"保存中","eSave":"この端末に保存できませんでした。閉じる前に「ファイルに保存」を押してください。","eTab":"別のタブでこの本が変更されました。上書きしないよう、ここでは保存を止めています。再読み込みしてから続けてください。","eImg":"この写真は開けません。JPGかPNGの写真を選んでください。","eFile":"思い出の本のファイルではないか、壊れています。今の内容はそのままです。","opened":"ファイルを開きました","close":"閉じる","end":"お話を聞かせてくれてありがとう","with":"一緒に作った人","nextP":"次へ","edit":"書き直す"}},ME=[["call",["이렇게 불러 주세요","Please call me","こう呼んでください"],["예: 순자 씨, 김 선생님","e.g. Mrs Kim, Maggie","例: 花子さん、田中先生"]],["life",["살아온 곳과 하던 일","Where I lived and what I did","暮らした場所としてきた仕事"],["예: 목포에서 자랐고 30년 동안 옷 가게를 했어요","e.g. I grew up by the sea and ran a shop for 30 years","例: 長崎で育ち、30年間洋服店をしていました"]],["people",["소중한 사람","People who matter to me","大切な人"],["예: 큰딸 미영, 손자 준이","e.g. my daughter Anna, my grandson Leo","例: 長女の美穂、孫の健"]],["like",["좋아하는 것","Things I enjoy","好きなこと"],["예: 옛 노래, 화초 돌보기","e.g. old songs, looking after plants","例: 昔の歌、花の世話"]],["food",["즐겨 먹고 마시는 것","Food and drink I like","好きな食べ物と飲み物"],["예: 따뜻한 보리차, 부드러운 나물","e.g. warm tea with milk, soup","例: 温かいお茶、煮物"]],["day",["나의 하루","My usual day","わたしの一日"],["예: 아침 6시에 일어나 창밖을 봐요","e.g. I wake at 6 and look out of the window","例: 朝6時に起きて窓の外を見ます"]],["help",["보고 듣고 움직일 때","Seeing, hearing and moving","見る・聞く・動くとき"],["예: 왼쪽 귀가 잘 들려요. 돋보기를 써요","e.g. I hear better on my left. I use reading glasses","例: 左の耳がよく聞こえます。老眼鏡を使います"]],["worry",["싫어하거나 불안한 것","What upsets or worries me","苦手なこと・不安になること"],["예: 갑자기 뒤에서 부르면 놀라요","e.g. I am startled when someone calls from behind","例: 後ろから急に声をかけられると驚きます"]],["calm",["이렇게 하면 마음이 편해요","What helps me feel calm","こうすると落ち着きます"],["예: 손을 잡고 천천히 이야기해 주세요","e.g. Hold my hand and speak slowly","例: 手を握って、ゆっくり話してください"]]];
+const $=i=>document.getElementById(i),LG=['ko','en','ja'],COL={gold:'#9a7414',green:'#2f6b4a',blue:'#2d5a8c',ink:'#222222'},SZ=[19,23,28];
+let lang='ko',tab=1,cur=QS[0][0],S=blank(),rev=0,sample=null,db=null,blocked=false,timer=null;
+const li=()=>LG.indexOf(lang),T=(k,o)=>UI[lang][k].replace(/{(\w)}/g,(m,x)=>o&&x in o?o[x]:m);
+function blank(){return{v:1,name:'',bt:'',maker:'',cover:null,items:[],me:{},opt:{w:'both',s:0,c:'gold'}}}
+function el(t,p,...k){const e=document.createElement(t);for(const a in p||{}){if(a==='on')for(const n in p.on)e.addEventListener(n,p.on[n]);else if(a in e&&a!=='list')e[a]=p[a];else e.setAttribute(a,p[a])}e.append(...k.filter(x=>x!=null));return e}
+const Q=id=>QS.find(q=>q[0]===id),dT=it=>it.t.trim()||(Q(it.id)?Q(it.id)[2][li()]:T('ownT')),full=it=>!!(it.x.trim()||it.p),book=()=>S.bt.trim()||(S.name.trim()?T('btD',{n:S.name.trim()}):T('btD0'));
+/* 저장: 다른 창이 먼저 고쳤으면 덮어쓰지 않는다 */
+const open_=()=>new Promise((ok,no)=>{const r=indexedDB.open('pomiai-storybook',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(Error('blocked'))});
+function put(){return new Promise((ok,no)=>{if(!db)return no(Error('nodb'));const t=db.transaction('kv','readwrite'),s=t.objectStore('kv'),g=s.get('book');let clash=false;
+g.onsuccess=()=>{if((g.result?g.result.rev:0)!==rev){clash=true;return}s.put({rev:rev+1,data:S},'book')};
+t.oncomplete=()=>{if(clash)no(Error('clash'));else{rev++;ok()}};t.onerror=t.onabort=()=>no(t.error||Error('tx'))})}
+let chain=Promise.resolve();
+function save(){if(sample||blocked)return;$('st').textContent=T('saving');clearTimeout(timer);timer=setTimeout(flush,400)}
+function flush(){clearTimeout(timer);timer=null;if(sample||blocked)return chain;return chain=chain.then(put).then(()=>{if(!timer)$('st').textContent=T('saved')},e=>{$('st').textContent='';if(e.message==='clash')blocked=true;warn(e.message==='clash'?'eTab':'eSave')})}
+function warn(k){$('warn').hidden=!k;$('warn').dataset.k=k||'';$('warn').textContent=k?T(k):''}
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&timer)flush()});
+addEventListener('pagehide',()=>{if(timer)flush()});
+addEventListener('beforeunload',e=>{if(timer||$('warn').dataset.k==='eSave'){e.preventDefault();e.returnValue=''}});
+let tt;function toast(m,b,f){clearTimeout(tt);$('toast').replaceChildren(el('span',{textContent:m}),b?el('button',{textContent:b,on:{click(){$('toast').hidden=true;f()}}}):'');$('toast').hidden=false;tt=setTimeout(()=>$('toast').hidden=true,b?9000:3500)}
+/* 사진: 기기 안에서 줄이고, 다시 그리면서 위치 정보도 없어진다 */
+const load=u=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=u});
+function draw(i,r){const k=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight)),w=Math.round(i.naturalWidth*k),h=Math.round(i.naturalHeight*k),c=el('canvas');if(!w||!h)throw Error('size');c.width=r?h:w;c.height=r?w:h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);if(r){x.translate(h,0);x.rotate(Math.PI/2)}x.drawImage(i,0,0,w,h);const u=c.toDataURL('image/jpeg',.86);if(!OKP.test(u))throw Error('enc');return u}
+const OKP=/^data:image\/(jpeg|png|webp|svg\+xml);base64,[A-Za-z0-9+/=]+$/;
+function photo(box,get,set){const go=()=>{const p=get();box.replaceChildren(...(p?[el('img',{src:p,alt:''})]:[]),el('div',{className:'row'},
+el('span',{className:'filebtn'},el('span',{textContent:p?T('chPhoto'):T('addPhoto')}),el('input',{type:'file',accept:'image/*','aria-label':p?T('chPhoto'):T('addPhoto'),on:{async change(e){const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);try{set(draw(await load(u)));save();go()}catch(_){toast(T('eImg'));e.target.value=''}finally{URL.revokeObjectURL(u)}}}})),
+...(p?[el('button',{textContent:T('turn'),on:{async click(){set(draw(await load(get()),1));save();go()}}}),el('button',{textContent:T('rmPhoto'),on:{click(){const o=get();set(null);save();go();toast(T('rmPhoto'),T('undo'),()=>{set(o);save();go()})}}})]:[])))};go()}
+/* 1 표지 */
+function v1(){for(const k of['name','bt','maker'])$(k).value=S[k];$('bt').placeholder=book();photo($('cph'),()=>S.cover,p=>S.cover=p)}
+for(const k of['name','bt','maker'])$(k).addEventListener('input',e=>{S[k]=e.target.value;if(k==='name')$('bt').placeholder=S.name.trim()?T('btD',{n:S.name.trim()}):T('btD0');save()});
+/* 2 이야기 */
+const item=id=>S.items.find(i=>i.id===id);
+function touch(id){let i=item(id);if(!i){i={id,t:'',x:'',p:null,c:''};S.items.push(i)}return i}
+function v2(){const q=Q(cur);$('chs').replaceChildren(...CH.map(c=>el('button',{textContent:c[li()+1],'aria-pressed':String(!!q&&q[1]===c[0]),on:{click(){cur=QS.find(x=>x[1]===c[0])[0];v2()}}})),el('button',{textContent:T('own'),'aria-pressed':String(!q),on:{click(){cur='own-'+Date.now().toString(36);v2()}}}));
+const n=QS.indexOf(q),it=item(cur)||{t:'',x:'',c:'',p:null},ta=el('textarea',{id:'x',value:it.x,placeholder:T('writeP'),maxLength:6000,on:{input(){touch(cur).x=ta.value;save();list()}}}),pb=el('div',{className:'photo'}),cap=el('div',{},el('label',{htmlFor:'c',textContent:T('cap')}),el('input',{type:'text',id:'c',value:it.c,maxLength:80,placeholder:T('capP'),on:{input(e){touch(cur).c=e.target.value;save()}}}));
+photo(pb,()=>item(cur)?item(cur).p:null,p=>{touch(cur).p=p;cap.hidden=!p;list()});cap.hidden=!it.p;
+$('qa').replaceChildren(el('p',{className:'note',textContent:q?T('qn',{a:n+1,b:QS.length}):T('own')}),el('p',{className:'q',id:'qq',tabIndex:-1,textContent:q?q[3][li()]:T('ownQ')}),pb,cap,el('label',{htmlFor:'x',textContent:T('write')}),ta,
+...(q?[el('p',{className:'lb',textContent:T('chips')}),el('div',{className:'words'},...q[4][li()].map(w=>el('button',{textContent:w,on:{click(){const v=ta.value;ta.value=v+(v&&!/\s$/.test(v)?(lang==='ja'?'、':', '):'')+w;touch(cur).x=ta.value;save();list()}}})))]:[]),
+el('label',{htmlFor:'t',textContent:T('ttl')}),el('input',{type:'text',id:'t',value:it.t,maxLength:60,placeholder:q?q[2][li()]:T('ownT'),on:{input(e){touch(cur).t=e.target.value;save();list()}}}),
+el('div',{className:'pn'},el('button',{textContent:T('prev'),disabled:n===0,on:{click(){jump(QS[n<0?QS.length-1:n-1][0])}}}),el('button',{className:'go',textContent:n===QS.length-1||n<0?T('t4'):T('next'),on:{click(){n===QS.length-1||n<0?show(4):jump(QS[n+1][0])}}})));list()}
+function jump(id){cur=id;v2();$('chs').scrollIntoView();$('qq').focus({preventScroll:true})}
+function list(){const a=S.items.filter(full);$('list').replaceChildren(...(a.length?a.map((it,k)=>el('div',{className:'li'},it.p?el('img',{className:'th',src:it.p,alt:''}):el('span',{className:'th',textContent:k+1}),el('div',{},el('b',{textContent:dT(it)}),el('span',{className:'tx',textContent:it.x})),el('div',{className:'row'},
+el('button',{textContent:T('edit'),on:{click(){jump(it.id)}}}),
+el('button',{textContent:T('up'),disabled:!k,on:{click(){swap(it,a[k-1])}}}),el('button',{textContent:T('down'),disabled:k===a.length-1,on:{click(){swap(it,a[k+1])}}}),
+el('button',{textContent:T('del'),on:{click(){const at=S.items.indexOf(it),home=S;S.items.splice(at,1);save();v2();toast(T('deleted'),T('undo'),()=>{if(S!==home)return;const now=item(it.id);if(now)S.items.splice(S.items.indexOf(now),1);S.items.splice(at,0,it);save();if(tab===2)v2();else show(tab)})}}})))):[el('p',{className:'note',textContent:T('listE')})]))}
+function swap(a,b){const i=S.items.indexOf(a),j=S.items.indexOf(b);S.items[i]=b;S.items[j]=a;save();list()}
+/* 3 소개장 */
+function v3(){$('mef').replaceChildren(...ME.flatMap(m=>[el('label',{htmlFor:'m-'+m[0],textContent:m[1][li()]}),el('textarea',{className:'s',id:'m-'+m[0],value:S.me[m[0]]||'',placeholder:m[2][li()],maxLength:300,on:{input(e){S.me[m[0]]=e.target.value;save()}}})]))}
+/* 4 종이 */
+const pg=(c,...k)=>{const p=el('div',{className:'page '+c,lang},...k);p.style.setProperty('--c',COL[S.opt.c]);return p};
+function cut(s,n){if(n>=s.length)return s.length;const b=s.slice(0,n),m=Math.max(b.lastIndexOf('\n'),b.lastIndexOf(' '),b.lastIndexOf('。'),b.lastIndexOf('、'));if(m>n-60&&m>0)return m+1;const c=s.charCodeAt(n);return c>=0xDC00&&c<0xE000?n-1:n}
+function storyPages(it){const out=[];let rest=it.x.trim(),first=true;do{const tx=el('div',{className:'txt'}),body=el('div',{className:'body'});tx.style.fontSize=SZ[S.opt.s]+'pt';
+if(first&&it.p){const h=el('div',{className:'ph'+(rest?'':' big')},el('img',{src:it.p,alt:''}));if(it.c.trim())h.append(el('p',{textContent:it.c.trim()}));body.append(h)}
+body.append(tx);const p=pg('',...(first?[el('h2',{textContent:dT(it)})]:[]),body,el('div',{className:'foot'}));$('meas').replaceChildren(p);tx.textContent=rest;let n=rest.length;
+const fits=()=>tx.offsetTop+tx.offsetHeight<=body.offsetTop+body.clientHeight+1;
+if(!fits()){let a=0,b=n;while(a<b){const m=(a+b+1)>>1;tx.textContent=rest.slice(0,m);fits()?a=m:b=m-1}n=a?cut(rest,a):0;if(!n&&!(first&&it.p))n=Math.max(1,a);tx.textContent=rest.slice(0,n).trimEnd()}
+rest=rest.slice(n).trimStart();out.push(p);first=false}while(rest);return out}
+function mePage(){const a=ME.filter(m=>(S.me[m[0]]||'').trim());if(!a.length)return null;const dl=el('dl',{},...a.flatMap(m=>[el('dt',{textContent:m[1][li()]}),el('dd',{textContent:S.me[m[0]].trim()})])),body=el('div',{className:'body'},dl);
+const p=pg('me',el('div',{className:'hd'},S.cover?el('img',{src:S.cover,alt:''}):null,el('div',{},el('h2',{textContent:T('meT')}),S.name.trim()?el('p',{textContent:S.name.trim()}):null)),body,el('div',{className:'foot'}));
+$('meas').replaceChildren(p);let z=18;for(;;z-=.5){dl.style.fontSize=z+'pt';if(dl.offsetHeight<=body.clientHeight||z<=11)break}
+return{p,z,over:dl.offsetHeight>body.clientHeight+1}}
+function build(){const w=S.opt.w,P=[],its=S.items.filter(full);let m=null;
+if(w!=='me'&&its.length){P.push(pg('cov',el('div',{className:'in'}),el('h1',{textContent:book()}),S.cover?el('img',{src:S.cover,alt:''}):null,el('p',{textContent:(S.maker.trim()?T('with')+'  '+S.maker.trim()+'\n':'')+new Date().toLocaleDateString(lang==='ko'?'ko-KR':lang==='ja'?'ja-JP':'en-GB',{year:'numeric',month:'long'}),style:'white-space:pre-wrap'})));
+let n=1;for(const it of its)for(const p of storyPages(it)){p.querySelector('.foot').append(el('span',{textContent:book()}),el('span',{textContent:++n}));P.push(p)}}
+if(w!=='book'){m=mePage();if(m)P.push(m.p)}
+$('meas').replaceChildren();return{P,m}}
+function v4(){const seg=(id,k,o)=>$(id).replaceChildren(...o.map(([v,t,c])=>{const b=el('button',{'aria-pressed':String(S.opt[k]===v),on:{click(){S.opt[k]=v;save();v4()}}});if(c){const s=el('span',{className:'sw'});s.style.background=c;b.append(s);b.setAttribute('aria-label',v)}else b.textContent=t;return b}));
+seg('oW','w',[['both',T('wBoth')],['book',T('wBook')],['me',T('wMe')]]);seg('oS','s',[[0,T('s1')],[1,T('s2')],[2,T('s3')]]);seg('oC','c',Object.keys(COL).map(k=>[k,'',COL[k]]));
+const{P,m}=build();$('pages').replaceChildren(...P.map(p=>el('div',{className:'frame'},p)));fit();
+$('print').disabled=!P.length;$('read').disabled=!S.items.some(full);$('pmsg').textContent=P.length?T('pages',{n:P.length})+(m&&m.over?' · '+T('over'):m&&m.z<14?' · '+T('small'):''):T('none');
+$('wipe').textContent=T('wipe');$('wipe').dataset.a='';$('keep').hidden=!!sample}
+function fit(){const w=Math.min($('v4').clientWidth,620);for(const f of $('pages').children){const p=f.firstChild,k=w/p.offsetWidth;p.style.transform=`scale(${k})`;f.style.width=w+'px';f.style.height=p.offsetHeight*k+'px'}}
+addEventListener('resize',()=>{if(tab===4)fit()});
+$('print').onclick=async()=>{await Promise.all([...$('pages').querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));print()};
+/* 함께 보기 */
+$('read').onclick=()=>{const a=S.items.filter(full),n=a.length+2;let k=0;const sc=el('div',{className:'sc',tabIndex:0}),no=el('span'),pv=el('button',{textContent:T('prev'),on:{click(){go(-1)}}}),nx=el('button',{on:{click(){k===n-1?$('rd').close():go(1)}}});
+const go=d=>{k=Math.max(0,Math.min(n-1,k+d));const it=a[k-1],b=el('div',{lang});if(!k)b.append(el('h2',{textContent:book()}),S.cover?el('img',{src:S.cover,alt:''}):'');else if(it)b.append(el('h2',{textContent:dT(it)}),it.p?el('img',{src:it.p,alt:it.c}):'',it.p&&it.c?el('p',{className:'cp',textContent:it.c}):'',it.x.trim()?el('p',{className:'tx',textContent:it.x.trim()}):'');else b.append(el('h2',{textContent:T('end')}),S.name.trim()?el('p',{className:'cp',textContent:S.name.trim()}):'');
+sc.replaceChildren(b);sc.scrollTop=0;pv.disabled=!k;nx.textContent=k===n-1?T('close'):T('nextP');no.textContent=(k+1)+' / '+n};
+$('rd').onkeydown=e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)};
+$('rd').replaceChildren(el('button',{className:'x',textContent:T('close'),on:{click(){$('rd').close()}}}),sc,el('div',{className:'bar'},pv,no,nx));go(0);$('rd').showModal();nx.focus()};
+/* 파일 */
+$('exp').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({app:'pomiai-storybook',...S})],{type:'application/json'})),d=new Date,a=el('a',{href:u,download:`storybook_${(S.name.trim()||'my').replace(/[\\/:*?"<>|\s]+/g,'_')}_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
+function clean(o){if(!o||o.app!=='pomiai-storybook'||!Array.isArray(o.items))throw Error('file');const s=(x,n)=>typeof x==='string'?x.slice(0,n):'',ph=x=>typeof x==='string'&&OKP.test(x)&&!x.includes('svg+xml')?x:null,r=blank(),seen=new Set;r.name=s(o.name,40);r.bt=s(o.bt,60);r.maker=s(o.maker,60);r.cover=ph(o.cover);
+for(const i of o.items.slice(0,300)){const id=s(i&&i.id,40);if(!id||seen.has(id))continue;seen.add(id);r.items.push({id,t:s(i.t,60),x:s(i.x,6000),p:ph(i.p),c:s(i.c,80)})}
+for(const m of ME)if(o.me&&o.me[m[0]])r.me[m[0]]=s(o.me[m[0]],300);const p=o.opt||{};if(['both','book','me'].includes(p.w))r.opt.w=p.w;if([0,1,2].includes(p.s))r.opt.s=p.s;if(p.c in COL)r.opt.c=p.c;return r}
+let pend=null;$('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{pend=clean(JSON.parse(await f.text()));if(empty())take();else{$('impq').hidden=false;$('iy').focus()}}catch(_){toast(T('eFile'))}};
+const empty=()=>!S.items.some(full)&&!S.name&&!S.bt&&!S.maker&&!S.cover&&!Object.values(S.me).some(x=>x.trim());
+function take(){S=pend;pend=null;$('impq').hidden=true;save();show(4);toast(T('opened'))}
+$('iy').onclick=take;$('in').onclick=()=>{pend=null;$('impq').hidden=true};
+$('wipe').onclick=async()=>{const b=$('wipe');if(!b.dataset.a){b.dataset.a='1';b.textContent=T('wipe2');setTimeout(()=>{if(b.dataset.a){b.dataset.a='';b.textContent=T('wipe')}},6000);return}if(blocked){warn('eTab');scrollTo(0,0);return}S=blank();cur=QS[0][0];$('toast').hidden=true;await flush();show(1);if(!$('warn').dataset.k)toast(T('wiped'))};
+/* 예시: 지어낸 사람. 저장하지 않는다 */
+const pic=(a,b,c)=>'data:image/svg+xml;base64,'+btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="${a}"/><circle cx="930" cy="190" r="80" fill="#fff3c4"/><path d="M0 520 260 260 470 470 700 230 1200 560V800H0Z" fill="${b}"/><path d="M0 620Q300 540 640 620T1200 600V800H0Z" fill="${c}"/><path d="M390 600V480H640V600Z" fill="#f4e6cf"/><path d="M350 490 515 390 680 490Z" fill="#7a4b32"/><rect x="485" y="520" width="60" height="80" fill="#7a4b32"/></svg>`);
+const SA=[['순자 할머니','둘째 딸 미영',['산 아래 작은 마을이었어요. 앞에는 개울이 흐르고, 봄이면 온 산에 진달래가 피었지요.\n\n아침이면 아버지가 소를 몰고 나가시고, 나는 동생 손을 잡고 뒤를 따라갔어요.','된장찌개하고 보리밥이요. 어머니가 텃밭에서 호박을 따다가 바로 끓여 주셨어요.','시장에서 옷 가게를 했어요. 손님 몸에 꼭 맞게 고쳐 주면 다들 좋아했지요.'],'내 고향 집 (그림)',['순자 씨, 또는 옷 가게 사장님','산골에서 자라 시장에서 30년 동안 옷 가게를 했어요','둘째 딸 미영, 손자 준이','옛 노래 듣기, 천 만지기','따뜻한 보리차, 부드러운 나물','아침 6시에 일어나 창밖을 봐요','왼쪽 귀가 잘 들려요. 돋보기를 써요','뒤에서 갑자기 부르면 놀라요','손을 잡고 천천히 이야기해 주세요']],
+['Margaret','her daughter Anna',['It was a small village under the hills, with a stream in front of the house. In spring the whole hillside turned pink.\n\nIn the mornings my father took the cows out and I followed him, holding my little brother by the hand.','Soup and fresh bread. My mother picked the vegetables in the garden and cooked them right away.','I had a dress shop on the market street. People were so pleased when I made something fit just right.'],'My childhood home (drawing)',['Maggie','I grew up in the hills and ran a dress shop for 30 years','My daughter Anna, my grandson Leo','Old songs, the feel of good cloth','Warm tea with milk, soft vegetables','I wake at 6 and look out of the window','I hear better on my left. I use reading glasses','I am startled when someone calls from behind','Hold my hand and speak slowly']],
+['花子さん','長女 美穂',['山のふもとの小さな村でした。家の前に小川が流れ、春になると山いっぱいに花が咲きました。\n\n朝は父が牛を連れて出かけ、わたしは弟の手を引いてついて行きました。','みそ汁と麦ごはんです。母が畑のかぼちゃをとって、すぐに作ってくれました。','市場で洋服店をしていました。ぴったりに直してあげると、みんな喜んでくれました。'],'ふるさとの家（絵）',['花子さん','山の村で育ち、30年間洋服店をしていました','長女の美穂、孫の健','昔の歌、布にさわること','温かい麦茶、やわらかい煮物','朝6時に起きて窓の外を見ます','左の耳がよく聞こえます。老眼鏡を使います','後ろから急に声をかけられると驚きます','手を握って、ゆっくり話してください']]];
+function demo(){const a=SA[li()],s=blank(),p=pic('#bfd9e6','#7fa08a','#9cbf7a');s.name=a[0];s.maker=a[1];s.cover=p;['h1','h4','w1'].forEach((id,i)=>s.items.push({id,t:'',x:a[2][i],p:i?null:p,c:i?'':a[3]}));ME.forEach((m,i)=>s.me[m[0]]=a[4][i]);return s}
+$('son').onclick=async()=>{if(timer)await flush();sample={S,cur};S=demo();cur='h1';$('st').textContent='';show(4)};
+$('soff').onclick=()=>{S=sample.S;cur=sample.cur;sample=null;show(1)};
+/* 화면 */
+function show(n){tab=n;for(let i=1;i<5;i++)$('v'+i).hidden=i!==n;$('sbar').hidden=!sample;$('son').hidden=!!sample;$('impq').hidden=true;pend=null;[...$('nav').children].forEach((b,i)=>i===n-1?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));[v1,v2,v3,v4][n-1]();scrollTo(0,0)}
+function setLang(l){lang=LG.includes(l)?l:'en';document.documentElement.lang=lang;$('lang').value=lang;document.title=T('title')+' | pomiai';for(const e of document.querySelectorAll('[data-t]'))e.textContent=T(e.dataset.t);for(const e of document.querySelectorAll('[data-p]'))e.placeholder=T(e.dataset.p);if($('warn').dataset.k)warn($('warn').dataset.k);$('nav').replaceChildren(...[1,2,3,4].map(i=>el('button',{textContent:T('t'+i),on:{click(){show(i)}}})));if(sample){const o=S.opt;S=demo();S.opt=o}show(tab)}
+$('lang').onchange=e=>{setLang(e.target.value);const u=new URL(location);u.searchParams.set('lang',lang);history.replaceState(null,'',u)};
+$('start').onclick=()=>show(2);
+(async()=>{try{db=await open_();db.onversionchange=()=>db.close();const g=await new Promise((ok,no)=>{const r=db.transaction('kv').objectStore('kv').get('book');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});if(g){rev=g.rev;S=clean({app:'pomiai-storybook',...g.data})}}catch(e){warn('eSave')}
+setLang(new URLSearchParams(location.search).get('lang')||(navigator.languages||[navigator.language]).map(x=>x.slice(0,2)).find(x=>LG.includes(x))||'en');
+document.fonts&&document.fonts.ready.then(()=>{if(tab===4)v4()});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})})();
+</script>
+</body>
+</html>
