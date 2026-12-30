@@ -6,6 +6,9 @@ on:
   schedule:
     - cron: "41 4,7,10 * * 1-5"
   workflow_dispatch: {}
+  push:  # 병합 전 시험용. 확인이 끝나면 지운다
+    branches: [claude/project-thread-3j4vlz]
+    paths: [.github/workflows/volumeprofile.yml, scripts/volumeprofile_collect.py]
 
 permissions:
   contents: write
