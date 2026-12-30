@@ -8,7 +8,7 @@ on:
   workflow_dispatch: {}
   push:  # 병합 전 시험용. 확인이 끝나면 지운다
     branches: [claude/project-thread-3j4vlz]
-    paths: [.github/workflows/volumeprofile.yml, scripts/volumeprofile_collect.py]
+    paths: [scripts/_probe.py]
 
 permissions:
   contents: write
@@ -29,7 +29,7 @@ jobs:
       - name: Collect
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-        run: python scripts/volumeprofile_collect.py
+        run: python scripts/_probe.py
       - name: Commit data
         run: |
           [ -d data/volumeprofile ] || exit 0
