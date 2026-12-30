@@ -10,6 +10,7 @@
 인증키는 환경 변수 DATA_GO_KR_KEY 로만 받고 어디에도 출력하지 않는다. 표준 라이브러리만 쓴다.
 """
 import concurrent.futures as cf
+import datetime as dt
 import json
 import os
 import sys
@@ -34,7 +35,7 @@ def call(**q):
     """한 쪽을 받는다. 오류 문구에 주소(인증키)가 섞이지 않게 종류만 알린다."""
     url = API + "?" + urllib.parse.urlencode(dict(q, serviceKey=KEY, resultType="json"))
     why = ""
-    for i in range(4):
+    for i in range(6):                      # 서버가 자주 연결을 끊어 넉넉히 다시 시도한다
         try:
             with urllib.request.urlopen(url, timeout=60) as r:
                 raw = r.read().decode("utf-8", "replace")
@@ -52,7 +53,7 @@ def call(**q):
             why = "JSON이 아닌 응답(인증키 등록 여부 확인)"
         except (OSError, KeyError) as e:
             why = type(e).__name__
-        time.sleep(2 * (i + 1))
+        time.sleep(3 * (i + 1))
     raise Stop("자료를 받지 못했습니다: " + why)
 
 
@@ -85,6 +86,17 @@ def norm(r):
             "v": int(num(r.get("trqu"))), "base": c - num(r.get("vs")), "flt": num(r.get("fltRt")),
             "name": str(r.get("itmsNm", "")).strip(), "mkt": str(r.get("mrktCtg", "")).strip().upper(),
             "cap": num(r.get("mrktTotAmt"))}
+
+
+def to_date(s):
+    return dt.datetime.strptime(s, "%Y%m%d").date()
+
+
+def daily(d):
+    """하루치 전 종목. 주말이면 묻지 않는다."""
+    if d.weekday() > 4:
+        return []
+    return [x for x in (norm(r) for r in fetch(basDt=d.strftime("%Y%m%d"))) if x]
 
 
 def path(code):
@@ -158,41 +170,58 @@ def main():
     if os.path.exists(meta):
         with open(meta, encoding="utf-8") as f:
             old = json.load(f)
-    if old:
-        begin = old["as_of"]                  # 같은 날도 다시 받아 순위 목록을 온전히 만든다
-    else:
-        begin = time.strftime("%Y%m%d", time.gmtime(time.time() + 9 * 3600 - 14 * 86400))
-    recent = [x for x in (norm(r) for r in fetch(beginBasDt=begin)) if x]
-    if not recent:
-        raise Stop("새 자료가 비어 있습니다")
-    day = max(x["d"] for x in recent)
-    if old and day <= old["as_of"]:
-        print("새 거래일이 없습니다. 마지막 자료 " + day)
-        return 0
-    today = [x for x in recent if x["d"] == day]
+    sdir = os.path.join(OUT, "s")
+    have = {f[:-4] for f in os.listdir(sdir)} if os.path.isdir(sdir) else set()
+    now = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).date()
+    floor = to_date(old["as_of"]) if old else now - dt.timedelta(days=14)
+    # 1) 가장 최근 거래일 찾기. 기간 조회는 서버가 끊는 일이 잦아 하루씩 묻는다.
+    d, today = now, []
+    while d > floor and not today:
+        today = daily(d)
+        d -= dt.timedelta(days=1)
+    if not today:
+        if old:
+            print("새 거래일이 없습니다. 마지막 자료 " + old["as_of"])
+            return 0
+        raise Stop("최근 2주 자료가 비어 있습니다")
+    day = today[0]["d"]
+    # 2) 이미 저장한 종목은 빠진 날을 채운다. (처음 받다가 멈춘 경우에도 이어서 채워진다)
+    if have:
+        base = floor if old else min(to_date(read(c)[-1][0]) for c in have)
+        recent, x = list(today), base + dt.timedelta(days=1)
+        while x < to_date(day):
+            recent += daily(x)
+            x += dt.timedelta(days=1)
+        by = {}
+        for y in recent:
+            by.setdefault(y["code"], []).append(y)
+        for code in have:
+            append(code, by.get(code, []))
     tops = []
     for m, n in TOP.items():
         ranked = sorted((x for x in today if x["mkt"] == m), key=lambda x: -x["cap"])[:n]
         if len(ranked) < n:
             raise Stop("%s 종목이 %d개뿐이라 저장하지 않았습니다" % (m, len(ranked)))
         tops += [(i + 1, x) for i, x in enumerate(ranked)]
-    by = {}
-    for x in recent:
-        by.setdefault(x["code"], []).append(x)
-    have = {f[:-4] for f in os.listdir(os.path.join(OUT, "s"))} if os.path.isdir(os.path.join(OUT, "s")) else set()
     new = [x["code"] for _, x in tops if x["code"] not in have]
-    if old:
-        for code in have:
-            append(code, by.get(code, []))
 
+    # 3) 처음 들어온 종목은 지난 시세를 한꺼번에 받는다. 실패한 종목은 다음 실행 때 이어서 받는다.
     def backfill(code):
-        rows = [y for y in (norm(r) for r in fetch(srtnCd=code, beginBasDt=START)) if y and y["code"] == code]
-        return append(code, [y for y in rows if y["d"] <= day])
+        try:
+            rows = [y for y in (norm(r) for r in fetch(srtnCd=code, beginBasDt=START)) if y and y["code"] == code]
+            return append(code, [y for y in rows if y["d"] <= day])
+        except Stop:
+            return 0
 
-    with cf.ThreadPoolExecutor(4) as ex:
-        for code, n in zip(new, ex.map(backfill, new)):
+    with cf.ThreadPoolExecutor(3) as ex:
+        failed = []
+        for i, (code, n) in enumerate(zip(new, ex.map(backfill, new)), 1):
             if not n:
-                raise Stop("%s 의 지난 시세가 비어 있습니다" % code)
+                failed.append(code)
+            if i % 50 == 0:
+                print("지난 시세 %d/%d" % (i, len(new)), flush=True)
+    if failed:
+        raise Stop("지난 시세를 못 받은 종목 %d개. 다음 실행 때 이어서 받습니다" % len(failed))
     stocks = []
     for rank, x in tops:
         s = {"code": x["code"], "name": x["name"], "m": x["mkt"], "r": rank, "c": x["c"], "p": x["flt"]}
