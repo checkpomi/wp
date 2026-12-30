@@ -3,12 +3,14 @@
 <head>
 <!--
   pomiai_fortune.html
-  현재 버전: 2026.08.08
-  최종 수정일: 2026.08.08
+  현재 버전: 2026.12.30
+  최종 수정일: 2026.12.30
   변경내용 (최신순):
+    - 2026.12.30: 외부 AI 호출을 없애고 메뉴 8개 모두 이 기기 안에서 풀이(한/영/일, 다른 언어는 영어 풀이).
+      사주(절기·일주·시주)와 별자리 자동 선택 계산을 바로잡음. 만복이 복 카드, 앞으로 7일, 풀이 근거, 오늘 나눌 복 추가
     - 2026.08.08: 한/영/일(ko/en/ja) 다국어 UI 지원 추가 (I18N 구조, 언어 선택 버튼, ?lang= 파라미터, 브라우저 언어 자동감지)
     - 2026.08.08: 마케팅 문구에서 AI 관련 표현 제거
-  캐시버스팅: 배포 후 ?v=2026.08.08 파라미터로 강제 갱신 가능
+  캐시버스팅: 배포 후 ?v=2026.12.30 파라미터로 강제 갱신 가능
 -->
 
 <meta charset="UTF-8">
@@ -28,7 +30,7 @@
   --rose:#d96b99;--rose3:rgba(217,107,153,.12);
   --teal:#3ac9b0;--amber:#d4863a;
   /* 텍스트 — 읽기 편한 크림화이트 계열 */
-  --text:#eeeaf8;--text2:#9b96b8;--text3:#58546e;--text4:#3a3850;
+  --text:#eeeaf8;--text2:#9b96b8;--text3:#918cab;--text4:#6f6b88;
   /* 그림자 */
   --glow-v:0 4px 32px rgba(124,92,232,.25);
   --glow-g:0 4px 32px rgba(201,150,58,.2);
@@ -172,8 +174,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;
   background:linear-gradient(160deg,var(--surface2),var(--surface3));
   border:1px solid var(--border3);border-radius:18px;
   padding:24px 22px;margin-top:20px;display:none;
-  overflow-y:auto;overflow-x:hidden;
-  max-height:560px;
+  overflow:hidden;
   scrollbar-width:thin;scrollbar-color:var(--border3) transparent;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
 .result-box::-webkit-scrollbar{width:4px}
@@ -266,7 +267,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;
   .form-grid{grid-template-columns:1fr}
   .form-input,.form-select{font-size:14px;padding:11px 12px}
   .btn-main{padding:14px;font-size:14px;border-radius:12px}
-  .result-box{padding:18px 16px;max-height:480px}
+  .result-box{padding:18px 16px}
   .result-content{font-size:14px;line-height:1.95}
   .result-content h3{font-size:13px;padding:7px 10px}
   .zodiac-grid{grid-template-columns:repeat(4,1fr);gap:6px}
@@ -287,6 +288,17 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;
   .zodiac-grid{grid-template-columns:repeat(3,1fr)}
   .tarot-card{width:66px;height:108px}
 }
+.tarot-front{padding:4px!important;gap:3px!important}
+.tarot-front .t-icon{font-size:22px!important}
+.tarot-front *{max-width:100%;line-height:1.25!important;margin:0!important;word-break:keep-all}
+[dir=rtl] .result-box,[dir=rtl] .priv{direction:ltr;text-align:left}
+.priv{font-size:12px;line-height:1.7;color:var(--text2);margin-top:14px;word-break:keep-all}
+.mb{display:flex;align-items:center;gap:14px;margin-bottom:8px;font-family:'Noto Serif KR',serif;color:var(--gold2);font-size:17px;line-height:1.6;word-break:keep-all}
+.mb img{flex:none}
+.ask-btn,.card-btn{display:block;width:100%;min-height:48px;margin-top:12px;padding:12px;border-radius:12px;border:1px solid var(--gold);background:var(--gold3);color:var(--gold2);font:600 14px 'DM Sans',sans-serif;cursor:pointer;word-break:keep-all}
+.ask-ok{margin-top:10px;font-size:13px;line-height:1.7;color:var(--teal)}
+.ask-text{margin-top:10px;font-size:13px}
+.fine{margin-top:14px;font-size:12px;line-height:1.7;color:var(--text2);word-break:keep-all}
 .langbtn{background:var(--surface3);border:1px solid var(--border3);color:var(--text2);
   font-size:10px;font-weight:700;padding:5px 9px;border-radius:8px;cursor:pointer;transition:.15s}
 .langbtn:hover{border-color:var(--violet2);color:var(--violet2)}
@@ -367,7 +379,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;
       </div>
       <div class="pc-group">
         <label class="pc-label" data-i18n="lbl_zodiac">별자리</label>
-        <select class="pc-select" id="p-zodiac" onchange="updateProfile()">
+        <select class="pc-select" id="p-zodiac" onchange="zodPicked=!!this.value;updateProfile()">
           <option value="" data-i18n="opt_none">선택 안 함</option>
           <option value="양자리" data-i18n="z0">양자리</option><option value="황소자리" data-i18n="z1">황소자리</option><option value="쌍둥이자리" data-i18n="z2">쌍둥이자리</option>
           <option value="게자리" data-i18n="z3">게자리</option><option value="사자자리" data-i18n="z4">사자자리</option><option value="처녀자리" data-i18n="z5">처녀자리</option>
@@ -376,6 +388,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;
         </select>
       </div>
     </div>
+    <p class="priv" id="priv"></p>
     <div id="profile-status">
       <span>✦</span>
       <span id="ps-text"></span>
@@ -391,7 +404,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;
     <button class="tab" onclick="showSec('zodiac')"><span data-i18n="tab_zodiac">✦ 별자리</span></button>
     <button class="tab" onclick="showSec('dream')"><span data-i18n="tab_dream">🌊 꿈해몽</span></button>
     <button class="tab" onclick="showSec('name')"><span data-i18n="tab_name">書 이름풀이</span></button>
-    <button class="tab" onclick="showSec('newyear')"><span data-i18n="tab_newyear">🐍 신년운세</span></button>
+    <button class="tab" onclick="showSec('newyear')"><span data-i18n="tab_newyear">🎊 신년운세</span></button>
   </div>
 
   <!-- ① 사주팔자 -->
@@ -426,7 +439,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;
   <div class="sec" id="sec-compat">
     <div class="card">
       <div class="card-head">
-        <div class="card-title">사주 궁합</div>
+        <div class="card-title" data-i18n="ct_compat">사주 궁합</div>
         <span class="profile-hint" id="cp-hint" data-i18n="hint_default">신상 입력 후 분석</span>
       </div>
       <div class="partner-grid">
@@ -454,7 +467,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;
   <!-- ④ 타로 -->
   <div class="sec" id="sec-tarot">
     <div class="card">
-      <div class="card-title" data-i18n="ct_tarot">타로 카드 리딩</div>
+      <div class="card-title" style="margin-bottom:16px" data-i18n="ct_tarot">타로 카드 리딩</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
         <div class="form-group">
           <label class="form-label" data-i18n="lbl_question">질문 (선택)</label>
@@ -543,7 +556,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;
         </div>
         <span class="profile-hint" id="ny-hint" data-i18n="hint_default">신상 입력 후 분석</span>
       </div>
-      <button class="btn-main btn-gold" onclick="doNewYear()" data-i18n="btn_newyear">🐍 신년운세 보기</button>
+      <button class="btn-main btn-gold" onclick="doNewYear()" data-i18n="btn_newyear">🎊 신년운세 보기</button>
       <div class="result-box" id="ny-result"></div>
     </div>
   </div>
@@ -718,25 +731,289 @@ function getGanJi(year){
   const g=((year-4)%10+10)%10,j=((year-4)%12+12)%12;
   return{gan:GAN[g],ji:JI[j],animal:ANIMALS[j],animalIdx:j,emoji:ANIMAL_EMOJI[j]};
 }
-function getSaju(year,month,day){
-  const yg=((year-4)%10+10)%10,yj=((year-4)%12+12)%12;
-  const mj=(month+1)%12,mg=((year*12+month)%10+10)%10;
-  const jd=Math.floor(year*365.25)+Math.floor(month*30.6)+day;
-  const dg=(jd%10+10)%10,dj=(jd%12+12)%12;
-  return[
-    {label:'년주',labelIdx:0,gan:GAN[yg],ji:JI[yj],emoji:ANIMAL_EMOJI[yj]},
-    {label:'월주',labelIdx:1,gan:GAN[mg],ji:JI[mj],emoji:'🌙'},
-    {label:'일주',labelIdx:2,gan:GAN[dg],ji:JI[dj],emoji:'☀️'},
-    {label:'시주',labelIdx:3,gan:GAN[(dg+2)%10],ji:JI[(dj+2)%12],emoji:'⭐'},
-  ];
+const MB={"wish": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" role=\"img\" aria-label=\"만복이\" xmlns:c2pa=\"http://c2pa.org/manifest\"><defs><radialGradient id=\"pwib\" cx=\".38\" cy=\".28\" r=\".85\"><stop offset=\"0\" stop-color=\"#ff9a72\"/><stop offset=\".5\" stop-color=\"#f2694a\"/><stop offset=\"1\" stop-color=\"#de4f37\"/><\/radialGradient><\/defs><ellipse cx=\"200\" cy=\"378\" rx=\"92\" ry=\"9\" fill=\"#000\" opacity=\"0.2\"/>\n<g>\n<ellipse cx=\"160\" cy=\"360\" rx=\"27\" ry=\"16\" fill=\"#cf4630\"/><ellipse cx=\"240\" cy=\"360\" rx=\"27\" ry=\"16\" fill=\"#cf4630\"/>\n<path d=\"M166 146C140 118 118 92 120 74q14-18 34-4q12-24 32-8q14-18 28 0q20-16 32 8q20-14 34 4q2 18-46 72z\" fill=\"#f2694a\"/>\n<path d=\"M134 80q16 34 48 62M176 72q4 40 14 68M224 72q-4 40-14 68M266 80q-16 34-48 62\" fill=\"none\" stroke=\"#cf4630\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".75\"/>\n<path d=\"M164 142C104 164 72 214 72 268C72 332 124 362 200 362S328 332 328 268C328 214 296 164 236 142z\" fill=\"url(#pwib)\"/>\n<path d=\"M100 226q12-28 36-42\" fill=\"none\" stroke=\"#fff\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\".35\"/>\n<path d=\"M232 152C262 122 300 130 296 152S258 172 232 154zM168 152C138 122 100 130 104 152S142 172 168 154z\" fill=\"none\" stroke=\"#f6bf45\" stroke-width=\"11\" stroke-linejoin=\"round\"/>\n<rect x=\"152\" y=\"136\" width=\"96\" height=\"24\" rx=\"12\" fill=\"#f6bf45\"/><path d=\"M164 150h72\" stroke=\"#d9962a\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".6\"/>\n<circle cx=\"200\" cy=\"149\" r=\"17\" fill=\"#f6bf45\" stroke=\"#d9962a\" stroke-width=\"4\"/>\n<ellipse cx=\"116\" cy=\"272\" rx=\"15\" ry=\"10\" fill=\"#ffb199\" opacity=\"0.9\"/><ellipse cx=\"284\" cy=\"272\" rx=\"15\" ry=\"10\" fill=\"#ffb199\" opacity=\"0.9\"/><path d=\"M130.32 242.33333333333334q15.680000000000001 18.48 31.360000000000003 0\" fill=\"none\" stroke=\"#3a1d1a\" stroke-width=\"7.280000000000001\" stroke-linecap=\"round\"/><path d=\"M238.32 242.33333333333334q15.680000000000001 18.48 31.360000000000003 0\" fill=\"none\" stroke=\"#3a1d1a\" stroke-width=\"7.280000000000001\" stroke-linecap=\"round\"/><path d=\"M192 264q8 8.8 16 0\" fill=\"none\" stroke=\"#3a1d1a\" stroke-width=\"5.5\" stroke-linecap=\"round\"/>\n<g class=\"s\"><radialGradient id=\"pwig\"><stop offset=\"0\" stop-color=\"#ffe9a6\" stop-opacity=\".95\"/><stop offset=\".45\" stop-color=\"#ffd65c\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#ffd65c\" stop-opacity=\"0\"/><\/radialGradient><circle cx=\"200\" cy=\"318\" r=\"58\" fill=\"url(#pwig)\"/><path d=\"M200.0 293.0L208.2 306.7L223.8 310.3L213.3 322.3L214.7 338.2L200.0 332.0L185.3 338.2L186.7 322.3L176.2 310.3L191.8 306.7z\" fill=\"#e08a1e\" stroke=\"#e08a1e\" stroke-width=\"8.5\" stroke-linejoin=\"round\"/><path d=\"M200.0 298.0L206.6 308.9L219.0 311.8L210.7 321.5L211.8 334.2L200.0 329.2L188.2 334.2L189.3 321.5L181.0 311.8L193.4 308.9z\" fill=\"#ffe071\" stroke=\"#ffe071\" stroke-width=\"6.800000000000001\" stroke-linejoin=\"round\"/><circle cx=\"194\" cy=\"313\" r=\"4\" fill=\"#fff\" opacity=\".85\"/><\/g><path d=\"M108 296Q132 315 172 318\" fill=\"none\" stroke=\"#cf4630\" stroke-width=\"28\" stroke-linecap=\"round\"/><path d=\"M292 296Q268 315 228 318\" fill=\"none\" stroke=\"#cf4630\" stroke-width=\"28\" stroke-linecap=\"round\"/><\/g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplOTFhYzU4ZS1hNmJiLTQwZDEtYmUxYS1iZjhiMmRiMjg0ODMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaDWrF+76IkbzF9tchhjUX18AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2MGE3MmRhYS0xZGVhLTQwOWUtYmVhYy0xNjcxYmZlYzU0Y2JscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoVBD1UVOcyEkTWyW7qGaqvwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggqbyi0evHWdbFgKcGQvn8nuq6YJLNHWvG3gmg/3oDJSukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaKBqsHJ5PK1Qo+I2h382sxIAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIKzfHBuNwW9RHZI9iRP0QCu6HUi62HxfP0A32twCDa0wZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQwXZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmU5MWFjNThlLWE2YmItNDBkMS1iZTFhLWJmOGIyZGIyODQ4My9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjQwMzRmMTlhLTA5MWYtNDYyYy1hOGU1LTMxYTJiZjA0NTQ0ZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCpvKLR68dZ1sWApwZC+fye6rpgks0da8beCaD/egMlK6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggFFSyix7ADNbmnMhYYp6wT+tSjR21wOp5oCgv0ODCc5WiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgggIt3cs8Pc+c6isedUx10nHCxuSIp2frqnW3UHXXu9Td0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQNBXOqquKFWw3QanVn73yrrgB01JtVZvkAje26YKjE927bM4LmQoVdAoiLDh2gFbOqHdITnaTtrzCija103g4qk=<\/c2pa:manifest><\/metadata><\/svg>\n", "hug": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" role=\"img\" aria-label=\"만복이\" xmlns:c2pa=\"http://c2pa.org/manifest\"><defs><radialGradient id=\"phub\" cx=\".38\" cy=\".28\" r=\".85\"><stop offset=\"0\" stop-color=\"#ff9a72\"/><stop offset=\".5\" stop-color=\"#f2694a\"/><stop offset=\"1\" stop-color=\"#de4f37\"/><\/radialGradient><\/defs><ellipse cx=\"200\" cy=\"378\" rx=\"92\" ry=\"9\" fill=\"#000\" opacity=\"0.2\"/>\n<g>\n<ellipse cx=\"160\" cy=\"360\" rx=\"27\" ry=\"16\" fill=\"#cf4630\"/><ellipse cx=\"240\" cy=\"360\" rx=\"27\" ry=\"16\" fill=\"#cf4630\"/>\n<path d=\"M166 146C140 118 118 92 120 74q14-18 34-4q12-24 32-8q14-18 28 0q20-16 32 8q20-14 34 4q2 18-46 72z\" fill=\"#f2694a\"/>\n<path d=\"M134 80q16 34 48 62M176 72q4 40 14 68M224 72q-4 40-14 68M266 80q-16 34-48 62\" fill=\"none\" stroke=\"#cf4630\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".75\"/>\n<path d=\"M164 142C104 164 72 214 72 268C72 332 124 362 200 362S328 332 328 268C328 214 296 164 236 142z\" fill=\"url(#phub)\"/>\n<path d=\"M100 226q12-28 36-42\" fill=\"none\" stroke=\"#fff\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\".35\"/>\n<path d=\"M232 152C262 122 300 130 296 152S258 172 232 154zM168 152C138 122 100 130 104 152S142 172 168 154z\" fill=\"none\" stroke=\"#f6bf45\" stroke-width=\"11\" stroke-linejoin=\"round\"/>\n<rect x=\"152\" y=\"136\" width=\"96\" height=\"24\" rx=\"12\" fill=\"#f6bf45\"/><path d=\"M164 150h72\" stroke=\"#d9962a\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".6\"/>\n<circle cx=\"200\" cy=\"149\" r=\"17\" fill=\"#f6bf45\" stroke=\"#d9962a\" stroke-width=\"4\"/>\n<ellipse cx=\"116\" cy=\"272\" rx=\"15\" ry=\"10\" fill=\"#ffb199\" opacity=\"0.9\"/><ellipse cx=\"284\" cy=\"272\" rx=\"15\" ry=\"10\" fill=\"#ffb199\" opacity=\"0.9\"/><path d=\"M130.32 250.66666666666666q15.680000000000001 -23.520000000000003 31.360000000000003 0\" fill=\"none\" stroke=\"#3a1d1a\" stroke-width=\"7.280000000000001\" stroke-linecap=\"round\"/><path d=\"M238.32 250.66666666666666q15.680000000000001 -23.520000000000003 31.360000000000003 0\" fill=\"none\" stroke=\"#3a1d1a\" stroke-width=\"7.280000000000001\" stroke-linecap=\"round\"/><path d=\"M187 264q13 14.3 26 0\" fill=\"none\" stroke=\"#3a1d1a\" stroke-width=\"5.5\" stroke-linecap=\"round\"/>\n<path transform=\"translate(200 288) scale(1.55)\" d=\"M0 9C-3-1-20-2-20 12C-20 24-6 30 0 38C6 30 20 24 20 12C20-2 3-1 0 9z\" fill=\"#ffe3e6\"/><path d=\"M108 296Q132 315 172 318\" fill=\"none\" stroke=\"#cf4630\" stroke-width=\"28\" stroke-linecap=\"round\"/><path d=\"M292 296Q268 315 228 318\" fill=\"none\" stroke=\"#cf4630\" stroke-width=\"28\" stroke-linecap=\"round\"/><\/g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4MGNmYjI4YS1hZmNlLTQ2OGUtODI0ZS01OWI2NjEyODAwZjMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIE3lvvDV+rhCR6VBOuEYSgAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4MDMzZDEwNC1hN2E1LTQ4YzktOTA1MS00NTI4Y2FiN2FjZDVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo31sdpBa0FLSUkMNxQdsz6QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggykd8OUiiHb+XGxXksV8ZIHrz7vUhtMwC/9suVOe43/SkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaOJKK0lIFX5GQyz+BQDwxu0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIOK4ZEuQY9SZxms/qLO68b15/V/h5UuiNV4kV5xoeLufZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQm4Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjgwY2ZiMjhhLWFmY2UtNDY4ZS04MjRlLTU5YjY2MTI4MDBmMy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmQ1NTliZDUzLWFhNzgtNGIwZS1iYjZmLTM2NzJlZGNmNWVjYnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDKR3w5SKIdv5cbFeSxXxkgevPu9SG0zAL/2y5U57jf9KJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg7PSTz6RnJ6m67K29S5+HPLA5rhrJniiaViIsSXLQWa+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggqqsAs5/Mn9QJDGADgFU7rfYHhPbEwwTC1d8EQ1L/dMp0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMCS4tpuybEdibjyK4Vo6DkygPRi6Fupm/RTmMSk6+9v4SsckocAcCdp/EEbIoVrq5JSlt688aEztbd+m3WUxcY=<\/c2pa:manifest><\/metadata><\/svg>\n"};
+/* ── 풀이 글 [한국어, English, 日本語]. 그 밖의 언어는 영어로 보여 줌 ── */
+const TX={
+ kind:[ // 돈 없이 나누는 일곱 가지(무재칠시), 요일마다 하나
+  ['밝은 얼굴로 먼저 웃어 주기','Give someone a warm smile first','明るい笑顔を先に向ける'],
+  ['고맙다는 말 한마디 건네기','Say one sincere thank-you','ありがとうを一言伝える'],
+  ['걱정되는 사람의 안부를 마음으로 묻기','Check in on someone you have been thinking of','気になる人の様子を心から尋ねる'],
+  ['다정한 눈으로 끝까지 들어 주기','Listen to the end with kind eyes','優しいまなざしで最後まで聞く'],
+  ['짐 들어 주기처럼 몸으로 한 번 돕기','Lend a hand, such as carrying a bag','荷物を持つなど、体で一度手伝う'],
+  ['자리나 차례를 한 번 양보하기','Give up your seat or your turn once','席や順番を一度譲る'],
+  ['누군가 쉬어 갈 자리를 깨끗이 해 두기','Tidy a place where someone can rest','誰かが休める場所をきれいにしておく']],
+ dm:[ // 일간 10
+  ['곧게 자라는 큰 나무(甲)입니다. 앞장서서 길을 내고, 한번 정한 뜻을 쉽게 굽히지 않습니다. 굽혀야 할 때 잠시 쉬어 가면 더 높이 자랍니다.','You are a tall tree (甲): upright, pioneering and slow to bend once you decide. Pausing when the wind is strong lets you grow even higher.','まっすぐ伸びる大樹（甲）です。先頭に立って道を開き、決めた志を簡単には曲げません。風の強い日は少し休むと、さらに高く伸びます。'],
+  ['바람에 유연한 풀과 꽃(乙)입니다. 부드럽게 맞추면서도 끝내 뿌리를 내리는 생활력이 있습니다. 남에게 맞추느라 내 마음을 미루지 않도록 살피세요.','You are grass and blossom (乙): flexible, gentle, and quietly persistent. Take care not to postpone your own wishes while adapting to others.','風にしなやかな草花（乙）です。柔らかく合わせながらも、最後には根を下ろす粘り強さがあります。人に合わせて自分の気持ちを後回しにしないように。'],
+  ['한낮의 해(丙)입니다. 밝고 솔직해서 자리를 환하게 만듭니다. 빨리 뜨거워지는 만큼, 마무리까지 갈 힘을 남겨 두는 것이 열쇠입니다.','You are the midday sun (丙): bright, frank and warming to any room. You heat up fast, so saving energy for the finish is the key.','真昼の太陽（丙）です。明るく率直で、場を照らします。熱くなるのが早い分、最後までやり切る力を残しておくのが鍵です。'],
+  ['어둠을 밝히는 등불(丁)입니다. 섬세하고 다정하며 한 가지에 깊이 집중합니다. 작은 말에 오래 흔들리지 않게 쉴 자리를 마련해 두세요.','You are a lamp in the dark (丁): delicate, caring and deeply focused. Keep a quiet place of your own so small remarks do not shake you for long.','闇を照らす灯火（丁）です。繊細で優しく、一つのことに深く集中します。小さな言葉に長く揺れないよう、休む場所を用意しておきましょう。'],
+  ['듬직한 산(戊)입니다. 믿음직하고 품이 넓어 사람들이 기댑니다. 움직이기까지 오래 걸리니, 작은 한 걸음을 먼저 떼어 보세요.','You are a great mountain (戊): dependable and broad, someone others lean on. You take time to move, so begin with one small step.','どっしりした山（戊）です。頼もしく懐が深いので人が寄りかかります。動き出すまで時間がかかるため、小さな一歩を先に踏み出してみましょう。'],
+  ['곡식을 키우는 밭(己)입니다. 현실 감각이 좋고 사람과 일을 차분히 길러 냅니다. 남의 걱정까지 다 떠안지 않아도 괜찮습니다.','You are a fertile field (己): practical, patient, good at nurturing people and work. You do not have to carry everyone else’s worries too.','作物を育てる畑（己）です。現実感覚に優れ、人も仕事も落ち着いて育てます。人の心配まで全部背負わなくても大丈夫です。'],
+  ['단단한 무쇠(庚)입니다. 맺고 끊음이 분명하고 의리가 있습니다. 옳은 말도 부드러운 말투에 담으면 더 멀리 갑니다.','You are raw iron (庚): decisive, loyal and clear about yes and no. Even a right word travels further in a gentle tone.','硬い鉄（庚）です。けじめがはっきりしていて義理堅い人です。正しい言葉も、柔らかい口調に包めばもっと遠くまで届きます。'],
+  ['갈고닦은 보석(辛)입니다. 눈이 높고 섬세하며 완성도를 중요하게 여깁니다. 완벽하지 않아도 빛난다는 것을 스스로에게 말해 주세요.','You are a polished gem (辛): refined, sharp-eyed and devoted to quality. Remind yourself that you shine even when things are not perfect.','磨かれた宝石（辛）です。目が高く繊細で、完成度を大切にします。完璧でなくても輝いていると、自分に言ってあげてください。'],
+  ['넓은 바다(壬)입니다. 생각이 크고 새로운 것을 잘 받아들입니다. 흐르는 힘이 센 만큼, 머무를 항구를 하나 정해 두면 좋습니다.','You are the wide sea (壬): big-minded and open to the new. Because your current is strong, it helps to choose one harbour to return to.','広い海（壬）です。考えが大きく、新しいものを受け入れます。流れる力が強い分、帰る港を一つ決めておくとよいでしょう。'],
+  ['스며드는 비와 샘물(癸)입니다. 눈치가 빠르고 상상력이 풍부하며 조용히 사람을 살립니다. 생각이 많아질 때는 몸을 먼저 움직여 보세요.','You are rain and spring water (癸): perceptive, imaginative, quietly life-giving. When thoughts pile up, move your body first.','しみこむ雨と泉（癸）です。察しがよく想像力が豊かで、静かに人を生かします。考えが増えたときは、先に体を動かしてみましょう。']],
+ strong:[ // 많은 오행: 목화토금수
+  ['시작하고 키우는 힘이 큽니다. 기획, 교육, 글, 사람을 돕는 일과 잘 맞습니다.','A strong gift for starting and growing things: planning, teaching, writing and helping people suit you.','始めて育てる力が大きい人です。企画、教育、文章、人を助ける仕事と相性がよいです。'],
+  ['표현하고 알리는 힘이 큽니다. 발표, 방송, 디자인, 사람을 만나는 일과 잘 맞습니다.','A strong gift for expression: presenting, media, design and meeting people suit you.','表現し伝える力が大きい人です。発表、放送、デザイン、人に会う仕事と相性がよいです。'],
+  ['지키고 잇는 힘이 큽니다. 관리, 중개, 돌봄, 오래 쌓아 가는 일과 잘 맞습니다.','A strong gift for holding things together: management, mediation, care and long-term work suit you.','守りつなぐ力が大きい人です。管理、仲介、ケア、長く積み上げる仕事と相性がよいです。'],
+  ['가르고 다듬는 힘이 큽니다. 분석, 기술, 법과 규칙, 정밀한 일과 잘 맞습니다.','A strong gift for sorting and refining: analysis, engineering, rules and precise work suit you.','見分けて磨く力が大きい人です。分析、技術、法やルール、精密な仕事と相性がよいです。'],
+  ['배우고 흐르게 하는 힘이 큽니다. 연구, 유통, 예술, 여러 곳을 오가는 일과 잘 맞습니다.','A strong gift for learning and flow: research, trade, the arts and work that moves around suit you.','学び、流れをつくる力が大きい人です。研究、流通、芸術、あちこちを行き来する仕事と相性がよいです。']],
+ need:[ // 보태면 좋은 오행
+  ['숲길 산책, 화분 하나, 아침에 계획 한 줄 쓰기','A walk among trees, one potted plant, one line of planning each morning','森の散歩、鉢植え一つ、朝に計画を一行書くこと'],
+  ['햇볕 쬐기, 먼저 건네는 인사, 좋아하는 일을 소리 내어 말하기','Sunlight, being the first to say hello, speaking aloud about what you love','日光浴、先にあいさつすること、好きなことを声に出すこと'],
+  ['규칙적인 식사와 잠, 정리한 책상, 약속 하나를 꼭 지키기','Regular meals and sleep, a tidy desk, keeping one promise without fail','規則正しい食事と睡眠、片づけた机、約束を一つ必ず守ること'],
+  ['끝맺음 하나, 안 쓰는 물건 정리, 할 일과 안 할 일 나누기','Finishing one thing, clearing unused items, separating to-dos from not-to-dos','一つ終わらせること、使わない物の整理、やることとやらないことを分けること'],
+  ['물 자주 마시기, 조용히 책 읽기, 하루 십 분 아무것도 하지 않기','Drinking water often, quiet reading, ten minutes a day of doing nothing','水をこまめに飲む、静かな読書、一日十分何もしない時間']],
+ lucky:[
+  [['초록·파랑','3, 8','동쪽'],['green or blue','3 and 8','east'],['緑・青','3、8','東']],
+  [['빨강·주황','2, 7','남쪽'],['red or orange','2 and 7','south'],['赤・オレンジ','2、7','南']],
+  [['노랑·갈색','5, 10','가운데'],['yellow or brown','5 and 10','centre'],['黄・茶','5、10','中央']],
+  [['흰색·은색','4, 9','서쪽'],['white or silver','4 and 9','west'],['白・銀','4、9','西']],
+  [['검정·남색','1, 6','북쪽'],['black or navy','1 and 6','north'],['黒・紺','1、6','北']]],
+ godName:[['비견','Friend (比肩)','比肩'],['겁재','Rival (劫財)','劫財'],['식신','Nourisher (食神)','食神'],['상관','Free Spirit (傷官)','傷官'],['편재','Windfall (偏財)','偏財'],['정재','Steady Wealth (正財)','正財'],['편관','Challenge (偏官)','偏官'],['정관','Order (正官)','正官'],['편인','Insight (偏印)','偏印'],['정인','Support (正印)','正印']],
+ god:[
+  ['나와 닮은 기운이 들어와 뜻이 맞는 사람과 힘을 모으기 좋습니다. 혼자 다 하려는 고집만 내려놓으세요.','An energy like your own arrives, good for joining hands with like-minded people. Just let go of doing it all alone.','自分に似た気が入り、志の合う人と力を合わせるのによい時です。一人で全部やろうとする意地だけ手放しましょう。'],
+  ['경쟁심과 추진력이 함께 커집니다. 속도는 좋지만 돈과 약속은 한 번 더 확인하는 편이 안전합니다.','Drive and rivalry rise together. Speed is good, but double-check money and promises.','競争心と推進力が一緒に大きくなります。速さはよいのですが、お金と約束はもう一度確かめるのが安全です。'],
+  ['먹고 말하고 만드는 즐거움이 살아납니다. 여유 속에서 좋은 생각이 나오니 하고 싶던 것을 작게 시작해 보세요.','The joy of eating, talking and making comes alive. Good ideas come from ease, so start something small you wanted to do.','食べる、話す、作る楽しみが生き返ります。ゆとりから良い考えが出るので、やりたかったことを小さく始めてみましょう。'],
+  ['재치와 표현력이 빛나지만 말이 앞서기 쉽습니다. 하고 싶은 말은 글로 한 번 적어 본 뒤에 건네세요.','Wit and expression shine, but words may run ahead. Write it down once before you say it.','機転と表現力が光りますが、言葉が先走りやすい時です。言いたいことは一度書いてから伝えましょう。'],
+  ['움직이는 만큼 기회가 보입니다. 사람을 만나고 바깥을 살피되, 큰돈은 하루를 넘겨 생각한 뒤 정하세요.','Opportunities appear as you move. Meet people and look outward, but sleep on any large spending.','動いた分だけ機会が見えます。人に会い外を見渡しつつ、大きなお金は一晩考えてから決めましょう。'],
+  ['꾸준히 해 온 일이 결과로 돌아옵니다. 가계부, 정리, 마무리처럼 단단한 일이 잘됩니다.','Steady effort returns as results. Budgeting, tidying and finishing go well.','こつこつ続けたことが結果になって戻ります。家計簿、整理、仕上げのような堅実なことがうまくいきます。'],
+  ['해내야 할 일이 무겁게 느껴질 수 있습니다. 가장 어려운 것 하나만 먼저 끝내면 나머지가 가벼워집니다.','Duties may feel heavy. Finish the single hardest thing first and the rest grows lighter.','やるべきことが重く感じられるかもしれません。一番難しいこと一つを先に終えれば、残りは軽くなります。'],
+  ['질서와 신뢰의 기운입니다. 약속을 지키고 격식을 갖추면 인정받기 좋습니다.','An energy of order and trust. Keeping promises and good form brings recognition.','秩序と信頼の気です。約束を守り礼儀を整えると、認められやすい時です。'],
+  ['생각이 깊어지고 직감이 살아납니다. 혼자 공부하고 다듬기 좋지만, 결론은 누군가와 나눠 보세요.','Thought deepens and intuition wakes. Good for study and refining alone, then share your conclusion with someone.','考えが深まり直感が冴えます。一人で学び磨くのによい時ですが、結論は誰かと分かち合いましょう。'],
+  ['도와주는 손길과 배움이 있는 기운입니다. 모르는 것을 물어보면 생각보다 쉽게 길이 열립니다.','An energy of help and learning. Ask about what you do not know and the way opens more easily than expected.','助けの手と学びがある気です。わからないことを尋ねれば、思ったより簡単に道が開けます。']],
+ love:[
+  ['편한 친구 같은 만남이 힘이 됩니다. 이기려 하지 말고 나란히 걸으세요.','Friend-like closeness is your strength. Walk side by side rather than trying to win.','気楽な友達のような関係が力になります。勝とうとせず、並んで歩きましょう。'],
+  ['매력이 잘 드러납니다. 농담 뒤에 진심 한마디를 붙여 보세요.','Your charm shows easily. Add one sincere word after the joke.','魅力がよく表れます。冗談のあとに本音を一言添えてみましょう。'],
+  ['함께하는 약속이 관계를 움직입니다. 작은 선물이나 밥 한 끼가 좋습니다.','Plans together move things forward. A small gift or a shared meal is good.','一緒の約束が関係を動かします。小さな贈り物や一度の食事がよいでしょう。'],
+  ['믿음을 보여 줄 때입니다. 늦지 않게 답하는 것이 가장 큰 다정함입니다.','A time to show trust. A timely reply is the greatest kindness.','信頼を見せる時です。遅れずに返事をすることが一番の優しさです。'],
+  ['받는 마음을 연습하세요. 고맙다는 말이 거리를 좁힙니다.','Practise receiving. A thank-you closes the distance.','受け取る心を練習しましょう。ありがとうの一言が距離を縮めます。']],
+ money:[
+  ['함께 쓰는 돈은 금액과 몫을 먼저 정하세요.','When sharing costs, settle the amount and the split first.','一緒に使うお金は、金額と分担を先に決めましょう。'],
+  ['재주가 돈의 씨앗이 됩니다. 지금은 거두기보다 심는 쪽입니다.','Your skills are the seed of income. Now is for planting more than harvesting.','才能がお金の種になります。今は刈り取るより蒔く時です。'],
+  ['들어오고 나가는 흐름이 함께 커집니다. 적어 두는 사람이 남깁니다.','Both income and spending grow. The one who keeps notes keeps the money.','入るお金も出るお金も大きくなります。書き留める人が残せます。'],
+  ['내야 할 것과 기한을 먼저 챙기면 새는 돈이 줄어듭니다.','Handle dues and deadlines first and leaks will shrink.','払うものと期限を先に確認すれば、漏れるお金が減ります。'],
+  ['배우는 데 쓰는 돈은 아깝지 않습니다. 충동구매는 하루 미루세요.','Money spent on learning is not wasted. Postpone impulse buys by a day.','学びに使うお金は惜しくありません。衝動買いは一日延ばしましょう。']],
+ work:[
+  ['동료와 역할을 나누면 속도가 붙습니다.','Dividing roles with others brings speed.','仲間と役割を分けると速度が上がります。'],
+  ['발표, 글, 새 아이디어처럼 드러내는 일이 잘 맞습니다.','Work that shows itself suits you: presenting, writing, new ideas.','発表、文章、新しいアイデアなど、表に出す仕事が合います。'],
+  ['숫자와 결과가 보이는 일부터 하세요.','Begin with work whose numbers and results are visible.','数字と結果が見える仕事から始めましょう。'],
+  ['규칙을 확인하고 순서대로 하면 평가가 따라옵니다.','Check the rules, go in order, and recognition follows.','ルールを確かめ順番どおりに進めれば、評価がついてきます。'],
+  ['자료를 읽고 준비하는 시간이 다음 기회를 만듭니다.','Time spent reading and preparing makes the next chance.','資料を読み準備する時間が、次の機会をつくります。']],
+ rel:[ // none, 합(육합·삼합), 충, 같은 지지
+  ['마음과 몸의 흐름이 고른 편입니다. 평소의 리듬을 지키세요.','Mind and body run evenly. Keep your usual rhythm.','心と体の流れは穏やかです。いつものリズムを守りましょう。'],
+  ['내 자리와 잘 어울리는 기운이라 사람과 일이 부드럽게 이어집니다.','The energy fits yours, so people and tasks connect smoothly.','自分の場所とよく合う気なので、人も仕事もなめらかにつながります。'],
+  ['내 자리와 부딪치는 기운(충)입니다. 변화와 이동이 생기기 쉬우니 서두르지 말고 시간을 넉넉히 두세요.','The energy clashes with yours (沖). Change and movement are likely, so leave extra time and do not rush.','自分の場所とぶつかる気（沖）です。変化や移動が起きやすいので、急がず時間に余裕を持ちましょう。'],
+  ['같은 기운이 겹쳐 내 색깔이 진해집니다. 좋은 습관도 나쁜 습관도 커지니 하나만 골라 가꾸세요.','The same energy doubles, deepening your colour. Habits grow, good and bad, so choose one to tend.','同じ気が重なり、自分の色が濃くなります。良い癖も悪い癖も大きくなるので、一つだけ選んで育てましょう。']],
+ word:[
+  ['함께 가면 멀리 갑니다.','Together, you go far.','共に行けば遠くまで行けます。'],
+  ['즐거운 쪽에 길이 있습니다.','The way lies where the joy is.','楽しい方に道があります。'],
+  ['오늘 움직인 한 걸음이 내일의 자리입니다.','One step today is your place tomorrow.','今日動いた一歩が、明日の居場所です。'],
+  ['무거운 것부터 내려놓으면 길이 보입니다.','Set the heavy thing down first and the road appears.','重いものから下ろせば道が見えます。'],
+  ['잘 쉬는 것도 실력입니다.','Resting well is a skill too.','上手に休むのも実力です。']],
+ cStem:[ // 일간 관계: 합, 비화, 내가 생, 상대가 생, 내가 극, 상대가 극
+  ['두 사람의 일간이 서로 합(合)을 이룹니다. 처음부터 끌리고, 함께 있을 때 다른 모습이 나옵니다.','Your day stems combine (合): a natural pull, and each brings out a new side of the other.','二人の日干が合を成します。最初から惹かれ合い、一緒にいると違う一面が出てきます。'],
+  ['같은 오행이라 말하지 않아도 통합니다. 고집도 닮았으니 번갈아 양보하세요.','You share the same element and understand without words. You share stubbornness too, so take turns yielding.','同じ五行なので言わなくても通じます。意地も似ているので、交代で譲りましょう。'],
+  ['내가 상대를 북돋우는 사이입니다. 주는 기쁨이 크지만 내 몫도 말해 주세요.','You nourish the other. Giving is a joy, but speak up for your share too.','自分が相手を励ます間柄です。与える喜びは大きいですが、自分の分も伝えましょう。'],
+  ['상대가 나를 북돋우는 사이입니다. 받은 마음을 말로 돌려주면 오래갑니다.','The other nourishes you. Return it in words and it lasts.','相手が自分を励ます間柄です。受け取った気持ちを言葉で返せば長続きします。'],
+  ['내가 이끌고 상대가 맞추는 사이입니다. 결정하기 전에 한 번 더 물어보세요.','You lead and the other adapts. Ask once more before deciding.','自分が導き、相手が合わせる間柄です。決める前にもう一度尋ねましょう。'],
+  ['상대가 이끌고 내가 맞추는 사이입니다. 불편한 것은 작을 때 말하는 편이 좋습니다.','The other leads and you adapt. Mention discomfort while it is still small.','相手が導き、自分が合わせる間柄です。気になることは小さいうちに話しましょう。']],
+ cBranch:[
+  ['생활의 박자는 보통입니다. 함께 하는 습관 하나가 큰 힘이 됩니다.','Your daily rhythms are neutral. One shared habit will help a lot.','生活のリズムは普通です。一緒の習慣が一つあると大きな力になります。'],
+  ['생활의 박자가 잘 맞습니다(합). 집안일과 돈 이야기도 비교적 편하게 풀립니다.','Your daily rhythms fit well (合). Even chores and money are easier to discuss.','生活のリズムがよく合います（合）。家事やお金の話も比較的楽に進みます。'],
+  ['생활의 박자가 서로 반대입니다(충). 다른 만큼 배울 것도 많으니 각자의 시간을 정해 두세요.','Your daily rhythms are opposite (沖). There is much to learn from the difference, so set time apart too.','生活のリズムが反対です（沖）。違う分だけ学びも多いので、それぞれの時間を決めておきましょう。'],
+  ['생활 방식이 닮았습니다. 편안하지만 새로움은 일부러 만들어야 합니다.','Your ways of living are alike. It is comfortable, but you must create novelty on purpose.','生活の仕方が似ています。楽ですが、新しさは意識してつくる必要があります。']],
+ fill:[['한 사람에게 적은 기운을 다른 사람이 채워 줍니다: ','One of you supplies the element the other lacks: ','一人に少ない気を、もう一人が補っています: '],['두 사람 모두에게 적은 기운이 있습니다. 함께 보태 보세요: ','Both of you are low in the same element. Add it together: ','二人とも少ない気があります。一緒に補いましょう: ']],
+ sign:[
+  ['시작하는 용기가 있는 자리','the courage to begin','始める勇気の星座'],['느긋하게 쌓아 올리는 자리','patience that builds','ゆっくり積み上げる星座'],['호기심과 대화의 자리','curiosity and conversation','好奇心と会話の星座'],['품어 주는 마음의 자리','a heart that shelters','包みこむ心の星座'],['환하게 드러나는 자리','warmth in the spotlight','明るく輝く星座'],['꼼꼼히 살피는 자리','care for detail','細やかに見つめる星座'],['균형과 어울림의 자리','balance and harmony','調和と釣り合いの星座'],['깊이 파고드는 자리','depth and resolve','深く掘り下げる星座'],['멀리 내다보는 자리','a far horizon','遠くを見る星座'],['묵묵히 오르는 자리','the steady climb','黙々と登る星座'],['새롭게 생각하는 자리','fresh thinking','新しく考える星座'],['스며드는 공감의 자리','empathy that flows','しみこむ共感の星座']],
+ asp:[ // 별자리 사이 거리 0~6
+  ['내 별자리에 머뭅니다. 기분과 존재감이 또렷해지는 때이니 나를 위한 일을 하나 하세요.','is in your own sign. Mood and presence are vivid, so do one thing for yourself.','自分の星座にとどまります。気分と存在感がはっきりする時なので、自分のためのことを一つしましょう。'],
+  ['바로 옆자리에 있습니다. 눈에 띄지 않게 정리하고 준비하기 좋습니다.','is right next door. Good for quiet tidying and preparing.','すぐ隣の星座にあります。目立たず整理や準備をするのによい時です。'],
+  ['가볍게 돕는 자리(60도)입니다. 먼저 건넨 연락이 기회로 이어질 수 있습니다.','is in a lightly helpful position (60°). A message you send first may open a chance.','軽く助ける位置（60度）です。先に送った連絡が機会につながるかもしれません。'],
+  ['긴장을 주는 자리(90도)입니다. 부딪치는 일은 고칠 곳을 알려 주는 신호로 읽으세요.','is in a tense position (90°). Read friction as a sign of what to adjust.','緊張を与える位置（90度）です。ぶつかることは、直すところを教える合図と読みましょう。'],
+  ['가장 편안한 자리(120도)입니다. 미뤄 둔 부탁이나 발표를 하기 좋습니다.','is in its easiest position (120°). Good for a favour or a presentation you postponed.','一番楽な位置（120度）です。延ばしていたお願いや発表によい時です。'],
+  ['조금 어긋난 자리(150도)입니다. 계획을 작게 바꾸면 편해집니다.','is slightly out of step (150°). Small changes to the plan make things easier.','少しずれた位置（150度）です。計画を小さく変えると楽になります。'],
+  ['맞은편 자리(180도)입니다. 다른 사람의 눈으로 나를 보게 되니, 듣는 쪽에 서 보세요.','is directly opposite (180°). You see yourself through others, so try listening.','真向かいの位置（180度）です。人の目で自分を見る時なので、聞く側に立ってみましょう。']],
+ phase:[
+  ['달이 차오르기 시작하는 때입니다. 새 습관을 심기 좋습니다.','The moon is beginning to grow: plant a new habit.','月が満ち始める時です。新しい習慣を植えるのによいでしょう。'],
+  ['달이 보름을 향해 커지는 때입니다. 하던 일에 힘을 더하세요.','The moon is swelling toward full: add strength to what you began.','月が満月に向かって大きくなる時です。続けてきたことに力を加えましょう。'],
+  ['보름을 지나 기우는 때입니다. 결과를 나누고 고마움을 전하세요.','The moon is just past full: share results and give thanks.','満月を過ぎて欠けていく時です。結果を分かち合い、感謝を伝えましょう。'],
+  ['달이 작아지는 때입니다. 덜어 내고 쉬기 좋습니다.','The moon is shrinking: lighten your load and rest.','月が小さくなる時です。減らして休むのによいでしょう。']],
+ tarot:[ // [정방향, 역방향]
+  [['가벼운 마음으로 첫발을 떼는 때입니다.','Take the first step with a light heart.','軽い心で第一歩を踏み出す時です。'],['뛰기 전에 발밑을 살피세요. 준비가 조금 모자랍니다.','Look before you leap; preparation is a little short.','跳ぶ前に足元を見ましょう。準備が少し足りません。']],
+  [['필요한 도구는 이미 손에 있습니다. 시작하면 됩니다.','The tools are already in your hands. Begin.','必要な道具はもう手の中にあります。始めましょう。'],['재주가 흩어져 있습니다. 한 가지에 모으세요.','Your talents are scattered. Gather them on one thing.','才能が散らばっています。一つに集めましょう。']],
+  [['조용히 직감을 믿을 때입니다. 답은 안쪽에 있습니다.','Trust your quiet intuition. The answer is within.','静かに直感を信じる時です。答えは内側にあります。'],['마음의 소리를 못 들은 척하고 있을지 모릅니다.','You may be ignoring your inner voice.','心の声を聞こえないふりをしているかもしれません。']],
+  [['돌본 것이 풍성하게 자랍니다.','What you care for grows abundant.','世話をしたものが豊かに育ちます。'],['남을 챙기느라 나를 비웠습니다. 나부터 채우세요.','You emptied yourself caring for others. Fill yourself first.','人の世話で自分が空になっています。まず自分を満たしましょう。']],
+  [['기준과 질서를 세우면 흔들리지 않습니다.','Set a standard and you will not waver.','基準と秩序を立てれば揺らぎません。'],['너무 꽉 쥐고 있습니다. 힘을 조금 빼세요.','You grip too tightly. Loosen a little.','握りしめすぎています。少し力を抜きましょう。']],
+  [['믿을 만한 어른이나 전통에서 길을 찾습니다.','Guidance comes from a trusted elder or tradition.','信頼できる年長者や伝統に道があります。'],['남의 정답 대신 내 방식을 찾을 때입니다.','Find your own way rather than another’s right answer.','人の正解ではなく、自分のやり方を探す時です。']],
+  [['마음이 향하는 쪽을 솔직하게 고르세요.','Choose honestly where your heart leans.','心が向く方を正直に選びましょう。'],['마음과 말이 어긋나 있습니다. 먼저 나와 화해하세요.','Heart and words disagree. Make peace with yourself first.','心と言葉がずれています。まず自分と仲直りを。']],
+  [['방향을 정하고 밀고 나가면 이깁니다.','Set the direction and push through to win.','方向を決めて押し進めれば勝てます。'],['속도보다 방향을 다시 볼 때입니다.','Check direction again before speed.','速さより方向を見直す時です。']],
+  [['부드러움이 가장 센 힘입니다.','Gentleness is the greatest strength.','優しさが一番強い力です。'],['스스로를 의심하고 있습니다. 해낸 일을 떠올리세요.','You doubt yourself. Recall what you have done.','自分を疑っています。やり遂げたことを思い出しましょう。']],
+  [['잠시 물러나 혼자 생각할 시간이 필요합니다.','Step back and think alone for a while.','少し退いて一人で考える時間が必要です。'],['혼자 있는 시간이 길었습니다. 누군가에게 연락해 보세요.','You have been alone long enough. Reach out.','一人の時間が長すぎました。誰かに連絡してみましょう。']],
+  [['흐름이 바뀝니다. 바뀌는 쪽에 올라타세요.','The current turns. Ride with it.','流れが変わります。変わる方に乗りましょう。'],['같은 일이 되풀이됩니다. 작은 것 하나를 바꾸세요.','A pattern repeats. Change one small thing.','同じことが繰り返されます。小さなことを一つ変えましょう。']],
+  [['뿌린 대로 거둡니다. 공정하게 정하세요.','You reap what you sow. Decide fairly.','蒔いた通りに刈り取ります。公正に決めましょう。'],['한쪽 말만 들었을 수 있습니다. 사실을 다시 확인하세요.','You may have heard one side only. Check the facts.','片方の話だけ聞いたかもしれません。事実を確かめましょう。']],
+  [['멈춘 시간이 새 눈을 줍니다.','A pause gives you new eyes.','止まった時間が新しい目をくれます。'],['기다림이 습관이 되었습니다. 이제 내려올 때입니다.','Waiting has become a habit. Time to come down.','待つことが癖になりました。もう降りる時です。']],
+  [['한 장이 끝나고 새 장이 열립니다. 무서운 뜻이 아니라 바뀜의 카드입니다.','One chapter ends and another opens. This card means change, not harm.','一つの章が終わり新しい章が始まります。怖い意味ではなく変化のカードです。'],['끝난 것을 붙잡고 있습니다. 보내 주세요.','You are holding on to what is finished. Let it go.','終わったものを握っています。手放しましょう。']],
+  [['섞고 맞추는 때입니다. 알맞은 만큼이 가장 좋습니다.','Blend and balance. Just enough is best.','混ぜて整える時です。ほどほどが一番です。'],['한쪽으로 기울었습니다. 쉼과 일을 다시 나누세요.','You lean to one side. Rebalance rest and work.','片方に傾いています。休みと仕事を分け直しましょう。']],
+  [['끊기 어려운 것이 무엇인지 솔직하게 보세요.','Look honestly at what you cannot quit.','やめられないものを正直に見つめましょう。'],['묶인 줄이 느슨해집니다. 벗어날 수 있습니다.','The chain loosens. You can step free.','縛っていた鎖が緩みます。抜け出せます。']],
+  [['믿던 것이 흔들려도, 약한 곳을 다시 지을 기회입니다.','What you relied on may shake, a chance to rebuild the weak spot.','頼っていたものが揺れても、弱い所を建て直す機会です。'],['큰 흔들림은 피했습니다. 미룬 수리를 하세요.','You avoided the worst. Make the repairs you postponed.','大きな揺れは避けました。延ばした修理をしましょう。']],
+  [['희망이 돌아옵니다. 천천히 회복하세요.','Hope returns. Recover slowly.','希望が戻ります。ゆっくり回復しましょう。'],['빛이 없는 것이 아니라 고개를 숙인 것입니다.','The light is not gone; your head is down.','光がないのではなく、うつむいているのです。']],
+  [['또렷하지 않은 때입니다. 결정은 밝아진 뒤에 하세요.','Things are unclear. Decide when it is light.','はっきりしない時です。決めるのは明るくなってから。'],['안개가 걷힙니다. 걱정의 정체가 보입니다.','The fog lifts. You see what the worry was.','霧が晴れます。心配の正体が見えます。']],
+  [['환하고 따뜻한 때입니다. 기쁨을 숨기지 마세요.','Bright and warm. Do not hide your joy.','明るく暖かい時です。喜びを隠さないで。'],['구름이 잠깐 지나갑니다. 해는 그대로 있습니다.','A cloud passes. The sun is still there.','雲が少し通ります。太陽はそのままです。']],
+  [['부름에 답할 때입니다. 다시 시작할 수 있습니다.','Answer the call. You can begin again.','呼び声に応える時です。もう一度始められます。'],['지난 실수를 너무 오래 벌주고 있습니다.','You have punished an old mistake too long.','過去の失敗を長く責めすぎています。']],
+  [['한 바퀴를 잘 마쳤습니다. 축하하고 다음을 그리세요.','You completed the circle. Celebrate, then draw the next.','一周を見事に終えました。祝って次を描きましょう。'],['마지막 한 걸음이 남았습니다. 끝맺음을 하세요.','One last step remains. Finish it.','最後の一歩が残っています。仕上げましょう。']]],
+ num:[
+  ['시작과 독립의 수입니다. 먼저 해 보는 힘이 있습니다.','Beginnings and independence: you dare to go first.','始まりと独立の数です。先にやってみる力があります。'],['어울림의 수입니다. 사람 사이를 부드럽게 잇습니다.','Harmony: you connect people gently.','調和の数です。人の間を柔らかくつなぎます。'],['표현의 수입니다. 말과 웃음에 재주가 있습니다.','Expression: gifted with words and laughter.','表現の数です。言葉と笑いに才能があります。'],['터전의 수입니다. 차근차근 쌓는 힘이 있습니다.','Foundation: you build step by step.','土台の数です。着実に積む力があります。'],['자유의 수입니다. 변화를 즐깁니다.','Freedom: you enjoy change.','自由の数です。変化を楽しみます。'],['돌봄의 수입니다. 책임감이 따뜻합니다.','Care: warm responsibility.','世話の数です。温かい責任感があります。'],['탐구의 수입니다. 깊이 생각합니다.','Inquiry: you think deeply.','探究の数です。深く考えます。'],['성취의 수입니다. 일을 크게 이룹니다.','Achievement: you make things happen at scale.','達成の数です。物事を大きく成し遂げます。'],['너그러움의 수입니다. 세상을 넓게 품습니다.','Generosity: you embrace the wide world.','寛大の数です。世界を広く抱きます。']]
+};
+/* 꿈: [찾는 말들], [한, 영, 일]. 앞의 15개는 화면의 꼬리표 순서와 같음 */
+const DREAMS=[
+ [['용','dragon','龍','竜'],['용은 큰 뜻과 성취의 상징입니다. 하늘로 오르는 용은 바라던 일이 커지는 꿈으로 보았습니다.','The dragon stands for ambition and success; a rising dragon was read as a wish growing large.','龍は大きな志と成就の象徴です。天に昇る龍は、願いが大きくなる夢と見られてきました。']],
+ [['뱀','구렁이','snake','蛇'],['뱀은 재물, 지혜, 태몽의 상징으로 풀었습니다. 무서웠다면 마음에 걸리는 사람이나 일을 살펴보라는 뜻으로도 봅니다.','The snake was read as wealth, wisdom or conception. If it frightened you, look at who or what weighs on you.','蛇は財、知恵、懐妊の象徴とされました。怖かったなら、気にかかる人や事を見つめる合図とも読みます。']],
+ [['물','바다','강물','호수','비가','water','sea','ocean','river','水','海','川'],['맑은 물은 풀리는 일과 재물, 흐린 물은 정리되지 않은 감정으로 풀었습니다.','Clear water meant ease and wealth; muddy water meant unsettled feelings.','澄んだ水は物事が進むことや財、濁った水は整理できていない感情とされました。']],
+ [['불','화재','fire','flame','火'],['활활 타는 불은 일이 번창하는 꿈, 연기만 나는 불은 답답함으로 풀었습니다.','A blazing fire meant prosperity; smoke without flame meant frustration.','燃え盛る火は繁栄、煙だけの火はもどかしさとされました。']],
+ [['하늘을 날','날아','flying','fly','空を飛','飛ぶ'],['자유와 성취를 바라는 마음입니다. 편하게 날았다면 자신감이 오르는 때로 봅니다.','A longing for freedom and success. Flying with ease suggests growing confidence.','自由と達成を願う心です。楽に飛べたなら、自信が上がる時と見ます。']],
+ [['이빨','이가 빠','치아','teeth','tooth','歯'],['예부터 가까운 사람에 대한 걱정으로 풀었지만, 큰 변화나 긴장 때문에 흔히 꾸는 꿈이기도 합니다. 가족에게 안부를 전해 보세요.','Traditionally read as concern for someone close, it is also common in times of change or tension. Call your family.','昔から身近な人への心配とされましたが、変化や緊張の時によく見る夢でもあります。家族に連絡してみましょう。']],
+ [['돌아가신','죽은 사람','deceased','dead','故人','亡くな'],['밝은 얼굴이었다면 좋은 소식과 보살핌으로 풀었습니다. 그리움이 찾아온 꿈이기도 하니 천천히 떠올려 보세요.','A bright face meant good news and care. It may simply be longing, so take time to remember them.','明るい顔なら良い知らせと見守りとされました。懐かしさが訪れた夢でもあるので、ゆっくり思い出しましょう。']],
+ [['집','house','home','家'],['집은 나 자신입니다. 새집은 새 출발, 낡은 집은 돌봐야 할 몸과 마음으로 봅니다.','The house is yourself: a new one is a fresh start, an old one is body and mind needing care.','家は自分自身です。新しい家は新たな出発、古い家は手入れが必要な心身と見ます。']],
+ [['돈','지폐','동전','money','cash','coin','お金'],['돈을 줍는 꿈은 작은 걱정, 큰돈을 받는 꿈은 인정받는 일로 풀기도 했습니다. 요즘 무엇의 값을 따지고 있는지 보세요.','Finding coins was read as small worries, receiving a large sum as recognition. Ask what you are weighing lately.','小銭を拾う夢は小さな心配、大金を受け取る夢は認められることとされました。最近何の価値を量っているか見てみましょう。']],
+ [['결혼','wedding','marry','marriage','結婚'],['새로운 약속과 책임의 상징입니다. 관계만이 아니라 일의 시작을 뜻하기도 합니다.','A symbol of new promises and responsibility, in work as well as love.','新しい約束と責任の象徴です。関係だけでなく仕事の始まりを意味することもあります。']],
+ [['시험','exam','test','試験'],['평가받는 부담을 느낄 때 자주 꿉니다. 준비한 것을 적어 보면 가벼워집니다.','Common when you feel judged. Writing down what you have prepared lightens it.','評価される負担を感じる時によく見ます。準備したことを書き出すと軽くなります。']],
+ [['쫓기','쫓아','chased','chasing','追われ','追いかけ'],['미뤄 둔 일이나 피하고 싶은 마음을 보여 줍니다. 가장 작은 것 하나를 먼저 마주해 보세요.','It shows something postponed or avoided. Face the smallest part first.','後回しにしたことや避けたい気持ちを表します。一番小さなこと一つに向き合ってみましょう。']],
+ [['물고기','잉어','fish','魚'],['재물과 태몽의 상징으로 풀었습니다. 손으로 잡았다면 노력의 결과를 얻는다고 보았습니다.','A symbol of wealth and conception. Catching one by hand meant effort rewarded.','財と懐妊の象徴です。手で捕まえたなら努力が実るとされました。']],
+ [['꽃','flower','blossom','花'],['피어난 꽃은 기쁜 일과 인연, 시든 꽃은 쉬어 가라는 뜻으로 봅니다.','Flowers in bloom mean joy and connection; withered ones suggest rest.','咲いた花は喜びと縁、しおれた花は休むようにという意味です。']],
+ [['아기','아이를','baby','赤ちゃん'],['새로 맡은 일과 돌볼 것이 생겼다는 뜻입니다. 웃는 아기는 좋은 시작으로 풀었습니다.','Something new needs your care. A smiling baby was read as a good beginning.','新しく任されたこと、世話をするものができたという意味です。笑う赤ちゃんは良い始まりとされました。']],
+ [['돼지','pig','豚'],['한국에서 가장 널리 알려진 재물 꿈입니다. 집 안으로 들어오는 돼지를 특히 좋게 보았습니다.','In Korea the best-known dream of wealth, especially a pig entering your home.','韓国で最も知られた財の夢です。家に入ってくる豚は特に良いとされました。']],
+ [['호랑이','tiger','虎'],['힘 있는 사람이나 큰 권위의 상징입니다. 태몽으로도 많이 풀었습니다.','A symbol of power or a powerful person, often read as a conception dream.','力のある人や大きな権威の象徴です。懐妊の夢ともされました。']],
+ [['똥','대변','poop','excrement','うんち','大便'],['예부터 재물이 들어오는 꿈으로 풀었습니다.','Traditionally a sign that wealth is coming.','昔から財が入る夢とされました。']],
+ [['떨어지','추락','falling','fall','落ちる','落下'],['마음을 붙들 곳이 필요하다는 신호로 봅니다. 잠이 얕을 때도 자주 꿉니다.','A sign that you need something to hold on to. Also common in light sleep.','心の支えが必要という合図です。眠りが浅い時にもよく見ます。']],
+ [['고양이','cat','猫'],['독립심과 직감을 뜻합니다. 가까운 사람의 속마음을 살펴보라는 뜻으로도 풉니다.','Independence and intuition; also a hint to notice what someone close is feeling.','独立心と直感を意味します。身近な人の本心を見つめるようにとも読みます。']],
+ [['강아지','개가','dog','犬'],['친구와 믿음의 상징입니다. 반기는 개는 반가운 사람을 만나는 꿈으로 보았습니다.','A symbol of friendship and trust. A welcoming dog meant meeting someone dear.','友と信頼の象徴です。喜んで迎える犬は、うれしい人に会う夢とされました。']],
+ [['피가','피를','blood','血'],['옛 해몽에서는 재물과 기운이 도는 것으로 풀었습니다. 놀랐다면 몸이 지치지 않았는지 쉬어 가세요.','Old readings saw wealth and vitality in it. If it shook you, rest in case you are tired.','昔の夢占いでは財と活力とされました。驚いたなら、疲れていないか休んでみましょう。']],
+ [['산을','산에','mountain','山'],['이루고 싶은 목표입니다. 오르는 중이라면 잘 가고 있다는 뜻으로 봅니다.','A goal you hold. If you were climbing, you are on your way.','叶えたい目標です。登っている途中なら、順調に進んでいるという意味です。']],
+ [['울었','우는','눈물','crying','tears','泣'],['쌓인 감정이 풀리는 꿈입니다. 시원하게 울었다면 걱정이 가벼워진다고 보았습니다.','Built-up feelings are releasing. A good cry meant worries growing lighter.','たまった感情がほどける夢です。思い切り泣いたなら、心配が軽くなるとされました。']]
+];
+/* 화면에 쓰는 짧은 말 */
+const UT={
+ h:{kind:['오늘 나눌 복 하나','One kindness to share today','今日分ける福を一つ'],week:['앞으로 7일','Next 7 days','これからの7日間'],sum:['타고난 바탕','Your nature','生まれ持った性質'],bal:['오행의 균형','Balance of elements','五行のバランス'],apt:['재능과 일','Talents and work','才能と仕事'],year:['올해의 흐름','This year','今年の流れ'],love:['인연과 마음','Love and people','縁と心'],money:['재물','Money','財'],work:['일과 공부','Work and study','仕事と勉強'],body:['몸과 생활','Daily life','体と暮らし'],tip:['보태면 좋은 것','Worth adding','補うとよいもの'],luck:['행운의 표시','Lucky signs','幸運のしるし'],word:['오늘의 한마디','A word for today','今日の一言'],gen:['총운','Overall','総合運'],score:['궁합 점수','Compatibility','相性の点数'],pull:['마음의 끌림','Attraction','心の引力'],life:['함께 사는 박자','Living together','暮らしのリズム'],both:['서로 채우는 것','What you complete','補い合うもの'],read:['해석','Reading','解釈'],flow:['카드의 흐름','The flow of the cards','カードの流れ'],sky:['지금의 하늘','The sky now','今の空'],dream:['꿈의 상징','Dream symbols','夢の象徴'],how:['이렇게 보았습니다','How this was read','見立て方'],snd:['소리의 오행','Elements of sound','音の五行'],rel:['이름의 흐름','Flow of the name','名前の流れ'],num:['이름의 수','Name number','名前の数'],mon:['달마다의 흐름','Month by month','月ごとの流れ'],pick:['어울리는 첫소리','Suitable first sounds','合う最初の音']},
+ elem:[['목(나무)','Wood','木'],['화(불)','Fire','火'],['토(흙)','Earth','土'],['금(쇠)','Metal','金'],['수(물)','Water','水']],
+ note:['예부터 전해 온 규칙으로 계산한 재미있는 읽을거리입니다. 건강, 돈, 계약 같은 중요한 결정의 근거로 쓰지 마세요.','For fun: calculated from traditional rules. Please do not base health, money or legal decisions on it.','昔からの決まりで計算した楽しい読み物です。健康、お金、契約などの大切な決定の根拠にはしないでください。'],
+ priv:['입력한 내용은 이 기기 안에서만 계산하고, 어디에도 보내거나 저장하지 않습니다. 이름은 별명으로 적어도 됩니다.','Everything is calculated on this device. Nothing you type is sent or stored, and a nickname is fine.','入力した内容はこの端末の中だけで計算し、どこにも送信・保存しません。名前はニックネームでも大丈夫です。'],
+ card:['🖼️ 만복이 복 카드 저장·나누기 (이름·생일 없음)','🖼️ Save or share your lucky card (no name or birthday)','🖼️ 福カードを保存・共有（名前と誕生日なし）'],
+ ask:['📋 더 깊이 묻기: AI에 붙여 넣을 글 복사','📋 Go deeper: copy a prompt for your own AI','📋 もっと深く: AIに貼る文章をコピー'],
+ copied:['복사했습니다. 쓰시는 AI(ChatGPT, Gemini, Claude 등)에 붙여 넣으세요. 이름은 넣지 않았습니다.','Copied. Paste it into the AI you use (ChatGPT, Gemini, Claude…). Your name is not included.','コピーしました。お使いのAI（ChatGPT、Gemini、Claudeなど）に貼ってください。名前は入れていません。'],
+ edge:['절기가 바뀌는 날에 태어났습니다. 태어난 시각에 따라 달라지니 시각을 골라 보세요.','You were born on a day when the solar term changes. Choose your birth hour for an exact result.','節気が変わる日の生まれです。時刻によって変わるので、生まれた時間を選んでみてください。'],
+ nohour:['태어난 시각을 몰라 여섯 글자로 풀었습니다.','Read from six characters because the birth hour is unknown.','生まれた時間が不明なため、六文字で見ました。'],
+ zi:['밤 11시~12시 출생은 다음 날로 보는 학설도 있습니다. 여기서는 적은 날짜 그대로 계산했습니다.','Some schools count births from 11 pm to midnight as the next day. We used the date you entered.','夜11時から12時の生まれを翌日と見る説もあります。ここでは入力した日付のまま計算しました。'],
+ nodream:['사전에 있는 상징을 찾지 못했습니다. 위의 꼬리표를 누르거나, 가장 또렷한 장면을 한 낱말로 적어 보세요.','No symbol from our dictionary was found. Tap a tag above, or write the clearest image in one word.','辞典にある象徴が見つかりませんでした。上のタグを押すか、一番はっきりした場面を一語で書いてみてください。'],
+ noname:['소리로 푸는 이름풀이는 한글 이름과 로마자 이름만 됩니다. 이름을 한글이나 로마자로 적어 주세요.','Name reading works for Hangul or Latin letters. Please write the name that way.','音による姓名判断はハングルかローマ字の名前のみ対応しています。どちらかで入力してください。'],
+ flipnote:['뒤집힌 카드는 나쁜 뜻이 아니라, 힘이 안으로 향하거나 늦어진다는 뜻입니다.','A reversed card is not bad; its energy is turned inward or delayed.','逆位置は悪い意味ではなく、力が内に向くか遅れるという意味です。']
+};
+/* ── 계산: 절기(태양 황경)로 년주·월주, 율리우스일로 일주를 구함 ── */
+const RI=()=>({ko:0,ja:2})[LANG()]??1;
+const X=a=>a[RI()];
+const mod=(a,n)=>((a%n)+n)%n;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const ELK=['목','화','토','금','수'];
+const JIEL=[4,2,0,0,2,1,1,2,3,3,2,4];
+function jdn(y,m,d){const a=Math.floor((14-m)/12),yy=y+4800-a,mm=m+12*a-3;
+  return d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045;}
+function sunLon(jd){const T=(jd+69/86400-2451545)/36525,r=Math.PI/180;
+  const L=280.46646+36000.76983*T+.0003032*T*T,M=(357.52911+35999.05029*T-.0001537*T*T)*r;
+  const C=(1.914602-.004817*T)*Math.sin(M)+(.019993-.000101*T)*Math.sin(2*M)+.000289*Math.sin(3*M);
+  return mod(L+C-.00569-.00478*Math.sin((125.04-1934.136*T)*r),360);}
+function moonLon(jd){const T=(jd-2451545)/36525,r=Math.PI/180;
+  const L=218.3165+481267.8813*T,D=(297.8502+445267.1115*T)*r,M=(357.5291+35999.0503*T)*r,N=(134.9634+477198.8676*T)*r,F=(93.2721+483202.0175*T)*r;
+  return mod(L+6.289*Math.sin(N)+1.274*Math.sin(2*D-N)+.658*Math.sin(2*D)+.214*Math.sin(2*N)-.186*Math.sin(M)-.114*Math.sin(2*F)+.059*Math.sin(2*D-2*N)+.057*Math.sin(2*D-M-N)+.053*Math.sin(2*D+N)+.046*Math.sin(2*D-M)-.041*Math.sin(M-N),360);}
+/* 한국 시각(UTC+9) 기준. h: 0~24 */
+const jdKST=(y,m,d,h)=>jdn(y,m,d)-.5+(h-9)/24;
+const termMonth=jd=>Math.floor(mod(sunLon(jd)-315,360)/30); // 0=인월(입춘부터)
+function pillarsOf(y,m,d,hb){ // hb: 시지 0~11, 모르면 null
+  const jd=jdKST(y,m,d,hb===null?12:hb*2),mi=termMonth(jd);
+  const sy=(m===1||(m===2&&mi===11))?y-1:y;
+  const ys=mod(sy-4,10),yb=mod(sy-4,12),ms=(ys%5*2+2+mi)%10,mb=(mi+2)%12;
+  const di=mod(jdn(y,m,d)+49,60),ds=di%10,db=di%12;
+  const s=[[ys,yb],[ms,mb],[ds,db]];
+  if(hb!==null)s.push([(ds%5*2+hb)%10,hb]);
+  s.edge=hb===null&&termMonth(jdKST(y,m,d,0))!==termMonth(jdKST(y,m,d,24));
+  return s;
 }
-function getOhaeng(pillars){
-  const map={甲:'목',乙:'목',丙:'화',丁:'화',戊:'토',己:'토',庚:'금',辛:'금',壬:'수',癸:'수',
-    子:'수',丑:'토',寅:'목',卯:'목',辰:'토',巳:'화',午:'화',未:'토',申:'금',酉:'금',戌:'토',亥:'수'};
-  const cnt={목:0,화:0,토:0,금:0,수:0};
-  pillars.forEach(p=>{cnt[map[p.gan]]=(cnt[map[p.gan]]||0)+2;cnt[map[p.ji]]=(cnt[map[p.ji]]||0)+1;});
-  return cnt;
+function getSaju(y,m,d,hb=null){
+  const s=pillarsOf(y,m,d,hb),e=['🗓️','🌙','☀️','⭐'];
+  const r=[0,1,2,3].map(i=>s[i]?{labelIdx:i,gan:GAN[s[i][0]],ji:JI[s[i][1]],emoji:i?e[i]:ANIMAL_EMOJI[s[0][1]]}:{labelIdx:i,gan:'?',ji:'?',emoji:e[i],none:true});
+  r.idx=s;return r;
 }
+function getOhaeng(p){const c={목:0,화:0,토:0,금:0,수:0};
+  p.idx.forEach(([a,b])=>{c[ELK[a>>1]]++;c[ELK[JIEL[b]]]++;});return c;}
+const godOf=(ds,o)=>mod((o>>1)-(ds>>1),5)*2+((ds+o)%2?1:0);
+const relOf=(a,b)=>a===b?3:mod(a-b,12)===6?2:(mod(a+b,12)===1||mod(a-b,4)===0)?1:0;
+const starOf=(g,r)=>Math.max(1,Math.min(5,[3,2,4,3,4,4,2,4,3,4][g]+(r===1?1:r===2?-1:0)));
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const H=(k,t)=>`【${X(UT.h[k])}】\n${t}\n\n`;
+const elemName=i=>X(UT.elem[i]);
+function needElem(o,ds){const v=ELK.map(k=>o[k]),min=Math.min(...v),me=ds>>1;
+  return [mod(me+4,5),me,mod(me+1,5),mod(me+2,5),mod(me+3,5)].find(i=>v[i]===min);}
+const maxElem=(o)=>{const v=ELK.map(k=>o[k]);return v.indexOf(Math.max(...v));};
+const ganji=(a,b)=>GAN[a]+JI[b];
+const luckLine=i=>{const l=X(TX.lucky[i]);return ['색 '+l[0]+' · 수 '+l[1]+' · 방향 '+l[2],'Colour '+l[0]+' · numbers '+l[1]+' · direction '+l[2],'色 '+l[0]+'・数 '+l[1]+'・方角 '+l[2]][RI()];};
+const todayYMD=()=>{const n=new Date();return[n.getFullYear(),n.getMonth()+1,n.getDate()];};
+
+/* ── 결과 보여 주기 ── */
+function showResult(el,text,ask,card){
+  el.className='result-box show';
+  el.innerHTML=(card?`<div class="mb"><img src="${mbImg(card.n)}" alt="" width="76" height="76"><span>${esc(card.w)}</span></div>`:'')+
+    '<div class="result-content"><p>'+renderHTML(text)+'</p></div>'+
+    (card?'<button type="button" class="card-btn">'+esc(X(UT.card))+'</button>':'')+
+    '<button type="button" class="ask-btn">'+esc(X(UT.ask))+'</button><p class="ask-ok" role="status" hidden></p>'+
+    '<p class="fine">'+esc(X(UT.note))+'</p>';
+  el.querySelector('.ask-btn').onclick=()=>copyAsk(el,ask);
+  if(card)el.querySelector('.card-btn').onclick=()=>saveCard(card);
+  setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),120);
+}
+/* 만복이 복 카드: 이름과 생일은 넣지 않고 그림으로 저장하거나 나눔 */
+const mbImg=n=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(n<=2?MB.hug:MB.wish);
+const KIND=()=>X(TX.kind[new Date().getDay()]);
+function wrap(c,t,w){const by=/ /.test(t),u=by?t.split(' '):[...t],o=[];let l='';
+  for(const x of u){const n=l?l+(by?' ':'')+x:x;if(c.measureText(n).width>w&&l){o.push(l);l=x;}else l=n;}
+  return l?[...o,l]:o;}
+async function saveCard(k){
+  try{await document.fonts.load('600 60px "Noto Serif KR"',k.t+k.w);}catch(e){}
+  const im=new Image();im.src=mbImg(k.n);await im.decode();
+  const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const c=cv.getContext('2d');
+  c.fillStyle='#0b0a08';c.fillRect(0,0,1080,1350);c.strokeStyle='#c9963a';c.lineWidth=3;c.strokeRect(40,40,1000,1270);
+  c.textAlign='center';c.direction='ltr';const F='"Noto Serif KR",serif';
+  c.fillStyle='#e8b84b';c.font='600 46px '+F;c.fillText(k.t,540,150);
+  c.font='64px '+F;c.fillText(stars(k.n),540,245);c.drawImage(im,350,280,380,380);
+  c.fillStyle='#f4efe2';c.font='600 56px '+F;let y=760;for(const l of wrap(c,k.w,860)){c.fillText(l,540,y);y+=78;}
+  y+=30;c.fillStyle='#e8b84b';c.font='600 34px '+F;c.fillText(X(UT.h.kind),540,y);y+=62;
+  c.fillStyle='#d9d2c0';c.font='38px '+F;for(const l of wrap(c,k.k,840)){c.fillText(l,540,y);y+=56;}
+  c.fillStyle='#a89c80';c.font='28px '+F;c.fillText('pomiai · checkpomi.github.io/wp/pomiai_fortune.html',540,1270);
+  const b=await new Promise(r=>cv.toBlob(r,'image/png')),f=new File([b],'manbok-card.png',{type:'image/png'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return;}catch(e){if(e.name==='AbortError')return;}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+async function copyAsk(el,ask){
+  const ok=el.querySelector('.ask-ok');
+  try{await navigator.clipboard.writeText(ask);ok.textContent=X(UT.copied);}
+  catch(e){ // 복사가 막힌 화면에서는 글을 보여 주고 직접 복사하게 함
+    let t=el.querySelector('textarea');
+    if(!t){t=document.createElement('textarea');t.className='form-input ask-text';t.readOnly=true;t.rows=7;ok.before(t);}
+    t.value=ask;t.focus();t.select();ok.textContent='';
+    ok.hidden=true;return;
+  }
+  ok.hidden=false;
+}
+const ASKH=[ '다음 내용을 한국 전통 명리와 상징에 따라 쉽고 따뜻하게 풀어 주세요. 단정하지 말고, 겁주는 말은 빼 주세요.','Please interpret the following in plain, warm English, following Korean saju and symbolic tradition. Avoid certainties and frightening claims.','次の内容を、韓国の伝統的な四柱推命と象徴に沿って、やさしく温かい日本語で読み解いてください。断定や怖がらせる言葉は避けてください。'];
+const askOf=(what,info)=>X(ASKH)+'\n\n'+what+'\n'+info;
+function pInfo(){ // 이름은 넣지 않음
+  const [y,m,d]=profile.ymd,p=profile.pillars.filter(q=>!q.none).map(q=>q.gan+q.ji).join(' ');
+  return ['생년월일(양력)','Birth date (solar)','生年月日（新暦）'][RI()]+`: ${y}-${m}-${d}\n`+['성별','Gender','性別'][RI()]+`: ${W('gender')[profile.gender]}\n`+['사주(년 월 일 시)','Four pillars (year month day hour)','四柱（年 月 日 時）'][RI()]+`: ${p}\n`+['오행','Elements','五行'][RI()]+': '+ELK.map((k,i)=>elemName(i)+' '+profile.ohaeng[k]).join(', ');
+}
+function me(){const s=profile.pillars.idx;return{s,ds:s[2][0],db:s[2][1],o:profile.ohaeng};}
+function sajuNotes(){const s=profile.pillars.idx;const n=[];
+  if(s.length<4)n.push(X(UT.nohour));if(s.edge)n.push(X(UT.edge));if(s[3]&&s[3][1]===0)n.push(X(UT.zi));return n.length?'\n\n'+n.join('\n'):'';}
+const flow=(g,k)=>X(TX[k][g>>1]);
+const godLine=(g)=>X(TX.godName[g])+': '+X(TX.god[g]);
 
 /* ── 오늘 날짜 ── */
 const NOW=new Date();
@@ -790,7 +1067,9 @@ function renderDateBar(){
 renderDateBar();
 
 /* ── 신상 프로필 ── */
-let profile={name:'',gender:'남',date:'',time:'모름',zodiac:'',ddi:'',pillars:null,ohaeng:null,birthDate:null};
+let zodPicked=false; // 별자리를 직접 골랐으면 생일로 바꾸지 않음
+const parseDate=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v);return m&&+m[1]>=1900?[+m[1],+m[2],+m[3]]:null;};
+let profile={name:'',gender:'남',date:'',time:'모름',zodiac:'',ddi:'',pillars:null,ohaeng:null};
 
 function updateProfile(){
   profile.name=document.getElementById('p-name').value.trim();
@@ -799,29 +1078,26 @@ function updateProfile(){
   profile.time=document.getElementById('p-time').value;
   profile.zodiac=document.getElementById('p-zodiac').value;
 
-  if(profile.date){
-    const d=new Date(profile.date);
-    profile.birthDate=d;
-    const gj=getGanJi(d.getFullYear());
-    profile.ddi=gj.animal+'띠';
-    profile.ddiIdx=gj.animalIdx;
-    profile.pillars=getSaju(d.getFullYear(),d.getMonth()+1,d.getDate());
+  profile.ymd=parseDate(profile.date);
+  if(profile.ymd){
+    const [y,m,d]=profile.ymd,hi=document.getElementById('p-time').selectedIndex-1;
+    profile.pillars=getSaju(y,m,d,hi<0?null:hi);
     profile.ohaeng=getOhaeng(profile.pillars);
-    // 별자리 자동 설정 (생년월일로 추정)
-    if(!profile.zodiac) autoSetZodiac(d.getMonth()+1,d.getDate());
-  }
+    profile.ddiIdx=profile.pillars.idx[0][1]; // 띠는 입춘 기준
+    if(!zodPicked) autoSetZodiac(m,d);
+  }else profile.date='';
 
   const ready=profile.name&&profile.date;
   const status=document.getElementById('profile-status');
   const psText=document.getElementById('ps-text');
   if(ready){
     status.className='show';
-    const gj=profile.birthDate?getGanJi(profile.birthDate.getFullYear()):null;
+    const gj={animalIdx:profile.ddiIdx,emoji:ANIMAL_EMOJI[profile.ddiIdx]};
     const ddiDisp=gj?W('animal',gj.animalIdx)+W('ofyear'):'';
     const zodIdx=WORD_I18N.zodiac.ko.indexOf(profile.zodiac);
     const zodDisp=zodIdx>=0?W('zodiac',zodIdx):'';
     const nameSuffix=LANG()==='ko'?'님':'';
-    psText.innerHTML=`<span class="ps-name">${profile.name}</span>${nameSuffix} · ${ddiDisp} ${gj?gj.emoji:''} · ${zodDisp}`;
+    psText.innerHTML=`<span class="ps-name">${esc(profile.name)}</span>${nameSuffix} · ${ddiDisp} ${gj?gj.emoji:''} · ${zodDisp}`;
     // 사주 시각화 업데이트
     updateSajuViz();
     // 힌트 업데이트
@@ -838,18 +1114,9 @@ function updateProfile(){
 }
 
 function autoSetZodiac(m,d){
-  const dates=[[21,4,19],[20,5,20],[21,6,20],[21,7,22],[23,8,22],[23,9,22],
-    [23,10,22],[23,11,21],[22,12,21],[22,1,19],[20,2,18],[19,3,20]];
-  const names=['양자리','황소자리','쌍둥이자리','게자리','사자자리','처녀자리',
-    '천칭자리','전갈자리','사수자리','염소자리','물병자리','물고기자리'];
-  for(let i=0;i<12;i++){
-    const [sd,em,ed]=dates[i];
-    if((m===i+1&&d>=sd)||(m===(em===i+2?i+2:em)&&d<=ed)){
-      profile.zodiac=names[i];
-      document.getElementById('p-zodiac').value=names[i];
-      return;
-    }
-  }
+  const from=[20,19,21,20,21,21,23,23,23,23,22,22]; // 달마다 새 별자리가 시작하는 날(1월 물병자리부터)
+  const i=(m+8+(d>=from[m-1]?1:0))%12;
+  profile.zodiac=ZODIACS[i].name;document.getElementById('p-zodiac').value=profile.zodiac;
 }
 
 function updateSajuViz(){
@@ -881,111 +1148,16 @@ function showSec(id){
   document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',SECS[i]===id));
 }
 
-/* ── Claude API ── */
-const LOADING_TXT={ko:'운명의 실을 읽는 중...',en:'Reading the threads of fate...',ja:'運命の糸を読み解いています...',
-  zh_CN:'正在解读命运之线...',zh_TW:'正在解讀命運之線...',de_DE:'Die Fäden des Schicksals werden gelesen...',
-  fr_FR:'Lecture des fils du destin...',nl_NL:'De draden van het lot worden gelezen...',
-  sv_SE:'Läser ödets trådar...',nn_NO:'Les trådane til lagnaden...',da_DK:'Læser skæbnens tråde...',
-  ar:'جارٍ قراءة خيوط القدر...'};
-const ERROR_TXT={ko:'⚠️ 운세를 불러오지 못했습니다.',en:'⚠️ Could not load your reading.',ja:'⚠️ 占い結果を読み込めませんでした。',
-  zh_CN:'⚠️ 无法加载您的运势结果。',zh_TW:'⚠️ 無法載入您的運勢結果。',de_DE:'⚠️ Ihre Lesung konnte nicht geladen werden.',
-  fr_FR:'⚠️ Impossible de charger votre lecture.',nl_NL:'⚠️ Kan je lezing niet laden.',
-  sv_SE:'⚠️ Kunde inte läsa in din tolkning.',nn_NO:'⚠️ Klarte ikkje å lasta lesinga di.',da_DK:'⚠️ Kunne ikke indlæse din læsning.',
-  ar:'⚠️ تعذّر تحميل قراءتك.'};
-const OUTPUT_LANG_DIRECTIVE={
-  ko:'답변은 반드시 한국어로, 따뜻하고 시적인 문체로 작성하세요.',
-  en:'Write your entire answer in natural, fluent English (including all section headers), in a warm, poetic tone.',
-  ja:'回答は必ず自然で流暢な日本語で(見出しも含めて)、温かく詩的な文体で作成してください。',
-  zh_CN:'请务必使用自然流畅的简体中文作答(包括所有小标题),语气温暖诗意。',
-  zh_TW:'請務必使用自然流暢的繁體中文作答(包括所有小標題),語氣溫暖詩意。',
-  de_DE:'Schreiben Sie Ihre gesamte Antwort auf natürlichem, fließendem Deutsch (einschließlich aller Abschnittsüberschriften), in einem warmen, poetischen Ton.',
-  fr_FR:'Rédigez l’intégralité de votre réponse en français naturel et fluide (y compris tous les titres de section), sur un ton chaleureux et poétique.',
-  nl_NL:'Schrijf uw volledige antwoord in natuurlijk, vloeiend Nederlands (inclusief alle sectiekoppen), in een warme, poëtische toon.',
-  sv_SE:'Skriv hela ditt svar på naturlig, flytande svenska (inklusive alla avsnittsrubriker), i en varm, poetisk ton.',
-  nn_NO:'Skriv heile svaret på naturleg, flytande nynorsk (inkludert alle overskrifter), i ein varm, poetisk tone.',
-  da_DK:'Skriv hele dit svar på naturligt, flydende dansk (inklusive alle afsnitsoverskrifter), i en varm, poetisk tone.',
-  ar:'اكتب إجابتك بالكامل باللغة العربية الفصحى الطبيعية والسلسة (بما في ذلك جميع عناوين الأقسام)، بأسلوب دافئ وشاعري.'
-};
-async function callClaude(prompt,resultEl){
-  resultEl.className='result-box show';
-  const l=LANG();
-  resultEl.innerHTML=`<div class="result-loading">
-    <div style="font-size:30px;margin-bottom:8px">🔮</div>
-    <div style="font-family:'Noto Serif KR',serif;font-size:13px;color:var(--violet2)">${LOADING_TXT[l]||LOADING_TXT.ko}</div>
-    <div class="loading-dots"><span></span><span></span><span></span></div>
-  </div>`;
-  try{
-    const res=await fetch('https://api.anthropic.com/v1/messages',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','anthropic-dangerous-direct-browser-access':'true'},
-      body:JSON.stringify({
-        model:'claude-sonnet-4-20250514',
-        max_tokens:8000,
-        stream:true,
-        system:`당신은 한국의 전통 역학과 운세를 깊이 이해하는 전문 역술가입니다.
-사주팔자, 음양오행, 궁합, 타로, 별자리, 꿈해몽, 이름풀이 등 동서양 운세를 종합하여
-신비롭고 통찰력 있는 해석을 제공합니다.
-${OUTPUT_LANG_DIRECTIVE[l]||OUTPUT_LANG_DIRECTIVE.ko}
-섹션 제목은 【 】로 표시하고, 중요한 키워드는 ★로 강조하세요.
-부정적인 내용은 희망적인 방향으로 전환하되 솔직하게 표현하세요.`,
-        messages:[{role:'user',content:prompt}]
-      })
-    });
-
-    /* 연결을 거절당하면 빈 칸 대신 안내를 보여 줌 */
-    if(!res.ok)throw new Error('HTTP '+res.status);
-
-    /* 스트리밍 처리 — 텍스트가 실시간으로 표시됨 */
-    const reader=res.body.getReader();
-    const decoder=new TextDecoder();
-    let fullText='';
-    /* 고유 id로 충돌 방지 */
-    const uid='sc-'+Date.now();
-    resultEl.innerHTML='<div class="result-content" id="'+uid+'"></div>';
-    const streamEl=document.getElementById(uid);
-
-    while(true){
-      const{done,value}=await reader.read();
-      if(done)break;
-      const chunk=decoder.decode(value,{stream:true});
-      const lines=chunk.split('\n');
-      for(const line of lines){
-        if(!line.startsWith('data:'))continue;
-        const data=line.slice(5).trim();
-        if(data==='[DONE]')break;
-        try{
-          const parsed=JSON.parse(data);
-          if(parsed.type==='content_block_delta'&&parsed.delta?.type==='text_delta'){
-            fullText+=parsed.delta.text;
-            streamEl.innerHTML=renderHTML(fullText)+'<span class="cursor-blink">|</span>';
-            resultEl.scrollTop=resultEl.scrollHeight;
-          }
-        }catch(e){}
-      }
-    }
-    /* 커서 제거 후 최종 렌더링 */
-    streamEl.innerHTML=renderHTML(fullText);
-    setTimeout(()=>resultEl.scrollIntoView({behavior:'smooth',block:'nearest'}),120);
-
-  }catch(e){
-    resultEl.innerHTML=`<div class="result-content">${ERROR_TXT[LANG()]||ERROR_TXT.ko}<br><small style="color:var(--text3)">${e.message}</small></div>`;
-  }
-}
-
 /* 텍스트 → HTML 변환 */
 function renderHTML(text){
   return text
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-    .replace(/\u3010([^\u3011]+)\u3011/g,'<h3>$1</h3>')
-    .replace(/(\u2605+)/g,'<span style="color:var(--gold);letter-spacing:2px">$1</span>')
+    .replace(/\u3010([^\u3011]+)\u3011\n?/g,'<h3>$1</h3>')
+    .replace(/([\u2605\u2606]+)/g,'<span style="color:var(--gold);letter-spacing:2px">$1</span>')
     .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
     .replace(/\n\n+/g,'</p><p>')
     .replace(/\n/g,'<br>');
 }
-function renderResult(text,el){
-  el.innerHTML='<div class="result-content"><p>'+renderHTML(text)+'</p></div>';
-}
-
 const WARN_TXT={
   needProfile:{ko:'⚠️ 상단의 <strong>나의 정보</strong>를 먼저 입력해주세요.',en:'⚠️ Please fill in your <strong>profile</strong> at the top first.',ja:'⚠️ 上部の<strong>プロフィール</strong>を先に入力してください。',
     zh_CN:'⚠️ 请先在上方填写您的<strong>个人信息</strong>。',zh_TW:'⚠️ 請先在上方填寫您的<strong>個人資訊</strong>。',
@@ -1020,93 +1192,6 @@ function checkProfile(el){
     return false;
   }
   return true;
-}
-
-function pInfo(){
-  // 공통 신상 정보 텍스트
-  const d=profile.birthDate;
-  return `이름: ${profile.name} / 성별: ${profile.gender}
-생년월일: ${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일
-띠: ${profile.ddi} / 태어난 시각: ${profile.time}
-사주: ${profile.pillars.map(p=>p.gan+p.ji).join(' ')}
-오행: ${Object.entries(profile.ohaeng).map(([k,v])=>k+'('+v+')').join(', ')}`;
-}
-
-/* ── ① 사주팔자 ── */
-function doSaju(){
-  const el=document.getElementById('sj-result');
-  if(!checkProfile(el))return;
-  callClaude(`다음 사주팔자를 전통 역학에 근거해 종합 분석해주세요.
-
-【의뢰인 정보】
-${pInfo()}
-
-다음 항목을 순서대로 분석해주세요:
-【사주 총평】 타고난 기질과 운명의 흐름
-【성격과 적성】 강점과 주의할 점
-【올해 운세】 ${YEAR}년 운의 흐름
-【인연과 결혼운】 인간관계와 사랑
-【재물과 직업운】 경제와 커리어
-【건강】 주의사항과 관리법
-【인생 조언】 개운법과 방향
-
-각 항목은 【 】 제목으로 구분하고 500자 이상 작성해주세요.`,el);
-}
-
-/* ── ② 오늘의 운세 ── */
-function doToday(){
-  const el=document.getElementById('td-result');
-  if(!checkProfile(el))return;
-  const gj=getGanJi(YEAR);
-  callClaude(`오늘(${YEAR}년 ${NOW.getMonth()+1}월 ${NOW.getDate()}일 ${WD[NOW.getDay()]}요일)의 운세를 봐주세요.
-
-【의뢰인 정보】
-${pInfo()}
-현재의 해: ${gj.gan}${gj.ji}년 ${gj.emoji}
-
-다음 항목으로 오늘의 운세를 알려주세요:
-【오늘 총운】 ★ 별점(1~5개)과 총평
-【애정운】 연애·인간관계
-【재물운】 금전·사업
-【건강운】 몸과 마음
-【직업·학업운】 일과 공부
-【행운 아이템】 색상·숫자·방위
-【오늘의 한마디】 핵심 조언
-
-300자 이상 생동감 있게 작성해주세요.`,el);
-}
-
-/* ── ③ 궁합 ── */
-function doCompat(){
-  const el=document.getElementById('cp-result');
-  if(!checkProfile(el))return;
-  const n2=document.getElementById('cp-name2').value||'상대방';
-  const d2=document.getElementById('cp-date2').value;
-  const g2=document.getElementById('cp-gen2').value;
-  if(!d2){el.className='result-box show';el.innerHTML=`<div class="result-content" style="color:var(--gold)">${WARN_TXT.needPartnerDate[LANG()]||WARN_TXT.needPartnerDate.ko}</div>`;return;}
-  const dt2=new Date(d2);
-  const gj2=getGanJi(dt2.getFullYear());
-  const p2=getSaju(dt2.getFullYear(),dt2.getMonth()+1,dt2.getDate());
-  callClaude(`두 사람의 사주 궁합을 전통 역학으로 분석해주세요.
-
-【나 (${profile.name})】
-${pInfo()}
-
-【상대방 (${n2})】
-이름: ${n2} / 성별: ${g2}
-생년월일: ${dt2.getFullYear()}년 ${dt2.getMonth()+1}월 ${dt2.getDate()}일
-띠: ${gj2.animal}띠 / 사주: ${p2.map(p=>p.gan+p.ji).join(' ')}
-
-다음 항목으로 궁합을 분석해주세요:
-【궁합 총점】 100점 만점 점수와 총평
-【기운의 조화】 천간합·지지합 분석
-【애정 궁합】 사랑의 흐름
-【성격 궁합】 서로의 특성
-【재물 궁합】 경제적 조화
-【결혼·동거운】 함께하는 미래
-【두 사람에게】 특별한 조언
-
-500자 이상 구체적으로 작성해주세요.`,el);
 }
 
 /* ── ④ 타로 ── */
@@ -1151,23 +1236,6 @@ function shuffleTarot(){
   document.getElementById('tr-reveal-btn').style.display='block';
 }
 function flipCard(i){document.getElementById('tc-'+i).classList.toggle('flipped');}
-function revealTarot(){
-  const q=document.getElementById('tr-question').value;
-  const spread=document.getElementById('tr-spread').value;
-  const sname=spread==='1'?'원 카드':spread==='3'?'쓰리 카드':'파이브 카드';
-  const labels=spread==='1'?['현재']:spread==='3'?['과거','현재','미래']:['현재','도전','과거','미래','결과'];
-  const desc=drawnCards.map((c,i)=>`${labels[i]}: ${c.name}(${c.num}) ${c.reversed?'역방향':'정방향'}`).join('\n');
-  document.getElementById('tr-reveal-btn').style.display='none';
-  callClaude(`타로 ${sname} 리딩을 해주세요.${q?'\n질문: "'+q+'"':''}
-${profile.name?'\n의뢰인: '+profile.name+' / '+profile.ddi:''}
-
-뽑힌 카드:
-${desc}
-
-각 카드의 의미와 카드들 사이의 연결고리, 전체 흐름을 깊이 해석해주세요.
-마지막에 종합 조언을 포함해주세요. (400자 이상)`,document.getElementById('tr-result'));
-}
-
 /* ── ⑤ 별자리 ── */
 const ZODIACS=[
   {name:'양자리',icon:'♈',date:'3/21~4/19'},{name:'황소자리',icon:'♉',date:'4/20~5/20'},
@@ -1202,28 +1270,7 @@ function autoSelectZodiac(name){
   if(i>=0){selZodiac=ZODIACS[i];document.querySelectorAll('.zodiac-item').forEach((el,j)=>el.classList.toggle('sel',j===i));}
 }
 
-function doZodiac(){
-  const el=document.getElementById('zd-result');
-  // 신상의 별자리 자동 사용
-  if(!selZodiac&&profile.zodiac) autoSelectZodiac(profile.zodiac);
-  if(!selZodiac){el.className='result-box show';el.innerHTML=`<div class="result-content" style="color:var(--gold)">${WARN_TXT.needZodiac[LANG()]||WARN_TXT.needZodiac.ko}</div>`;return;}
-  const period=document.getElementById('zd-period').value;
-  callClaude(`${selZodiac.name}(${selZodiac.date})의 ${period} 운세를 알려주세요.
-오늘: ${YEAR}년 ${NOW.getMonth()+1}월 ${NOW.getDate()}일
-${profile.name?'의뢰인: '+profile.name+' / '+profile.ddi:''}
-
-다음 항목으로 운세를 분석해주세요:
-【총운】 ★ 별점(1~5개)과 총평
-【애정운】 사랑과 인간관계
-【재물·사업운】 금전과 커리어
-【건강·에너지】 몸과 마음
-【행운 아이템】 색상·숫자
-【핵심 메시지】 이 시기의 조언
-
-시적이고 감성적으로 300자 이상 작성해주세요.`,el);
-}
-
-/* ── ⑥ 꿈해몽 ── */
+/* ── 꿈 꼬리표 ── */
 const DREAM_TAGS=['용','뱀','물','불','하늘을 날다','이빨','돌아가신 분','집','돈','결혼','시험','쫓기다','물고기','꽃','아기'];
 function renderDreamTags(){
   document.getElementById('dream-tags').innerHTML=DREAM_TAGS.map((t,i)=>{
@@ -1233,90 +1280,141 @@ function renderDreamTags(){
 }
 renderDreamTags();
 function addDreamTag(t){const el=document.getElementById('dm-content');el.value=(el.value?el.value+', ':'')+t;}
+/* ── ① 사주팔자 ── */
+function doSaju(){
+  const el=document.getElementById('sj-result');if(!checkProfile(el))return;
+  const{ds,db,o}=me(),st=maxElem(o),nd=needElem(o,ds),[y,m,d]=todayYMD();
+  const yp=pillarsOf(y,m,d,null)[0],g=godOf(ds,yp[0]);
+  const cnt=ELK.map((k,i)=>elemName(i)+' '+o[k]).join(' · ');
+  showResult(el,
+    H('sum',X(TX.dm[ds]))+
+    H('bal',cnt+'\n'+[`가장 많은 기운은 ${elemName(st)}, 보태면 좋은 기운은 ${elemName(nd)}입니다.`,`Strongest: ${elemName(st)}. Worth adding: ${elemName(nd)}.`,`一番多い気は${elemName(st)}、補うとよい気は${elemName(nd)}です。`][RI()])+
+    H('apt',X(TX.strong[st]))+
+    H('year',ganji(...yp)+' · '+godLine(g)+'\n'+X(TX.rel[relOf(db,yp[1])]))+
+    H('love',flow(g,'love'))+H('money',flow(g,'money'))+
+    H('tip',X(TX.need[nd]))+H('luck',luckLine(nd)+sajuNotes()),
+    askOf(['사주 종합 풀이','Full saju reading','四柱推命の総合鑑定'][RI()],pInfo()));
+}
+/* ── ② 오늘의 운세 ── */
+function doToday(){
+  const el=document.getElementById('td-result');if(!checkProfile(el))return;
+  const{ds,db,o}=me(),[y,m,d]=todayYMD(),t=pillarsOf(y,m,d,null)[2],g=godOf(ds,t[0]),r=relOf(db,t[1]);
+  const w=TX.word[g>>1],n=starOf(g,r),wk=[];
+  for(let i=0;i<7;i++){const D=new Date(y,m-1,d+i),q=pillarsOf(D.getFullYear(),D.getMonth()+1,D.getDate(),null)[2],gg=godOf(ds,q[0]);
+    wk.push(`${D.getMonth()+1}/${D.getDate()} (${W('wd',D.getDay())}) ${stars(starOf(gg,relOf(db,q[1])))} ${X(TX.godName[gg])}`);}
+  showResult(el,
+    H('gen',stars(starOf(g,r))+'\n'+[`오늘은 ${ganji(...t)}일입니다. `,`Today is a ${ganji(...t)} day. `,`今日は${ganji(...t)}の日です。`][RI()]+godLine(g))+
+    H('love',flow(g,'love'))+H('money',flow(g,'money'))+H('work',flow(g,'work'))+H('body',X(TX.rel[r]))+
+    H('luck',luckLine(needElem(o,ds)))+H('kind',KIND())+H('week',wk.join('\n'))+
+    H('how',[`내 일간(${GAN[ds]})과 오늘의 천간(${GAN[t[0]]}), 내 일지(${JI[db]})와 오늘의 지지(${JI[t[1]]})의 관계로 정했습니다. 같은 생일이면 언제 열어도 같은 결과가 나옵니다.`,`Based on your day stem ${GAN[ds]} with today’s ${GAN[t[0]]}, and your day branch ${JI[db]} with today’s ${JI[t[1]]}. The same birthday always gives the same result.`,`自分の日干${GAN[ds]}と今日の天干${GAN[t[0]]}、日支${JI[db]}と今日の地支${JI[t[1]]}の関係で決めました。同じ誕生日ならいつ開いても同じ結果です。`][RI()]),
+    askOf([`오늘(${y}-${m}-${d}, ${ganji(...t)}일)의 운세`,`Fortune for today (${y}-${m}-${d}, ${ganji(...t)} day)`,`今日（${y}-${m}-${d}、${ganji(...t)}の日）の運勢`][RI()],pInfo()),{n,t:`${y}. ${m}. ${d}`,w:X(w),k:KIND()});
+}
+/* ── ③ 궁합 ── */
+function compatOf(a,oa,b,ob){
+  const [da,ba]=a[2],[dc,bc]=b[2],k=mod((dc>>1)-(da>>1),5);
+  const st=mod(da-dc,10)===5?0:k===0?1:k===1?2:k===4?3:k===2?4:5;
+  const br=relOf(ba,bc),zo=relOf(a[0][1],b[0][1]);
+  const la=ELK.map(e=>oa[e]),lb=ELK.map(e=>ob[e]);
+  const fill=[0,1,2,3,4].filter(i=>(la[i]===0&&lb[i]>=1)||(lb[i]===0&&la[i]>=1)),both=[0,1,2,3,4].filter(i=>la[i]===0&&lb[i]===0);
+  const score=Math.max(40,Math.min(98,58+[18,8,12,12,4,4][st]+[4,14,-6,8][br]+[2,6,-4,4][zo]+Math.min(fill.length,2)*3-both.length*2));
+  return{st,br,zo,fill,both,score};
+}
+function doCompat(){
+  const el=document.getElementById('cp-result');if(!checkProfile(el))return;
+  const v=document.getElementById('cp-date2').value,p=parseDate(v);
+  if(!p){el.className='result-box show';el.innerHTML=`<div class="result-content" style="color:var(--gold)">${WARN_TXT.needPartnerDate[LANG()]||WARN_TXT.needPartnerDate.en}</div>`;return;}
+  const n2=document.getElementById('cp-name2').value.trim()||['상대방','Partner','お相手'][RI()];
+  const q=getSaju(...p),oq=getOhaeng(q),c=compatOf(profile.pillars.idx,profile.ohaeng,q.idx,oq);
+  let bo='';if(c.fill.length)bo+=X(TX.fill[0])+c.fill.map(elemName).join(', ');
+  if(c.both.length)bo+=(bo?'\n':'')+X(TX.fill[1])+c.both.map(i=>elemName(i)+' ('+X(TX.need[i])+')').join(', ');
+  if(!bo)bo=['두 사람 모두 다섯 기운이 고루 있어, 부족한 것을 채우기보다 함께 키우는 사이입니다.','Both of you have all five elements, so you grow together rather than fill gaps.','二人とも五つの気がそろっているので、補うより一緒に育てる間柄です。'][RI()];
+  showResult(el,
+    H('score',`${profile.name} ♾ ${n2}\n**${c.score}** / 100`)+H('pull',X(TX.cStem[c.st]))+H('life',X(TX.cBranch[c.br]))+H('both',bo)+
+    H('how',['일간과 일지의 합·충, 띠의 어울림, 오행의 보완을 정해진 점수로 더한 값입니다(40~98점). 점수가 낮아도 나쁜 사이라는 뜻은 아닙니다.','The score adds fixed points for stem and branch harmony, zodiac animals and complementary elements (40–98). A low score does not mean a bad match.','日干と日支の合・沖、干支の相性、五行の補い合いを決まった点数で足した値です（40～98点）。低くても悪い関係という意味ではありません。'][RI()]),
+    askOf(['두 사람의 사주 궁합','Saju compatibility of two people','二人の四柱推命の相性'][RI()],'A)\n'+pInfo()+'\n\nB)\n'+p.join('-')+' '+q.filter(z=>!z.none).map(z=>z.gan+z.ji).join(' ')));
+}
+/* ── ④ 타로 ── */
+function revealTarot(){
+  if(!drawnCards.length)return;
+  const el=document.getElementById('tr-result'),labels=tarotPosLabels(drawnCards.length),q=document.getElementById('tr-question').value.trim();
+  document.querySelectorAll('.tarot-card').forEach(c=>c.classList.add('flipped'));
+  document.getElementById('tr-reveal-btn').style.display='none';
+  const nm=c=>W('tarot',c.idx)+(c.reversed?' '+W('reversed'):'');
+  const up=drawnCards.filter(c=>!c.reversed).length,n=drawnCards.length;
+  const fl=up*2>n?['바로 선 카드가 많습니다. 바깥으로 움직여도 좋은 흐름입니다.','Most cards stand upright: a good flow for moving outward.','正位置が多く、外に動くのによい流れです。']:up*2===n?['바로 선 카드와 뒤집힌 카드가 반반입니다.','Upright and reversed cards are even.','正位置と逆位置が半々です。']:['뒤집힌 카드가 많습니다. 서두르기보다 안을 정리하는 흐름입니다.','Most cards are reversed: settle things within before rushing.','逆位置が多く、急ぐより内側を整える流れです。'];
+  let t=q?'“'+q+'”\n\n':'';
+  drawnCards.forEach((c,i)=>{t+=`【${labels[i]} · ${nm(c)}】\n${X(TX.tarot[c.idx][c.reversed?1:0])}\n\n`;});
+  if(n>1)t+=H('flow',X(fl)+(up<n?'\n'+X(UT.flipnote):''));else if(up<n)t+=X(UT.flipnote);
+  showResult(el,t,askOf(['타로 풀이','Tarot reading','タロットの解釈'][RI()],(q?q+'\n':'')+drawnCards.map((c,i)=>labels[i]+': '+nm(c)).join('\n')));
+}
+/* ── ⑤ 별자리: 실제 해와 달의 자리로 봄 ── */
+function doZodiac(){
+  const el=document.getElementById('zd-result');
+  if(!selZodiac&&profile.zodiac)autoSelectZodiac(profile.zodiac);
+  if(!selZodiac){el.className='result-box show';el.innerHTML=`<div class="result-content" style="color:var(--gold)">${WARN_TXT.needZodiac[LANG()]||WARN_TXT.needZodiac.en}</div>`;return;}
+  const i=ZODIACS.indexOf(selZodiac),per=document.getElementById('zd-period').value;
+  const jd=Date.now()/864e5+2440587.5,ms=Math.floor(moonLon(jd)/30),ss=Math.floor(sunLon(jd)/30);
+  const dist=s=>{const a=mod(s-i,12);return Math.min(a,12-a);},ph=Math.floor(mod(moonLon(jd)-sunLon(jd),360)/90);
+  const sc=[4,3,4,2,5,3,3];
+  const line=(b,s)=>[`${b[0]}은 지금 ${W('zodiac',s)}에 있습니다. ${W('zodiac',i)}에서 보면 `,`The ${b[1]} is now in ${W('zodiac',s)}. Seen from ${W('zodiac',i)}, it `,`${b[2]}は今${W('zodiac',s)}にあります。${W('zodiac',i)}から見ると、`][RI()]+X(TX.asp[dist(s)]);
+  const moon=['달','Moon','月'],sun=['태양','Sun','太陽'];
+  const main=per==='오늘'?ms:ss;
+  let t=`【${W('zodiac',i)} · ${W('period')[per]}】\n${stars(sc[dist(main)])}\n${[X(TX.sign[i])+'입니다.','Your sign is '+X(TX.sign[i])+'.',X(TX.sign[i])+'です。'][RI()]}\n\n`;
+  t+=H('sky',per==='오늘'?line(moon,ms):per==='이번 주'?X(TX.phase[ph])+'\n'+line(sun,ss):line(sun,ss));
+  t+=H('how',['오늘은 달의 자리, 이번 주는 달의 모양과 태양의 자리, 이번 달은 태양의 자리를 실제로 계산해 서양 점성술의 각도로 읽었습니다.','Today uses the moon’s real position; this week, the moon’s phase and the sun; this month, the sun, read by the angles of Western astrology.','今日は月の位置、今週は月の形と太陽の位置、今月は太陽の位置を実際に計算し、西洋占星術の角度で読みました。'][RI()]);
+  showResult(el,t,askOf([`${W('zodiac',i)}의 ${W('period')[per]} 운세`,`Horoscope for ${W('zodiac',i)}, ${W('period')[per]}`,`${W('zodiac',i)}の${W('period')[per]}の運勢`][RI()],['달','Moon','月'][RI()]+': '+W('zodiac',ms)+'\n'+['태양','Sun','太陽'][RI()]+': '+W('zodiac',ss)));
+}
+/* ── ⑥ 꿈해몽: 상징 사전 ── */
+function findDreams(s){
+  const l=s.toLowerCase(),out=new Set();
+  DREAMS.forEach((d,i)=>{if(d[0].some(w=>/^[a-z]/.test(w)?new RegExp('\\b'+w+'(s|es)?\\b').test(l):l.includes(w)))out.add(i);});
+  for(let i=0;i<15;i++){const w=String(W('dreamtag',i)).toLowerCase();if(w.length>1&&l.includes(w))out.add(i);}
+  if(out.has(12)&&!/물(?!고기)|바다|강물|호수|비가|water|sea|ocean|river|水|海|川/.test(l))out.delete(2); // 물고기의 '물'은 빼기
+  return[...out];
+}
 function doDream(){
-  const el=document.getElementById('dm-result');
-  const content=document.getElementById('dm-content').value;
-  if(!content.trim()){el.className='result-box show';el.innerHTML=`<div class="result-content" style="color:var(--gold)">${WARN_TXT.needDream[LANG()]||WARN_TXT.needDream.ko}</div>`;return;}
-  callClaude(`다음 꿈을 해몽해주세요.
-꿈 내용: "${content}"
-${profile.name?'꿈을 꾼 사람: '+profile.name+' / '+profile.ddi:''}
-
-다음 항목으로 꿈해몽을 알려주세요:
-【꿈의 의미】 전반적인 해석
-【상징 분석】 주요 요소들의 의미
-【길흉 판단】 좋은 꿈인지 나쁜 꿈인지
-【현실 메시지】 실생활 조언
-【예고하는 것】 앞으로의 암시
-
-300자 이상 구체적으로 작성해주세요.`,el);
+  const el=document.getElementById('dm-result'),s=document.getElementById('dm-content').value.trim();
+  if(!s){el.className='result-box show';el.innerHTML=`<div class="result-content" style="color:var(--gold)">${WARN_TXT.needDream[LANG()]||WARN_TXT.needDream.en}</div>`;return;}
+  const f=findDreams(s),ask=askOf(['꿈 풀이','Dream interpretation','夢の解釈'][RI()],s);
+  if(!f.length)return showResult(el,X(UT.nodream),ask);
+  let t='';f.forEach(i=>{const nm=i<15?W('dreamtag',i):DREAMS[i][0][RI()===0?0:RI()===1?DREAMS[i][0].findIndex(w=>/^[a-z]/.test(w)):DREAMS[i][0].length-1];t+=`【${nm}】\n${X(DREAMS[i][1])}\n\n`;});
+  if(f.length>1)t+=H('flow',['여러 상징이 함께 나왔습니다. 가장 오래 남은 장면의 뜻을 앞에 두고 읽으세요.','Several symbols appeared. Give the most weight to the image that stayed with you longest.','いくつかの象徴が出ました。一番長く心に残った場面の意味を先に読みましょう。'][RI()]);
+  showResult(el,t,ask);
 }
-
-/* ── ⑦ 이름풀이 — 신상 이름 자동 사용 ── */
+/* ── ⑦ 이름풀이: 첫소리의 오행(한글), 이름의 수(로마자) ── */
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const CHOEL=[0,0,1,1,1,1,4,4,4,3,3,2,3,3,3,0,1,4,2];
+const SOUND=['ㄱ·ㅋ','ㄴ·ㄷ·ㄹ·ㅌ','ㅇ·ㅎ','ㅅ·ㅈ·ㅊ','ㅁ·ㅂ·ㅍ'];
 function doName(){
-  const el=document.getElementById('nm-result');
-  if(!checkProfile(el))return;
-  const type=document.getElementById('nm-type').value;
-  const d=profile.birthDate;
-  let prompt;
-  if(type==='풀이'){
-    prompt=`이름 "${profile.name}"을 성명학으로 풀이해주세요.
-
-의뢰인 정보:
-이름: ${profile.name} / 성별: ${profile.gender}
-생년월일: ${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일
-사주: ${profile.pillars.map(p=>p.gan+p.ji).join(' ')}
-
-다음 항목으로 이름을 분석해주세요:
-【글자 분석】 각 글자의 한자 의미와 획수
-【오행 분석】 이름의 오행(목·화·토·금·수) 구성
-【성명학 판단】 획수에 의한 길흉
-【이름의 기운】 이 이름이 가진 특성과 에너지
-【삶에 미치는 영향】 성격·운명·대인관계
-【종합 평가】 총평과 조언
-
-300자 이상 상세하게 작성해주세요.`;
-  }else{
-    const lastName=profile.name.charAt(0);
-    prompt=`성명학에 근거하여 "${lastName}"씨 성을 가진 분을 위한 좋은 이름 3가지를 추천해주세요.
-
-의뢰인 정보:
-성별: ${profile.gender}
-생년월일: ${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일
-사주: ${profile.pillars.map(p=>p.gan+p.ji).join(' ')}
-오행: ${Object.entries(profile.ohaeng).map(([k,v])=>k+'('+v+')').join(', ')}
-
-각 추천 이름에 대해:
-【추천 이름 1/2/3】 이름과 한자
-- 획수와 오행 구성
-- 이름의 의미와 기운
-- 이 이름이 가져다 줄 운
-
-사주의 오행 균형을 고려하여 400자 이상 상세하게 추천해주세요.`;
+  const el=document.getElementById('nm-result');if(!checkProfile(el))return;
+  const{ds,o}=me(),nd=needElem(o,ds),type=document.getElementById('nm-type').value,nm=profile.name;
+  const ask=askOf(type==='작명'?['이 사주에 어울리는 이름 세 가지 추천(한자와 뜻 포함)','Suggest three names suited to this saju, with meanings','この四柱に合う名前を三つ（意味も）'][RI()]:['이름의 뜻과 소리 풀이. 이름은 여기에 직접 적기: ','Meaning and sound of a name. Write the name here: ','名前の意味と音の解釈。名前はここに記入: '][RI()],pInfo());
+  const pick=[`사주에 적은 ${elemName(nd)} 기운을 보태는 첫소리는 ${SOUND[nd]}입니다. 이름 글자 가운데 하나를 이 소리로 시작해 보세요.`,`To add ${elemName(nd)}, which is scarce in your saju, use a syllable beginning with ${SOUND[nd]} (Hangul).`,`四柱に少ない${elemName(nd)}の気を補う最初の音は ${SOUND[nd]}（ハングル）です。`][RI()];
+  const how=['발음 오행은 학파마다 다릅니다. 여기서는 작명에서 널리 쓰는 방식(ㅇ·ㅎ 토, ㅁ·ㅂ·ㅍ 수)을 썼고, 훈민정음 해례본은 이 둘을 반대로 봅니다. 한자의 획수와 뜻은 보지 않았습니다.','Schools differ on sound elements. We used the common naming rule (ㅇ·ㅎ earth, ㅁ·ㅂ·ㅍ water); the Hunminjeongeum Haerye reverses these two. Chinese characters are not considered.','音の五行は流派で異なります。ここでは命名で広く使う方式（ㅇ・ㅎは土、ㅁ・ㅂ・ㅍは水）を使いました。訓民正音解例本ではこの二つが逆です。漢字の画数と意味は見ていません。'][RI()];
+  if(type==='작명')return showResult(el,H('pick',pick)+H('tip',X(TX.need[nd]))+H('how',how),ask);
+  const han=[...nm].filter(c=>c>='가'&&c<='힣'),lat=nm.toUpperCase().normalize('NFD').replace(/[^A-Z]/g,'');
+  if(han.length){
+    const es=han.map(c=>CHOEL[Math.floor((c.charCodeAt(0)-44032)/588)]);
+    let gd=0,bad=0;const seq=es.map((e,i)=>han[i]+' '+elemName(e)).join(' → ');
+    for(let i=1;i<es.length;i++){const k=mod(es[i]-es[i-1],5);if(k===1||k===4)gd++;else if(k!==0)bad++;}
+    const rl=gd&&!bad?['앞뒤 소리가 서로 북돋우는(상생) 이름입니다. 부르기 편하고 흐름이 매끄럽다고 봅니다.','The sounds nourish each other (相生): considered smooth and easy to call.','前後の音が助け合う（相生）名前です。呼びやすく流れがなめらかと見ます。']:bad&&!gd?['앞뒤 소리가 서로 다듬는(상극) 이름입니다. 또렷하고 강한 인상을 준다고 봅니다. 나쁜 이름이라는 뜻이 아닙니다.','The sounds sharpen each other (相剋): a clear, strong impression. It does not mean a bad name.','前後の音が磨き合う（相剋）名前です。はっきり強い印象を与えると見ます。悪い名前という意味ではありません。']:bad?['북돋우는 소리와 다듬는 소리가 함께 있어 부드러움과 힘을 다 가졌다고 봅니다.','Nourishing and sharpening sounds together: both softness and strength.','助け合う音と磨き合う音が一緒にあり、柔らかさと力の両方を持つと見ます。']:['같은 기운이 이어져 색깔이 뚜렷한 이름입니다.','One element runs through: a name with a distinct colour.','同じ気が続き、色がはっきりした名前です。'];
+    return showResult(el,H('snd',seq)+H('rel',X(rl))+H('both',es.includes(nd)?[`사주에 적은 ${elemName(nd)} 기운을 이름의 소리가 보태 줍니다.`,`The name supplies ${elemName(nd)}, scarce in your saju.`,`四柱に少ない${elemName(nd)}の気を、名前の音が補っています。`][RI()]:pick)+H('how',how),ask);
   }
-  callClaude(prompt,el);
+  if(lat){let n=[...lat].reduce((a,c)=>a+(c.charCodeAt(0)-65)%9+1,0);while(n>9)n=[...String(n)].reduce((a,c)=>a+ +c,0);
+    return showResult(el,H('num',n+'\n'+X(TX.num[n-1]))+H('how',['로마자를 1~9로 바꾸어 더하는 피타고라스식 수비학입니다.','Pythagorean numerology: letters become 1–9 and are added.','ローマ字を1～9に置き換えて足すピタゴラス式の数秘術です。'][RI()]),ask);}
+  showResult(el,X(UT.noname),ask);
 }
-
-/* ── ⑧ 신년운세 — 현재 연도 기준 ── */
+/* ── ⑧ 신년운세 ── */
 function doNewYear(){
-  const el=document.getElementById('ny-result');
-  if(!checkProfile(el))return;
-  const nyGj=getGanJi(NEXTYEAR);
-  callClaude(`${NEXTYEAR}년 ${nyGj.gan}${nyGj.ji}년(${nyGj.animal}의 해) 신년운세를 봐주세요.
-
-【의뢰인 정보】
-${pInfo()}
-
-다음 항목으로 ${NEXTYEAR}년 신년운세를 분석해주세요:
-【${NEXTYEAR}년 총운】 ★ 별점(1~5개)과 총평
-【상반기 운세】 1~6월의 흐름
-【하반기 운세】 7~12월의 흐름
-【애정운】 사랑과 인연
-【재물·직업운】 금전과 커리어
-【건강운】 주의할 점
-【주의 시기】 특히 조심해야 할 달
-【개운법】 운을 높이는 방법과 행운 아이템
-
-600자 이상 상세하게 작성해주세요.`,el);
+  const el=document.getElementById('ny-result');if(!checkProfile(el))return;
+  const{ds,db,o}=me(),Y=NEXTYEAR,yp=pillarsOf(Y,7,1,null)[0],g=godOf(ds,yp[0]),r=relOf(db,yp[1]);
+  const ms=[],mt=[];for(let m=1;m<=12;m++){const p=pillarsOf(Y,m,20,null)[1],mg=godOf(ds,p[0]),n=starOf(mg,relOf(db,p[1]));ms.push(n);
+    mt.push([`${m}월`,['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1],`${m}月`][RI()]+' '+stars(n)+' '+X(TX.godName[mg])+' · '+X(TX.word[mg>>1]));}
+  showResult(el,
+    H('gen',`${Y} ${ganji(...yp)} ${ANIMAL_EMOJI[yp[1]]} ${stars(starOf(g,r))}\n${godLine(g)}`)+H('body',X(TX.rel[r]))+H('love',flow(g,'love'))+H('money',flow(g,'money'))+H('work',flow(g,'work'))+
+    H('mon',mt.join('\n'))+H('tip',X(TX.need[needElem(o,ds)]))+
+    H('how',['달은 양력 한 달이 아니라 절기로 나눈 달의 기운을 그 달 20일 기준으로 보았습니다. 사주의 새해는 양력 1월 1일이 아니라 입춘(2월 4일 무렵)에 시작합니다.','Months follow the solar terms, taken at the 20th of each month. In saju the new year begins at Ipchun (around 4 February), not 1 January.','月は節気で分けた気を、各月20日を基準に見ました。四柱の新年は1月1日ではなく立春（2月4日ごろ）に始まります。'][RI()]),
+    askOf([`${Y}년 신년운세`,`Fortune for ${Y}`,`${Y}年の運勢`][RI()],pInfo()),{n:starOf(g,r),t:`${Y} ${ANIMAL_EMOJI[yp[1]]}`,w:X(TX.word[g>>1]),k:KIND()});
 }
 
 /* ── pomiai i18n: 언어 감지, 정적 텍스트 적용, 동적 요소 재렌더링 ── */
@@ -1333,7 +1431,7 @@ const I18N = {
     lbl_zodiac:'별자리', opt_none:'선택 안 함',
     z0:'양자리',z1:'황소자리',z2:'쌍둥이자리',z3:'게자리',z4:'사자자리',z5:'처녀자리',z6:'천칭자리',z7:'전갈자리',z8:'사수자리',z9:'염소자리',z10:'물병자리',z11:'물고기자리',
     tab_saju:'☯ 사주팔자', tab_today:'🌙 오늘운세', tab_compat:'♾ 궁합', tab_tarot:'🎴 타로',
-    tab_zodiac:'✦ 별자리', tab_dream:'🌊 꿈해몽', tab_name:'書 이름풀이', tab_newyear:'🐍 신년운세',
+    tab_zodiac:'✦ 별자리', tab_dream:'🌊 꿈해몽', tab_name:'書 이름풀이', tab_newyear:'🎊 신년운세',
     hint_default:'신상 입력 후 분석', hint_zodiac:'신상의 별자리 사용',
     ct_saju:'사주팔자 분석', btn_saju:'✦ 사주 분석하기',
     ct_today:'오늘의 운세', btn_today:'🌙 오늘의 운세 보기',
@@ -1345,7 +1443,7 @@ const I18N = {
     ct_zodiac:'별자리 운세', lbl_period:'기간', opt_today:'오늘', opt_week:'이번 주', opt_month:'이번 달', btn_zodiac:'✦ 별자리 운세 보기',
     ct_dream:'꿈해몽', lbl_dream_content:'꿈 내용', ph_dream:'꾼 꿈의 내용을 적어주세요...', btn_dream:'🌊 꿈해몽 보기',
     ct_name:'이름풀이 · 작명', lbl_nametype:'서비스 선택', opt_nametype1:'이름풀이 (내 이름 분석)', opt_nametype2:'작명 추천 (새 이름 제안)', btn_name:'書 이름풀이 보기',
-    ct_newyear:'신년운세', btn_newyear:'🐍 신년운세 보기'
+    ct_newyear:'신년운세', btn_newyear:'🎊 신년운세 보기'
   },
   en:{
     page_title:'pomiai fortune',
@@ -1359,7 +1457,7 @@ const I18N = {
     lbl_zodiac:'Star Sign', opt_none:'None',
     z0:'Aries',z1:'Taurus',z2:'Gemini',z3:'Cancer',z4:'Leo',z5:'Virgo',z6:'Libra',z7:'Scorpio',z8:'Sagittarius',z9:'Capricorn',z10:'Aquarius',z11:'Pisces',
     tab_saju:'☯ Saju', tab_today:'🌙 Today', tab_compat:'♾ Compat', tab_tarot:'🎴 Tarot',
-    tab_zodiac:'✦ Zodiac', tab_dream:'🌊 Dreams', tab_name:'書 Name', tab_newyear:'🐍 New Year',
+    tab_zodiac:'✦ Zodiac', tab_dream:'🌊 Dreams', tab_name:'書 Name', tab_newyear:'🎊 New Year',
     hint_default:'Enter profile first', hint_zodiac:"Uses your profile's sign",
     ct_saju:'Four Pillars Analysis', btn_saju:'✦ Analyze My Saju',
     ct_today:"Today's Fortune", btn_today:"🌙 See Today's Fortune",
@@ -1371,7 +1469,7 @@ const I18N = {
     ct_zodiac:'Zodiac Horoscope', lbl_period:'Period', opt_today:'Today', opt_week:'This Week', opt_month:'This Month', btn_zodiac:'✦ See Zodiac Horoscope',
     ct_dream:'Dream Interpretation', lbl_dream_content:'Dream Content', ph_dream:'Describe the dream you had...', btn_dream:'🌊 Interpret My Dream',
     ct_name:'Name Analysis', lbl_nametype:'Select Service', opt_nametype1:'Name Analysis (my name)', opt_nametype2:'Name Suggestion (new name)', btn_name:'書 Analyze Name',
-    ct_newyear:'New Year Fortune', btn_newyear:'🐍 See New Year Fortune'
+    ct_newyear:'New Year Fortune', btn_newyear:'🎊 See New Year Fortune'
   },
   ja:{
     page_title:'pomiai fortune',
@@ -1385,7 +1483,7 @@ const I18N = {
     lbl_zodiac:'星座', opt_none:'選択なし',
     z0:'牡羊座',z1:'牡牛座',z2:'双子座',z3:'蟹座',z4:'獅子座',z5:'乙女座',z6:'天秤座',z7:'蠍座',z8:'射手座',z9:'山羊座',z10:'水瓶座',z11:'魚座',
     tab_saju:'☯ 四柱推命', tab_today:'🌙 今日の運勢', tab_compat:'♾ 相性', tab_tarot:'🎴 タロット',
-    tab_zodiac:'✦ 星座', tab_dream:'🌊 夢占い', tab_name:'書 姓名判断', tab_newyear:'🐍 新年運勢',
+    tab_zodiac:'✦ 星座', tab_dream:'🌊 夢占い', tab_name:'書 姓名判断', tab_newyear:'🎊 新年運勢',
     hint_default:'プロフィール入力後に分析', hint_zodiac:'プロフィールの星座を使用',
     ct_saju:'四柱推命分析', btn_saju:'✦ 四柱を分析する',
     ct_today:'今日の運勢', btn_today:'🌙 今日の運勢を見る',
@@ -1397,7 +1495,7 @@ const I18N = {
     ct_zodiac:'星座占い', lbl_period:'期間', opt_today:'今日', opt_week:'今週', opt_month:'今月', btn_zodiac:'✦ 星座占いを見る',
     ct_dream:'夢占い', lbl_dream_content:'夢の内容', ph_dream:'見た夢の内容を書いてください...', btn_dream:'🌊 夢占いを見る',
     ct_name:'姓名判断・命名', lbl_nametype:'サービス選択', opt_nametype1:'姓名判断(自分の名前を分析)', opt_nametype2:'命名提案(新しい名前を提案)', btn_name:'書 姓名判断を見る',
-    ct_newyear:'新年運勢', btn_newyear:'🐍 新年運勢を見る'
+    ct_newyear:'新年運勢', btn_newyear:'🎊 新年運勢を見る'
   },
   zh_CN:{
     page_title:'pomiai fortune',
@@ -1411,7 +1509,7 @@ const I18N = {
     lbl_zodiac:'星座', opt_none:'不选择',
     z0:'白羊座',z1:'金牛座',z2:'双子座',z3:'巨蟹座',z4:'狮子座',z5:'处女座',z6:'天秤座',z7:'天蝎座',z8:'射手座',z9:'摩羯座',z10:'水瓶座',z11:'双鱼座',
     tab_saju:'☯ 四柱八字', tab_today:'🌙 今日运势', tab_compat:'♾ 缘分配对', tab_tarot:'🎴 塔罗',
-    tab_zodiac:'✦ 星座', tab_dream:'🌊 解梦', tab_name:'書 姓名', tab_newyear:'🐍 新年运势',
+    tab_zodiac:'✦ 星座', tab_dream:'🌊 解梦', tab_name:'書 姓名', tab_newyear:'🎊 新年运势',
     hint_default:'请先输入信息', hint_zodiac:'使用信息中的星座',
     ct_saju:'四柱八字分析', btn_saju:'✦ 分析我的四柱',
     ct_today:'今日运势', btn_today:'🌙 查看今日运势',
@@ -1423,7 +1521,7 @@ const I18N = {
     ct_zodiac:'星座运势', lbl_period:'时段', opt_today:'今天', opt_week:'本周', opt_month:'本月', btn_zodiac:'✦ 查看星座运势',
     ct_dream:'解梦', lbl_dream_content:'梦境内容', ph_dream:'请描述你做的梦...', btn_dream:'🌊 查看解梦',
     ct_name:'姓名解析 · 起名', lbl_nametype:'选择服务', opt_nametype1:'姓名解析(分析我的名字)', opt_nametype2:'起名推荐(推荐新名字)', btn_name:'書 查看姓名解析',
-    ct_newyear:'新年运势', btn_newyear:'🐍 查看新年运势'
+    ct_newyear:'新年运势', btn_newyear:'🎊 查看新年运势'
   },
   zh_TW:{
     page_title:'pomiai fortune',
@@ -1437,7 +1535,7 @@ const I18N = {
     lbl_zodiac:'星座', opt_none:'不選擇',
     z0:'白羊座',z1:'金牛座',z2:'雙子座',z3:'巨蟹座',z4:'獅子座',z5:'處女座',z6:'天秤座',z7:'天蠍座',z8:'射手座',z9:'摩羯座',z10:'水瓶座',z11:'雙魚座',
     tab_saju:'☯ 四柱八字', tab_today:'🌙 今日運勢', tab_compat:'♾ 緣分配對', tab_tarot:'🎴 塔羅',
-    tab_zodiac:'✦ 星座', tab_dream:'🌊 解夢', tab_name:'書 姓名', tab_newyear:'🐍 新年運勢',
+    tab_zodiac:'✦ 星座', tab_dream:'🌊 解夢', tab_name:'書 姓名', tab_newyear:'🎊 新年運勢',
     hint_default:'請先輸入資訊', hint_zodiac:'使用資訊中的星座',
     ct_saju:'四柱八字分析', btn_saju:'✦ 分析我的四柱',
     ct_today:'今日運勢', btn_today:'🌙 查看今日運勢',
@@ -1449,7 +1547,7 @@ const I18N = {
     ct_zodiac:'星座運勢', lbl_period:'時段', opt_today:'今天', opt_week:'本週', opt_month:'本月', btn_zodiac:'✦ 查看星座運勢',
     ct_dream:'解夢', lbl_dream_content:'夢境內容', ph_dream:'請描述你做的夢...', btn_dream:'🌊 查看解夢',
     ct_name:'姓名解析 · 命名', lbl_nametype:'選擇服務', opt_nametype1:'姓名解析(分析我的名字)', opt_nametype2:'命名推薦(推薦新名字)', btn_name:'書 查看姓名解析',
-    ct_newyear:'新年運勢', btn_newyear:'🐍 查看新年運勢'
+    ct_newyear:'新年運勢', btn_newyear:'🎊 查看新年運勢'
   },
   de_DE:{
     page_title:'pomiai fortune',
@@ -1463,7 +1561,7 @@ const I18N = {
     lbl_zodiac:'Sternzeichen', opt_none:'Keine Angabe',
     z0:'Widder',z1:'Stier',z2:'Zwillinge',z3:'Krebs',z4:'Löwe',z5:'Jungfrau',z6:'Waage',z7:'Skorpion',z8:'Schütze',z9:'Steinbock',z10:'Wassermann',z11:'Fische',
     tab_saju:'☯ Saju', tab_today:'🌙 Heute', tab_compat:'♾ Kompatibilität', tab_tarot:'🎴 Tarot',
-    tab_zodiac:'✦ Sternzeichen', tab_dream:'🌊 Träume', tab_name:'書 Name', tab_newyear:'🐍 Neujahr',
+    tab_zodiac:'✦ Sternzeichen', tab_dream:'🌊 Träume', tab_name:'書 Name', tab_newyear:'🎊 Neujahr',
     hint_default:'Zuerst Angaben eingeben', hint_zodiac:'Verwendet dein Sternzeichen aus dem Profil',
     ct_saju:'Saju-Analyse (Vier Säulen)', btn_saju:'✦ Mein Saju analysieren',
     ct_today:'Dein Tageshoroskop', btn_today:'🌙 Tageshoroskop ansehen',
@@ -1475,7 +1573,7 @@ const I18N = {
     ct_zodiac:'Sternzeichen-Horoskop', lbl_period:'Zeitraum', opt_today:'Heute', opt_week:'Diese Woche', opt_month:'Diesen Monat', btn_zodiac:'✦ Sternzeichen-Horoskop ansehen',
     ct_dream:'Traumdeutung', lbl_dream_content:'Trauminhalt', ph_dream:'Beschreibe deinen Traum...', btn_dream:'🌊 Traum deuten',
     ct_name:'Namensanalyse · Namensvorschlag', lbl_nametype:'Service auswählen', opt_nametype1:'Namensanalyse (mein Name)', opt_nametype2:'Namensvorschlag (neuer Name)', btn_name:'書 Namen analysieren',
-    ct_newyear:'Neujahrshoroskop', btn_newyear:'🐍 Neujahrshoroskop ansehen'
+    ct_newyear:'Neujahrshoroskop', btn_newyear:'🎊 Neujahrshoroskop ansehen'
   },
   fr_FR:{
     page_title:'pomiai fortune',
@@ -1489,7 +1587,7 @@ const I18N = {
     lbl_zodiac:'Signe du zodiaque', opt_none:'Aucun',
     z0:'Bélier',z1:'Taureau',z2:'Gémeaux',z3:'Cancer',z4:'Lion',z5:'Vierge',z6:'Balance',z7:'Scorpion',z8:'Sagittaire',z9:'Capricorne',z10:'Verseau',z11:'Poissons',
     tab_saju:'☯ Saju', tab_today:'🌙 Aujourd’hui', tab_compat:'♾ Compatibilité', tab_tarot:'🎴 Tarot',
-    tab_zodiac:'✦ Zodiaque', tab_dream:'🌊 Rêves', tab_name:'書 Prénom', tab_newyear:'🐍 Nouvel An',
+    tab_zodiac:'✦ Zodiaque', tab_dream:'🌊 Rêves', tab_name:'書 Prénom', tab_newyear:'🎊 Nouvel An',
     hint_default:'Renseignez d’abord votre profil', hint_zodiac:'Utilise le signe de votre profil',
     ct_saju:'Analyse Saju (Quatre Piliers)', btn_saju:'✦ Analyser mon Saju',
     ct_today:'L’horoscope du jour', btn_today:'🌙 Voir l’horoscope du jour',
@@ -1501,7 +1599,7 @@ const I18N = {
     ct_zodiac:'Horoscope du zodiaque', lbl_period:'Période', opt_today:'Aujourd’hui', opt_week:'Cette semaine', opt_month:'Ce mois-ci', btn_zodiac:'✦ Voir l’horoscope du zodiaque',
     ct_dream:'Interprétation des rêves', lbl_dream_content:'Contenu du rêve', ph_dream:'Décrivez votre rêve...', btn_dream:'🌊 Interpréter mon rêve',
     ct_name:'Analyse de prénom · Suggestion de prénom', lbl_nametype:'Sélectionner un service', opt_nametype1:'Analyse (mon prénom)', opt_nametype2:'Suggestion de prénom (nouveau prénom)', btn_name:'書 Analyser le prénom',
-    ct_newyear:'Horoscope du Nouvel An', btn_newyear:'🐍 Voir l’horoscope du Nouvel An'
+    ct_newyear:'Horoscope du Nouvel An', btn_newyear:'🎊 Voir l’horoscope du Nouvel An'
   },
   nl_NL:{
     page_title:'pomiai fortune',
@@ -1515,7 +1613,7 @@ const I18N = {
     lbl_zodiac:'Sterrenbeeld', opt_none:'Geen',
     z0:'Ram',z1:'Stier',z2:'Tweelingen',z3:'Kreeft',z4:'Leeuw',z5:'Maagd',z6:'Weegschaal',z7:'Schorpioen',z8:'Boogschutter',z9:'Steenbok',z10:'Waterman',z11:'Vissen',
     tab_saju:'☯ Saju', tab_today:'🌙 Vandaag', tab_compat:'♾ Compatibiliteit', tab_tarot:'🎴 Tarot',
-    tab_zodiac:'✦ Sterrenbeeld', tab_dream:'🌊 Dromen', tab_name:'書 Naam', tab_newyear:'🐍 Nieuwjaar',
+    tab_zodiac:'✦ Sterrenbeeld', tab_dream:'🌊 Dromen', tab_name:'書 Naam', tab_newyear:'🎊 Nieuwjaar',
     hint_default:'Vul eerst je gegevens in', hint_zodiac:'Gebruikt het sterrenbeeld uit je profiel',
     ct_saju:'Saju-analyse (Vier Pilaren)', btn_saju:'✦ Mijn Saju analyseren',
     ct_today:'Jouw dagvoorspelling', btn_today:'🌙 Bekijk dagvoorspelling',
@@ -1527,7 +1625,7 @@ const I18N = {
     ct_zodiac:'Sterrenbeeldhoroscoop', lbl_period:'Periode', opt_today:'Vandaag', opt_week:'Deze week', opt_month:'Deze maand', btn_zodiac:'✦ Bekijk sterrenbeeldhoroscoop',
     ct_dream:'Droomduiding', lbl_dream_content:'Inhoud van de droom', ph_dream:'Beschrijf je droom...', btn_dream:'🌊 Droom duiden',
     ct_name:'Naamanalyse · Naamsuggestie', lbl_nametype:'Selecteer service', opt_nametype1:'Naamanalyse (mijn naam)', opt_nametype2:'Naamsuggestie (nieuwe naam)', btn_name:'書 Naam analyseren',
-    ct_newyear:'Nieuwjaarsvoorspelling', btn_newyear:'🐍 Bekijk nieuwjaarsvoorspelling'
+    ct_newyear:'Nieuwjaarsvoorspelling', btn_newyear:'🎊 Bekijk nieuwjaarsvoorspelling'
   },
   sv_SE:{
     page_title:'pomiai fortune',
@@ -1541,7 +1639,7 @@ const I18N = {
     lbl_zodiac:'Stjärntecken', opt_none:'Ingen',
     z0:'Väduren',z1:'Oxen',z2:'Tvillingarna',z3:'Kräftan',z4:'Lejonet',z5:'Jungfrun',z6:'Vågen',z7:'Skorpionen',z8:'Skytten',z9:'Stenbocken',z10:'Vattumannen',z11:'Fiskarna',
     tab_saju:'☯ Saju', tab_today:'🌙 Idag', tab_compat:'♾ Kompatibilitet', tab_tarot:'🎴 Tarot',
-    tab_zodiac:'✦ Stjärntecken', tab_dream:'🌊 Drömmar', tab_name:'書 Namn', tab_newyear:'🐍 Nyår',
+    tab_zodiac:'✦ Stjärntecken', tab_dream:'🌊 Drömmar', tab_name:'書 Namn', tab_newyear:'🎊 Nyår',
     hint_default:'Ange profil först', hint_zodiac:'Använder stjärntecknet från din profil',
     ct_saju:'Saju-analys (Fyra pelare)', btn_saju:'✦ Analysera mitt Saju',
     ct_today:'Dagens horoskop', btn_today:'🌙 Se dagens horoskop',
@@ -1553,7 +1651,7 @@ const I18N = {
     ct_zodiac:'Stjärnteckenhoroskop', lbl_period:'Period', opt_today:'Idag', opt_week:'Denna vecka', opt_month:'Denna månad', btn_zodiac:'✦ Se stjärnteckenhoroskop',
     ct_dream:'Drömtydning', lbl_dream_content:'Drömmens innehåll', ph_dream:'Beskriv drömmen du hade...', btn_dream:'🌊 Tyd min dröm',
     ct_name:'Namnanalys · Namnförslag', lbl_nametype:'Välj tjänst', opt_nametype1:'Namnanalys (mitt namn)', opt_nametype2:'Namnförslag (nytt namn)', btn_name:'書 Analysera namn',
-    ct_newyear:'Nyårshoroskop', btn_newyear:'🐍 Se nyårshoroskopet'
+    ct_newyear:'Nyårshoroskop', btn_newyear:'🎊 Se nyårshoroskopet'
   },
   nn_NO:{
     page_title:'pomiai fortune',
@@ -1567,7 +1665,7 @@ const I18N = {
     lbl_zodiac:'Stjerneteikn', opt_none:'Ingen',
     z0:'Væren',z1:'Tyren',z2:'Tvillingane',z3:'Krepsen',z4:'Løva',z5:'Jomfrua',z6:'Vekta',z7:'Skorpionen',z8:'Skyttaren',z9:'Steinbukken',z10:'Vassmannen',z11:'Fiskane',
     tab_saju:'☯ Saju', tab_today:'🌙 I dag', tab_compat:'♾ Kompatibilitet', tab_tarot:'🎴 Tarot',
-    tab_zodiac:'✦ Stjerneteikn', tab_dream:'🌊 Draumar', tab_name:'書 Namn', tab_newyear:'🐍 Nyttår',
+    tab_zodiac:'✦ Stjerneteikn', tab_dream:'🌊 Draumar', tab_name:'書 Namn', tab_newyear:'🎊 Nyttår',
     hint_default:'Skriv inn profil først', hint_zodiac:'Brukar stjerneteiknet frå profilen din',
     ct_saju:'Saju-analyse (Fire søyler)', btn_saju:'✦ Analyser mitt Saju',
     ct_today:'Dagens horoskop', btn_today:'🌙 Sjå dagens horoskop',
@@ -1579,7 +1677,7 @@ const I18N = {
     ct_zodiac:'Stjerneteikn-horoskop', lbl_period:'Periode', opt_today:'I dag', opt_week:'Denne veka', opt_month:'Denne månaden', btn_zodiac:'✦ Sjå stjerneteikn-horoskop',
     ct_dream:'Draumetyding', lbl_dream_content:'Innhaldet i draumen', ph_dream:'Beskriv draumen du hadde...', btn_dream:'🌊 Tyd draumen min',
     ct_name:'Namneanalyse · Namneforslag', lbl_nametype:'Vel teneste', opt_nametype1:'Namneanalyse (mitt namn)', opt_nametype2:'Namneforslag (nytt namn)', btn_name:'書 Analyser namn',
-    ct_newyear:'Nyttårshoroskop', btn_newyear:'🐍 Sjå nyttårshoroskopet'
+    ct_newyear:'Nyttårshoroskop', btn_newyear:'🎊 Sjå nyttårshoroskopet'
   },
   da_DK:{
     page_title:'pomiai fortune',
@@ -1593,7 +1691,7 @@ const I18N = {
     lbl_zodiac:'Stjernetegn', opt_none:'Ingen',
     z0:'Vædderen',z1:'Tyren',z2:'Tvillingerne',z3:'Krebsen',z4:'Løven',z5:'Jomfruen',z6:'Vægten',z7:'Skorpionen',z8:'Skytten',z9:'Stenbukken',z10:'Vandmanden',z11:'Fiskene',
     tab_saju:'☯ Saju', tab_today:'🌙 I dag', tab_compat:'♾ Kompatibilitet', tab_tarot:'🎴 Tarot',
-    tab_zodiac:'✦ Stjernetegn', tab_dream:'🌊 Drømme', tab_name:'書 Navn', tab_newyear:'🐍 Nytår',
+    tab_zodiac:'✦ Stjernetegn', tab_dream:'🌊 Drømme', tab_name:'書 Navn', tab_newyear:'🎊 Nytår',
     hint_default:'Indtast profil først', hint_zodiac:'Bruger stjernetegnet fra din profil',
     ct_saju:'Saju-analyse (Fire søjler)', btn_saju:'✦ Analysér mit Saju',
     ct_today:'Dagens horoskop', btn_today:'🌙 Se dagens horoskop',
@@ -1605,7 +1703,7 @@ const I18N = {
     ct_zodiac:'Stjernetegnshoroskop', lbl_period:'Periode', opt_today:'I dag', opt_week:'Denne uge', opt_month:'Denne måned', btn_zodiac:'✦ Se stjernetegnshoroskop',
     ct_dream:'Drømmetydning', lbl_dream_content:'Drømmens indhold', ph_dream:'Beskriv drømmen, du havde...', btn_dream:'🌊 Tyd min drøm',
     ct_name:'Navneanalyse · Navneforslag', lbl_nametype:'Vælg service', opt_nametype1:'Navneanalyse (mit navn)', opt_nametype2:'Navneforslag (nyt navn)', btn_name:'書 Analysér navn',
-    ct_newyear:'Nytårshoroskop', btn_newyear:'🐍 Se nytårshoroskopet'
+    ct_newyear:'Nytårshoroskop', btn_newyear:'🎊 Se nytårshoroskopet'
   },
   ar:{
     page_title:'pomiai fortune',
@@ -1619,7 +1717,7 @@ const I18N = {
     lbl_zodiac:'البرج', opt_none:'بدون اختيار',
     z0:'الحمل',z1:'الثور',z2:'الجوزاء',z3:'السرطان',z4:'الأسد',z5:'العذراء',z6:'الميزان',z7:'العقرب',z8:'القوس',z9:'الجدي',z10:'الدلو',z11:'الحوت',
     tab_saju:'☯ ساجو', tab_today:'🌙 اليوم', tab_compat:'♾ التوافق', tab_tarot:'🎴 التاروت',
-    tab_zodiac:'✦ الأبراج', tab_dream:'🌊 الأحلام', tab_name:'書 الاسم', tab_newyear:'🐍 العام الجديد',
+    tab_zodiac:'✦ الأبراج', tab_dream:'🌊 الأحلام', tab_name:'書 الاسم', tab_newyear:'🎊 العام الجديد',
     hint_default:'يرجى إدخال ملفك الشخصي أولاً', hint_zodiac:'يستخدم برج ملفك الشخصي',
     ct_saju:'تحليل الأركان الأربعة (ساجو)', btn_saju:'✦ تحليل الساجو الخاص بي',
     ct_today:'طالع اليوم', btn_today:'🌙 عرض طالع اليوم',
@@ -1631,7 +1729,7 @@ const I18N = {
     ct_zodiac:'طالع الأبراج', lbl_period:'الفترة', opt_today:'اليوم', opt_week:'هذا الأسبوع', opt_month:'هذا الشهر', btn_zodiac:'✦ عرض طالع الأبراج',
     ct_dream:'تفسير الأحلام', lbl_dream_content:'محتوى الحلم', ph_dream:'صف الحلم الذي رأيته...', btn_dream:'🌊 تفسير حلمي',
     ct_name:'تحليل الاسم · اقتراح اسم', lbl_nametype:'اختر الخدمة', opt_nametype1:'تحليل الاسم (اسمي)', opt_nametype2:'اقتراح اسم (اسم جديد)', btn_name:'書 تحليل الاسم',
-    ct_newyear:'طالع العام الجديد', btn_newyear:'🐍 عرض طالع العام الجديد'
+    ct_newyear:'طالع العام الجديد', btn_newyear:'🎊 عرض طالع العام الجديد'
   }
 };
 function applyI18n(){
@@ -1650,6 +1748,8 @@ function applyI18n(){
   const langSwitchEl0=document.getElementById('lang-switch');
   if(langSwitchEl0) langSwitchEl0.value=LANG();
   // 동적 렌더링 요소 재적용
+  document.getElementById('priv').textContent=X(UT.priv);
+  document.querySelectorAll('.result-box').forEach(b=>{b.className='result-box';b.innerHTML='';});
   renderDateBar();
   renderZodiacGrid();
   renderDreamTags();
