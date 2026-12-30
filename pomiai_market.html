@@ -3,12 +3,13 @@
 <head>
 <!--
 VERSION LOG
-현재 버전: 2026.12.27b | 최종 수정: 2026.12.27
+현재 버전: 2026.12.30 | 최종 수정: 2026.12.30
+2026.12.30 국내 주식 칸에 데일리 주식 리포트 바로가기를 넣음.
 2026.12.27b 코인 시세를 화면이 열릴 때 코인로어(CoinLore) 공개 API에서 바로 받음(열쇠 없음, 상업적 이용 가능, 출처 링크 표시).
 2026.12.27 처음 만듦. 데일리 주식 리포트(pomiai_stockreport.html)를 대신함.
   자료는 scripts/market_collect.py 가 만든 data/market/latest.json. 판정·신호·추천·개인 관심 종목은 싣지 않음.
   한국거래소 주가·지수는 재배포가 금지되어 있어 공식 화면으로 연결만 함.
-캐시 갱신: 주소 뒤에 ?v=2026.12.27b
+캐시 갱신: 주소 뒤에 ?v=2026.12.30
 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -69,6 +70,7 @@ footer p{margin:0 0 8px}
 <section id="fx"><h2 data-t="fx"></h2><p class="at" id="fx-at"></p><div class="list" id="fx-list"></div><p class="note" data-t="fxNote"></p></section>
 <section id="filings"><h2 data-t="filings"></h2><p class="at" id="filings-at"></p><div class="chips" id="topics"></div><div class="list" id="filings-list"></div><button class="chip more" type="button" id="more" hidden></button><p class="note" data-t="fileNote"></p></section>
 <section id="stocks"><h2 data-t="stocks"></h2><p class="lead" data-t="stockNote"></p><div class="links">
+<a href="pomiai_stockreport.html" data-t="report" style="grid-column:1/-1"></a>
 <a href="https://finance.naver.com/sise/sise_index.naver?code=KOSPI" target="_blank" rel="noopener" data-t="kospi"></a>
 <a href="https://finance.naver.com/sise/sise_index.naver?code=KOSDAQ" target="_blank" rel="noopener" data-t="kosdaq"></a>
 <a href="https://data.krx.co.kr/" target="_blank" rel="noopener" data-t="krx"></a>
@@ -88,7 +90,7 @@ footer p{margin:0 0 8px}
       fxNote: "유럽중앙은행이 평일에 한 번 내는 기준환율을 원화로 바꿔 계산한 값이에요. 은행에서 바꾸는 금액과 달라요. 선은 최근 90일이에요.",
       fileNote: "제목에 든 말로 주제만 나눴어요. 좋고 나쁨을 뜻하지 않으니 규모와 조건은 원문에서 확인하세요.",
       stockNote: "주가와 지수는 한국거래소가 다른 곳에 다시 싣지 못하게 해서, 시세가 나오는 화면으로 바로 연결해요.",
-      kospi: "코스피 지수 보기", kosdaq: "코스닥 지수 보기", krx: "한국거래소 통계", dart: "공시 원문 찾기",
+      report: "데일리 주식 리포트", kospi: "코스피 지수 보기", kosdaq: "코스닥 지수 보기", krx: "한국거래소 통계", dart: "공시 원문 찾기",
       disclaimer: "이 화면은 공개된 자료를 정리한 참고용이에요. 사거나 팔라는 뜻이 아니며, 투자 판단과 결과의 책임은 본인에게 있어요. 거래하기 전에 거래소나 증권사 화면에서 값을 다시 확인하세요.", source: "자료",
       got: "받은 시각", stale: "새 자료를 받지 못해 지난 자료를 보여 드려요.", none: "아직 받은 자료가 없어요.", fail: "자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.", nofile: "이 주제의 공시가 없어요.",
       p24: "24시간", p7: "7일", p30: "30일", r30: "30일 범위", prev: "전 영업일보다", range: "90일 범위", won: "원", basis: "기준일", all: "전체", more: "더 보기",
@@ -99,7 +101,7 @@ footer p{margin:0 0 8px}
       fxNote: "Calculated in won from the ECB reference rates published once each working day. Banks use different rates. The line shows the last 90 days.",
       fileNote: "Sorted by words in the title only. Topics do not mean good or bad news. Titles are in Korean.",
       stockNote: "The Korea Exchange does not allow its prices to be republished, so these links open pages that show them.",
-      kospi: "KOSPI index", kosdaq: "KOSDAQ index", krx: "Korea Exchange data", dart: "Search filings (DART)",
+      report: "Daily Stock Report", kospi: "KOSPI index", kosdaq: "KOSDAQ index", krx: "Korea Exchange data", dart: "Search filings (DART)",
       disclaimer: "For reference only. This is not advice to buy or sell, and you are responsible for your own decisions. Check prices with your exchange or broker before trading.", source: "Sources",
       got: "Received", stale: "New data could not be received, so earlier data is shown.", none: "No data yet.", fail: "Could not load the data. Please try again later.", nofile: "No filings on this topic.",
       p24: "24 hours", p7: "7 days", p30: "30 days", r30: "30-day range", prev: "vs. previous day", range: "90-day range", won: " KRW", basis: "As of", all: "All", more: "Show more",
@@ -110,7 +112,7 @@ footer p{margin:0 0 8px}
       fxNote: "欧州中央銀行が平日に1回出す参考レートをウォンに換算した値です。銀行のレートとは異なります。線は直近90日です。",
       fileNote: "題名の言葉で分けただけで、良し悪しを示すものではありません。題名は韓国語です。",
       stockNote: "韓国取引所は株価の再掲載を認めていないため、株価が見られる画面へのリンクを置いています。",
-      kospi: "KOSPI指数", kosdaq: "KOSDAQ指数", krx: "韓国取引所の統計", dart: "開示の原文 (DART)",
+      report: "デイリー株式レポート", kospi: "KOSPI指数", kosdaq: "KOSDAQ指数", krx: "韓国取引所の統計", dart: "開示の原文 (DART)",
       disclaimer: "公開資料をまとめた参考用の画面です。売買をすすめるものではなく、投資の判断と結果はご本人の責任です。取引の前に取引所や証券会社の画面で価格を確認してください。", source: "資料",
       got: "受信時刻", stale: "新しい資料を受信できず、前回の資料を表示しています。", none: "まだ資料がありません。", fail: "資料を読み込めませんでした。しばらくしてから開いてください。", nofile: "この項目の開示はありません。",
       p24: "24時間", p7: "7日", p30: "30日", r30: "30日の範囲", prev: "前営業日比", range: "90日の範囲", won: "ウォン", basis: "基準日", all: "すべて", more: "もっと見る",

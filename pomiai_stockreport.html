@@ -3,17 +3,228 @@
 <head>
 <!--
 VERSION LOG
-현재 버전: 2026.12.27 | 최종 수정: 2026.12.27
-2026.12.27 새 화면 pomiai_market.html 로 넘기는 이동 페이지로 바꿈. 이전 본문은 git 기록에 있음.
+현재 버전: 2026.12.30 | 최종 수정: 2026.12.30
+2026.12.30 데일리 주식 리포트를 다시 엶. 해외 지수(TradingView 공식 위젯), 오늘의 공시와 뜻풀이, 방문자가 직접 넣는
+  내 종목(120일선 이격도 계산, 시세·수급·차트·공시 바로가기), 코스피·수급·거래량 급증·뉴스 바로가기.
+  한국거래소 시세와 그것을 가공한 표(동시 매수, 거래량 급증, 이격도 목록)는 재배포가 금지되어 싣지 않음.
+  내 종목은 방문자 기기(localStorage)에만 저장하고 어디로도 보내지 않음.
+2026.12.27 새 화면 pomiai_market.html 로 넘기는 이동 페이지로 바꿈.
+2026.11.26 처음 만듦.
+캐시 갱신: 주소 뒤에 ?v=2026.12.30
 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>오늘의 시장 한눈에 | pomiai</title>
-<link rel="canonical" href="https://checkpomi.github.io/wp/pomiai_market.html">
-<script>location.replace("pomiai_market.html" + location.search);</script>
-<noscript><meta http-equiv="refresh" content="0;url=pomiai_market.html"></noscript>
+<title>데일리 주식 리포트 – 해외 지수·오늘의 공시·120일선 이격도 | pomiai</title>
+<meta name="description" content="해외 지수와 환율, 오늘 나온 기업 공시와 뜻풀이, 내 종목의 120일선 이격도 계산과 수급·차트 바로가기를 한 화면에서 봅니다. 추천은 하지 않습니다.">
+<link rel="canonical" href="https://checkpomi.github.io/wp/pomiai_stockreport.html">
+<meta property="og:title" content="데일리 주식 리포트">
+<meta property="og:description" content="해외 지수, 오늘의 공시, 내 종목 120일선 이격도를 한 화면에.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"데일리 주식 리포트","url":"https://checkpomi.github.io/wp/pomiai_stockreport.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":["ko","en","ja"],"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"pomiai","url":"https://checkpomi.com/"}}</script>
+<style>
+[hidden]{display:none!important}
+:root{color-scheme:dark;--bg:#0b0b0b;--card:#151412;--line:#332d20;--ink:#f3eee2;--mute:#b5ab9a;--gold:#d4af37;--gold2:#f0d98a;--up:#ff7b84;--down:#7fb0ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+h1,h2{font-family:"Noto Serif KR",serif;margin:0;color:var(--gold2);line-height:1.35}
+h1{font-size:25px}h2{font-size:19px}
+a{color:var(--gold)}
+.lead,.note{color:var(--mute);font-size:14px;margin:4px 0 0}
+.note{margin-top:8px}
+nav{position:sticky;top:0;z-index:2;display:flex;gap:6px;overflow-x:auto;margin:12px -16px 0;padding:8px 16px;background:var(--bg);scrollbar-width:none}
+nav a,button{flex:none;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font:inherit;font-size:15px;cursor:pointer}
+button.main,button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1405}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+section{padding-top:24px;scroll-margin-top:56px}
+.box{margin-top:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.box>*+*{border-top:1px solid var(--line)}
+#tv{min-height:330px}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:10px -16px 0;padding:0 16px;scrollbar-width:none}
+.file{display:block;padding:12px 14px;color:var(--ink);text-decoration:none}
+.file small{display:block;color:var(--mute);font-size:13px}
+.why{margin:10px 0 0;padding:10px 14px;border-left:3px solid var(--gold);background:var(--card);font-size:14px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.links a{min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 10px;border:1px solid var(--gold);border-radius:12px;text-decoration:none;font-size:15px}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-top:10px}
+label{display:block;font-size:13px;color:var(--mute)}
+input{width:100%;min-height:44px;margin-top:2px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#0f0e0c;color:var(--ink);font:inherit}
+form button{align-self:end;border-radius:10px}
+.stock{padding:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top b{font-size:18px}.top small{color:var(--mute);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.res{margin:10px 0 0;min-height:26px}.res b{font-size:20px;font-variant-numeric:tabular-nums}
+.bar{position:relative;height:8px;margin-top:6px;border-radius:4px;background:#2a261c}
+.bar i{position:absolute;top:-3px;width:4px;height:14px;margin-left:-2px;border-radius:2px;background:var(--gold2)}
+.bar::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--mute)}
+.up{color:var(--up)}.down{color:var(--down)}
+.mine{margin:10px 0 0;padding:0;list-style:none;font-size:14px}
+.empty{padding:16px 14px;color:var(--mute);margin:0}
+.warn{color:var(--gold2)}
+footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer p{margin:0 0 8px}
+@media (max-width:420px){form{grid-template-columns:1fr 1fr}form button{grid-column:1/-1}}
+</style>
 </head>
-<body style="background:#0b0b0b;color:#eee;font-family:sans-serif;padding:24px">
-<p>화면 주소가 바뀌었어요. <a style="color:#d4af37" href="pomiai_market.html">오늘의 시장 한눈에 열기</a></p>
+<body>
+<main>
+<h1 data-t="title"></h1>
+<p class="lead" data-t="lead"></p>
+<nav><a href="#world" data-t="world"></a><a href="#filings" data-t="filings"></a><a href="#mine" data-t="mine"></a><a href="#korea" data-t="korea"></a></nav>
+<section id="world"><h2 data-t="world"></h2><div class="box" id="tv"></div><p class="note" data-t="worldNote"></p></section>
+<section id="filings"><h2 data-t="filings"></h2><p class="lead" id="f-at"></p><div class="chips" id="topics"></div><p class="why" id="why" hidden></p><div class="box" id="f-list"></div><p><button type="button" id="more" hidden></button></p></section>
+<section id="mine"><h2 data-t="mine"></h2><p class="lead" data-t="mineLead"></p>
+<form id="add"><label><span data-t="nameL"></span><input id="in-name" maxlength="30" autocomplete="off" required></label><label><span data-t="codeL"></span><input id="in-code" maxlength="6" placeholder="005930" autocomplete="off" autocapitalize="characters" required pattern="[0-9][0-9A-Za-z]{5}"></label><button class="main" data-t="addB"></button></form>
+<div class="box" id="m-list"></div><p class="note" data-t="mineNote"></p></section>
+<section id="korea"><h2 data-t="korea"></h2><p class="lead" data-t="koreaLead"></p><div class="links" id="k-links"></div></section>
+<footer>
+<p data-t="disclaimer"></p>
+<p><span data-t="source"></span>: <a href="https://kr.tradingview.com/" target="_blank" rel="noopener">TradingView</a> · <a href="https://dart.fss.or.kr/" target="_blank" rel="noopener">DART</a></p>
+<p><a href="pomiai_market.html" data-t="market"></a> · <a href="https://checkpomi.com/" target="_blank" rel="noopener">pomiai</a></p>
+</footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var T = {
+    ko: { title: "데일리 주식 리포트", lead: "사거나 팔라는 말 없이, 판단에 필요한 사실만 모아 드려요.", world: "해외 지수·환율", filings: "오늘의 공시", mine: "내 종목", korea: "국내 시장",
+      worldNote: "TradingView가 제공하는 화면이에요. 지수는 지수를 따라가는 상품의 가격이라 공식 지수와 조금 달라요. 한국 주식 ETF(EWY)는 미국에 상장된 상품이고 늦게 표시돼요.",
+      g: "간밤 해외와 환율", sp: "S&P 500", nq: "나스닥 100", dj: "다우", krw: "원/달러", ewy: "한국 주식 ETF (EWY)",
+      mineLead: "종목을 넣어 두면 120일선 이격도를 계산하고, 수급·차트·뉴스로 바로 가요. 오늘 공시가 나온 종목은 함께 보여 드려요.", nameL: "종목 이름", codeL: "종목코드 6자리", addB: "넣기",
+      mineNote: "이격도는 현재가를 120일 이동평균으로 나눈 값이에요. 100보다 낮으면 120일선 아래에 있다는 뜻일 뿐, 살 때라는 뜻은 아니에요. 넣은 종목과 숫자는 이 기기에만 저장돼요.",
+      none: "아직 넣은 종목이 없어요.", price: "현재가", ma: "120일선", quote: "시세", flow: "외국인·기관", chart: "차트", notice: "뉴스", del: "지우기", fill: "현재가와 120일선을 넣으면 이격도가 나와요.", disp: "이격도", above: "120일선보다 {n}% 위", below: "120일선보다 {n}% 아래", same: "120일선과 같음", bad: "종목코드 6자리를 확인해 주세요.",
+      koreaLead: "국내 주가와 수급은 한국거래소가 다른 곳에 다시 싣지 못하게 해서, 보시던 자료가 나오는 화면으로 바로 연결해요.",
+      kospi: "코스피 지수", kosdaq: "코스닥 지수", rank: "투자자별 매매", surge: "거래량 급증 종목", news: "증시 주요 뉴스", krx: "한국거래소 통계",
+      disclaimer: "공개된 자료를 정리한 참고용 화면이에요. 투자 판단과 결과의 책임은 본인에게 있어요. 거래하기 전에 증권사 화면에서 값을 다시 확인하세요.", source: "자료", market: "코인·환율은 오늘의 시장 한눈에",
+      got: "받은 시각", stale: "새 자료를 받지 못해 지난 자료를 보여 드려요.", fail: "공시를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.", nofile: "이 주제의 공시가 없어요.", all: "전체", more: "더 보기",
+      risk: "거래정지·관리종목", capital: "증자·사채·감자", treasury: "자기주식", dividend: "배당", contract: "공급계약", earnings: "실적", structure: "합병·분할·최대주주",
+      w_risk: "거래가 멈추거나 상장 유지가 걸린 일이에요. 사유와 거래 재개 조건을 원문에서 보세요.", w_capital: "주식 수나 빚이 달라지는 일이에요. 새로 나오는 주식 수, 발행 가격, 돈을 쓸 곳을 보세요.", w_treasury: "회사가 자기 주식을 사거나 팔거나 없애는 일이에요. 사는 것인지 파는 것인지, 없애는지를 보세요.", w_dividend: "주주에게 이익을 나누는 일이에요. 한 주당 금액과 기준일을 보세요.", w_contract: "물건이나 일을 맡기로 한 계약이에요. 지난해 매출과 견준 비율과 계약 기간을 보세요. 해지 공시도 섞여 있어요.", w_earnings: "아직 확정되지 않은 실적이에요. 지난해 같은 기간과 견준 변화와 일회성 요인을 보세요.", w_structure: "회사의 모양이나 주인이 바뀌는 일이에요. 비율, 일정, 반대 주주의 권리를 보세요.", KOSPI: "코스피", KOSDAQ: "코스닥" },
+    en: { title: "Daily Stock Report", lead: "Facts to help you judge for yourself, with no advice to buy or sell.", world: "World markets", filings: "Today's filings", mine: "My stocks", korea: "Korean market",
+      worldNote: "Provided by TradingView. Index prices come from products that track the index, so they differ slightly from the official values. EWY is a US-listed ETF of Korean stocks and is delayed.",
+      g: "World markets", sp: "S&P 500", nq: "Nasdaq 100", dj: "Dow Jones", krw: "USD/KRW", ewy: "Korea stock ETF (EWY)",
+      mineLead: "Add a Korean stock to compare its price with the 120-day line and open investor flows, charts and news. Filings from today's list appear here too.", nameL: "Stock name", codeL: "6-character code", addB: "Add",
+      mineNote: "The ratio is the price divided by the 120-day moving average, times 100. Below 100 only means the price is under the line, not that it is time to buy. Your stocks and numbers stay on this device.",
+      none: "No stocks added yet.", price: "Price", ma: "120-day line", quote: "Quote", flow: "Investor flows", chart: "Chart", notice: "News", del: "Remove", fill: "Enter the price and the 120-day line to see the ratio.", disp: "Ratio", above: "{n}% above the 120-day line", below: "{n}% below the 120-day line", same: "At the 120-day line", bad: "Please check the 6-character stock code.",
+      koreaLead: "The Korea Exchange does not allow its prices and flows to be republished, so these links open pages that show them (in Korean).",
+      kospi: "KOSPI index", kosdaq: "KOSDAQ index", rank: "Trading by investor type", surge: "Volume surges", news: "Market news", krx: "Korea Exchange data",
+      disclaimer: "For reference only. You are responsible for your own decisions. Check prices with your broker before trading.", source: "Sources", market: "Crypto and exchange rates",
+      got: "Received", stale: "New data could not be received, so earlier data is shown.", fail: "Could not load the filings. Please try again later.", nofile: "No filings on this topic.", all: "All", more: "Show more",
+      risk: "Trading halts", capital: "Share and bond issues", treasury: "Treasury shares", dividend: "Dividends", contract: "Supply contracts", earnings: "Earnings", structure: "Mergers and ownership",
+      w_risk: "Trading has stopped or the listing is at stake. Check the reason and the conditions for resuming.", w_capital: "The number of shares or the debt changes. Check how many new shares, at what price, and what the money is for.", w_treasury: "The company is buying, selling or cancelling its own shares. Check which one it is.", w_dividend: "Profit is shared with shareholders. Check the amount per share and the record date.", w_contract: "The company agreed to supply goods or services. Check the size against last year's sales and the period. Cancellations are included.", w_earnings: "Preliminary results. Check the change from a year ago and any one-off items.", w_structure: "The company's structure or owner changes. Check the ratio, the schedule and dissenting shareholders' rights.", KOSPI: "KOSPI", KOSDAQ: "KOSDAQ" },
+    ja: { title: "デイリー株式レポート", lead: "売買はすすめず、判断に必要な事実だけをまとめます。", world: "海外の指数・為替", filings: "今日の開示", mine: "マイ銘柄", korea: "韓国市場",
+      worldNote: "TradingViewが提供する画面です。指数は連動する商品の価格なので、公式の値と少し違います。EWYは米国に上場する韓国株ETFで、遅れて表示されます。",
+      g: "海外の指数と為替", sp: "S&P 500", nq: "ナスダック100", dj: "ダウ", krw: "ドル/ウォン", ewy: "韓国株ETF (EWY)",
+      mineLead: "韓国の銘柄を入れると、120日線との乖離を計算し、需給・チャート・ニュースをすぐ開けます。今日の開示がある銘柄は一緒に表示します。", nameL: "銘柄名", codeL: "銘柄コード6桁", addB: "追加",
+      mineNote: "乖離度は現在値を120日移動平均で割って100を掛けた値です。100より低いのは線の下にあるという意味だけで、買い時を示すものではありません。入力した内容はこの端末にだけ保存されます。",
+      none: "まだ銘柄がありません。", price: "現在値", ma: "120日線", quote: "株価", flow: "外国人・機関", chart: "チャート", notice: "ニュース", del: "削除", fill: "現在値と120日線を入れると乖離度が出ます。", disp: "乖離度", above: "120日線より{n}%上", below: "120日線より{n}%下", same: "120日線と同じ", bad: "銘柄コード6桁を確認してください。",
+      koreaLead: "韓国取引所は株価と需給の再掲載を認めていないため、資料が見られる画面(韓国語)へのリンクを置いています。",
+      kospi: "KOSPI指数", kosdaq: "KOSDAQ指数", rank: "投資家別の売買", surge: "出来高急増銘柄", news: "証券ニュース", krx: "韓国取引所の統計",
+      disclaimer: "公開資料をまとめた参考用の画面です。投資の判断と結果はご本人の責任です。取引の前に証券会社の画面で価格を確認してください。", source: "資料", market: "暗号資産・為替はこちら",
+      got: "受信時刻", stale: "新しい資料を受信できず、前回の資料を表示しています。", fail: "開示を読み込めませんでした。しばらくしてから開いてください。", nofile: "この項目の開示はありません。", all: "すべて", more: "もっと見る",
+      risk: "売買停止・管理銘柄", capital: "増資・社債・減資", treasury: "自己株式", dividend: "配当", contract: "供給契約", earnings: "業績", structure: "合併・分割・筆頭株主",
+      w_risk: "売買が止まるか、上場維持に関わることです。理由と再開の条件を確認してください。", w_capital: "株式数や負債が変わることです。新株の数、発行価格、資金の使い道を確認してください。", w_treasury: "会社が自社株を買う、売る、消却することです。どれなのかを確認してください。", w_dividend: "株主に利益を分けることです。1株当たりの金額と基準日を確認してください。", w_contract: "製品や仕事を引き受ける契約です。前年売上に対する比率と期間を確認してください。解約の開示も含まれます。", w_earnings: "確定前の業績です。前年同期との変化と一時的な要因を確認してください。", w_structure: "会社の形や株主が変わることです。比率、日程、反対株主の権利を確認してください。", KOSPI: "KOSPI", KOSDAQ: "KOSDAQ" }
+  };
+  var want = (new URLSearchParams(location.search).get("lang") || navigator.language || "ko").slice(0, 2).toLowerCase();
+  var lang = T[want] ? want : "en", t = T[lang], $ = function (id) { return document.getElementById(id); };
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = t[e.dataset.t]; });
+  if (lang !== "ko") document.title = t.title + " | pomiai";
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+  function link(url, text) { return '<a target="_blank" rel="noopener" href="' + url + '">' + esc(text) + "</a>"; }
+
+  // 해외 지수: TradingView 공식 위젯
+  (function () {
+    var w = document.createElement("div"), s = document.createElement("script");
+    w.className = "tradingview-widget-container";
+    w.innerHTML = '<div class="tradingview-widget-container__widget"></div>';
+    s.src = "https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js";
+    s.async = true;
+    s.textContent = JSON.stringify({ width: "100%", height: 330, colorTheme: "dark", isTransparent: false, showSymbolLogo: true, locale: lang === "ko" ? "kr" : lang,
+      symbolsGroups: [{ name: t.g, symbols: [{ name: "FOREXCOM:SPXUSD", displayName: t.sp }, { name: "FOREXCOM:NSXUSD", displayName: t.nq }, { name: "FOREXCOM:DJI", displayName: t.dj }, { name: "FX_IDC:USDKRW", displayName: t.krw }, { name: "AMEX:EWY", displayName: t.ewy }] }] });
+    w.appendChild(s); $("tv").appendChild(w);
+  })();
+
+  // 국내 시장 바로가기
+  var N = "https://stock.naver.com/";
+  $("k-links").innerHTML = link(N + "domestic/index/KOSPI/price", t.kospi) + link(N + "domestic/index/KOSDAQ/price", t.kosdaq) +
+    link(N + "market/stock/kr/trend/trader", t.rank) + link(N + "market/stock/kr/stocklist/quantHigh", t.surge) + link(N + "news/mainnews", t.news) + link("https://data.krx.co.kr/", t.krx);
+
+  // 공시
+  var data = null, topic = "all", showAll = false;
+  function row(f) {
+    return '<a class="file" target="_blank" rel="noopener" href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=' + f.no + '"><b>' + esc(f.name) + "</b> " + esc(f.title) +
+      "<small>" + esc([f.date.slice(4, 6) + "." + f.date.slice(6) + " " + f.time, t[f.market] || f.market, t[f.topic] || ""].join(" · ")) + "</small></a>";
+  }
+  function files() { return ((data || {}).filings || []).filter(function (f) { return /^\d{14}$/.test(f.no) && /^\d{8}$/.test(f.date); }); }
+  function drawFiles() {
+    var all = files(), s = ((data || {}).sources || {}).filings || {}, at = new Date(s.received_at || "");
+    var old = !s.ok || !(Date.now() - at < 864e5);
+    $("f-at").innerHTML = isNaN(at) ? "" : esc(t.got + " " + at.toLocaleString(lang, { timeZone: "Asia/Seoul", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" }) + " (KST)") + (old ? '<br><span class="warn">' + esc(t.stale) + "</span>" : "");
+    var keys = ["all"].concat(["risk", "capital", "treasury", "dividend", "contract", "earnings", "structure"].filter(function (k) { return all.some(function (f) { return f.topic === k; }); }));
+    if (keys.indexOf(topic) < 0) topic = "all";
+    $("topics").innerHTML = keys.map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === topic) + '">' + esc(t[k]) + "</button>"; }).join("");
+    $("why").hidden = topic === "all"; $("why").textContent = t["w_" + topic] || "";
+    var hit = all.filter(function (f) { return topic === "all" || f.topic === topic; });
+    $("more").hidden = showAll || hit.length <= 8; $("more").textContent = t.more + " (" + (hit.length - 8) + ")";
+    $("f-list").innerHTML = hit.slice(0, showAll ? hit.length : 8).map(row).join("") || '<p class="empty">' + esc(data ? t.nofile : t.fail) + "</p>";
+  }
+  $("topics").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { topic = b.dataset.k; showAll = false; drawFiles(); } });
+  $("more").addEventListener("click", function () { showAll = true; drawFiles(); });
+
+  // 내 종목: 이 기기에만 저장
+  var KEY = "pomiai_stockreport_mine", mine = [];
+  try { mine = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { /* 저장 공간을 못 쓰면 이번 화면에서만 */ }
+  mine = (Array.isArray(mine) ? mine : []).filter(function (m) { return m && /^[0-9][0-9A-Z]{5}$/.test(m.code); });
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch (e) { /* 위와 같음 */ } }
+  function num(s) { var v = parseFloat(String(s || "").replace(/,/g, "")); return v > 0 && isFinite(v) ? v : null; }
+  function result(m) {
+    var p = num(m.price), a = num(m.ma);
+    if (!p || !a) return '<span class="lead">' + esc(t.fill) + "</span>";
+    var d = Math.round(p / a * 1000) / 10, gap = Math.round(Math.abs(d - 100) * 10) / 10;
+    return esc(t.disp) + " <b>" + d.toFixed(1) + '</b> <span class="' + (d > 100 ? "up" : d < 100 ? "down" : "") + '">' + esc((d > 100 ? t.above : d < 100 ? t.below : t.same).replace("{n}", gap)) +
+      '</span><div class="bar"><i style="left:' + Math.max(1, Math.min(99, (d - 50))) + '%"></i></div>';
+  }
+  function drawMine() {
+    $("m-list").innerHTML = mine.map(function (m, i) {
+      var u = N + "domestic/stock/" + m.code, own = files().filter(function (f) { return f.name === m.name; });
+      return '<div class="stock" data-i="' + i + '"><div class="top"><span><b>' + esc(m.name) + "</b> <small>" + m.code + '</small></span><button type="button" data-del aria-label="' + esc(m.name + " " + t.del) + '">' + esc(t.del) + "</button></div>" +
+        '<div class="two"><label>' + esc(t.price) + '<input inputmode="decimal" data-f="price" value="' + esc(m.price) + '"></label><label>' + esc(t.ma) + '<input inputmode="decimal" data-f="ma" value="' + esc(m.ma) + '"></label></div>' +
+        '<div class="res" aria-live="polite">' + result(m) + "</div>" + (own.length ? '<div class="box">' + own.map(row).join("") + "</div>" : "") +
+        '<div class="links">' + link(u + "/price", t.quote) + link(u + "/investmentinfo", t.flow) + link(N + "fchart/domestic/stock/" + m.code, t.chart) + link(u + "/news", t.notice) + "</div></div>";
+    }).join("") || '<p class="empty">' + esc(t.none) + "</p>";
+  }
+  $("in-code").addEventListener("input", function () { this.setCustomValidity(""); });
+  $("in-code").addEventListener("invalid", function () { this.setCustomValidity(t.bad); });
+  $("add").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("in-name").value.trim(), code = $("in-code").value.trim().toUpperCase();
+    if (!name) return;
+    var same = mine.find(function (m) { return m.code === code; });
+    if (same) same.name = name; else mine.unshift({ name: name, code: code, price: "", ma: "" });
+    save(); drawMine(); this.reset();
+  });
+  $("m-list").addEventListener("input", function (e) {
+    var box = e.target.closest(".stock"), m = box && mine[box.dataset.i];
+    if (!m || !e.target.dataset.f) return;
+    m[e.target.dataset.f] = e.target.value; save(); box.querySelector(".res").innerHTML = result(m);
+  });
+  $("m-list").addEventListener("click", function (e) {
+    if (e.target.closest("[data-del]")) { mine.splice(e.target.closest(".stock").dataset.i, 1); save(); drawMine(); }
+  });
+
+  function load() {
+    fetch("data/market/latest.json?t=" + Math.floor(Date.now() / 6e4)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        var same = data && d.generated_at === data.generated_at;
+        data = d; drawFiles(); if (!same && !$("m-list").contains(document.activeElement)) drawMine();
+      }).catch(function () { if (!data) drawFiles(); });
+  }
+  drawMine(); load();
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) load(); });
+})();
+</script>
 </body>
 </html>
