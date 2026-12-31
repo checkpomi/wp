@@ -1,10 +1,14 @@
 name: volumeprofile-collect
 
 # "매물대 보기"(pomiai_volumeprofile.html) 자료 수집. 시각은 UTC (KST = UTC+9).
+# GitHub 예약 실행은 자주 빠진다(2026-12-31 첫날 두 번 모두 안 돎). 그래서 평일에 여러 번 도는 market-collect가 끝날 때도 이어서 돈다.
 # 공공데이터는 다음 영업일 13시 이후에 올라오므로 오후에 세 번 확인하고, 새 거래일이 없으면 아무것도 바꾸지 않는다.
 on:
   schedule:
     - cron: "41 4,7,10 * * 1-5"
+  workflow_run:
+    workflows: ["market-collect"]
+    types: [completed]
   workflow_dispatch: {}
 
 permissions:
@@ -19,16 +23,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
+      - name: Time check  # 이어서 돌 때는 새 자료가 올라오는 13~21시(KST)에만 받는다
+        id: t
+        run: |
+          h=$(TZ=Asia/Seoul date +%-H)
+          if [ "${{ github.event_name }}" = "workflow_run" ] && { [ "$h" -lt 13 ] || [ "$h" -gt 21 ]; }; then echo "go=no" >> "$GITHUB_OUTPUT"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
+        if: steps.t.outputs.go == 'yes'
       - uses: actions/setup-python@v5
+        if: steps.t.outputs.go == 'yes'
         with:
           python-version: "3.12"
       - name: Collect
+        if: steps.t.outputs.go == 'yes'
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
         run: python scripts/volumeprofile_collect.py
       - name: Commit data
-        if: ${{ !cancelled() }}  # 일부만 받았어도 저장해 다음에 이어받는다
+        if: ${{ !cancelled() && steps.t.outputs.go == 'yes' }}  # 일부만 받았어도 저장해 다음에 이어받는다
         run: |
           [ -d data/volumeprofile ] || exit 0
           git config user.name "pomiai-market-bot"
