@@ -50,6 +50,9 @@
 
             // 3. 페이지 이동 처리
             if (targetHtml) {
+                // 2026.12.31: 외국어 글에서 넘긴 언어(&lang=en, zh_CN 등)를 도구에도 넘김
+                const lang = urlParams.get('lang') || '';
+                if (/^[a-z]{2}(_[A-Z]{2})?$/.test(lang)) targetHtml += '?lang=' + lang;
                 infoDisplay.innerText = `${toolId}번 도구로 이동합니다.`;
                 
                 // window.open(url, "_self") 또는 location.href 사용
