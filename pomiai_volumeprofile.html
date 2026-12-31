@@ -4,6 +4,7 @@
 <!--
 VERSION LOG
 현재 버전: 2026.12.31 | 최종 수정: 2026.12.31
+- 2026.12.31 이동평균선을 고를 수 있게 함(20·44·60·120·200·240일, 직접 넣기 2~500일). 이격도 기준 선도 고를 수 있음.
 - 2026.12.31 첫 판. 금융위원회 주식시세정보(공공누리 제1유형)로 시가총액 상위 350종목의 매물대·이격도를 보여 줌.
   자료: data/volumeprofile/ (scripts/volumeprofile_collect.py). 내 시세 파일도 넣을 수 있음.
 캐시 갱신: 주소 뒤에 ?v=2026.12.31 처럼 날짜를 붙이면 새 화면을 받는다.
@@ -11,7 +12,7 @@ VERSION LOG
 -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>매물대 보기 | pomiai</title>
-<meta name="description" content="코스피·코스닥 시가총액 상위 350종목의 가격대별 거래량(매물대)과 이동평균선, 120일선 이격도를 보여 주는 무료 도구. 공공데이터로 매 영업일 갱신합니다.">
+<meta name="description" content="코스피·코스닥 시가총액 상위 350종목의 가격대별 거래량(매물대)과 이동평균선, 이격도를 보여 주는 무료 도구. 공공데이터로 매 영업일 갱신합니다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0c0b09;--panel:#171510;--line:#3a3426;--ink:#f3ecdc;--sub:#bdb29a;--gold:#d9b45b;--above:#7f9cc4;--up:#e8706a;--down:#5b9be6}
@@ -33,12 +34,13 @@ section{margin-top:28px}
 #msg{margin:12px 0 0;white-space:pre-line}#msg.bad{color:#f2a19b}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .seg button[aria-pressed=true]{background:var(--ink);color:#17120a;border-color:var(--ink)}
-#name{font-size:26px;margin:0;flex:1 1 180px}#name small{font-size:15px;color:var(--sub);font-weight:400;margin-left:8px}#app{display:grid;grid-template-columns:320px minmax(0,1fr);gap:28px;align-items:start}#app>section{margin-top:10px}#q{width:100%}.two{margin:8px 0;flex-wrap:nowrap}.two select{flex:1 1 0;width:50%}#list{list-style:none;padding:0;margin:0;height:900px;overflow-y:auto;border-top:1px solid var(--line)}#list li{margin:0;border-bottom:1px solid var(--line)}#list button{width:100%;min-height:58px;border:0;border-radius:0;background:none;text-align:left;display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:7px 8px;line-height:1.4}#list button[aria-current=true]{background:var(--panel);box-shadow:inset 3px 0 0 var(--gold)}#list b{font-weight:600}#list span{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}#list span:nth-child(even),#list em{text-align:right}#list em{font-style:normal;font-variant-numeric:tabular-nums}#star[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#name{font-size:26px;margin:0;flex:1 1 180px}#name small{font-size:15px;color:var(--sub);font-weight:400;margin-left:8px}#app{display:grid;grid-template-columns:320px minmax(0,1fr);gap:28px;align-items:start}#app>section{margin-top:10px}#q{width:100%}.two{margin:8px 0;flex-wrap:nowrap}.two select{flex:1 1 0;width:50%}#list{list-style:none;padding:0;margin:0;height:900px;overflow-y:auto;border-top:1px solid var(--line)}#list li{margin:0;border-bottom:1px solid var(--line)}#list button{width:100%;min-height:58px;border:0;border-radius:0;background:none;text-align:left;display:grid;grid-template-columns:auto 1fr auto;gap:0 10px;padding:7px 8px;line-height:1.4}#list b{grid-column:1/3}#list span:nth-child(4){grid-column:2/4}#list button[aria-current=true]{background:var(--panel);box-shadow:inset 3px 0 0 var(--gold)}#list b{font-weight:600}#list span{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}#list span:nth-child(even),#list em{text-align:right}#list em{font-style:normal;font-variant-numeric:tabular-nums}#star[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
 #say{font-size:19px;line-height:1.55;margin:14px 0}#say b{color:var(--gold)}
 #warn{color:#f2c46d;font-size:15px}
 .bar{justify-content:space-between;margin-bottom:10px}.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{padding:0 11px;font-size:15px}
 .legend{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:14px;color:var(--sub);min-height:24px;font-variant-numeric:tabular-nums}
 .legend b{color:var(--ink);font-weight:600}.legend i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:5px}.legend i.sq{height:11px;width:11px}
+#maBar{margin:0 0 8px}#maBar .seg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}#maBar .seg button[aria-pressed=false] i{opacity:.35}#maBar form{display:flex;gap:6px;align-items:center}#maN{width:84px}#maMsg{flex-basis:100%;margin:0;color:#f2c46d;font-size:15px}
 #price{height:440px;position:relative;margin-top:8px}#low{height:170px;margin-top:6px}
 #vp{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
 #vp i{position:absolute;left:0;border-radius:0 3px 3px 0;opacity:.34}#vp i.max{opacity:.72}
@@ -66,9 +68,10 @@ footer{padding-top:28px;padding-bottom:50px;font-size:14px;color:var(--sub)}
  <div class="row"><h2 id="name"></h2><button id="star" type="button"></button></div>
  <p id="say"></p><p id="warn" hidden></p>
  <div class="row bar"><div class="seg" id="ranges"></div><label class="sub"><span data-t="bins"></span> <select id="bins"><option>10</option><option selected>20</option><option>30</option></select></label></div>
+ <div class="row" id="maBar"><div class="seg" id="mas" role="group"></div><form id="maF" novalidate><input id="maN" type="number" inputmode="numeric" min="2" max="500"><button data-t="maAdd"></button></form><p id="maMsg" role="status" hidden></p></div>
  <div class="legend" id="lg1"></div>
  <div id="price"><div id="vp" aria-hidden="true"></div></div>
- <div class="row bar" style="margin:16px 0 4px"><div class="seg" id="lowSeg"></div></div>
+ <div class="row bar" style="margin:16px 0 4px"><div class="seg" id="lowSeg"></div><label class="sub" id="dnL"><span data-t="dnT"></span> <select id="dn"></select></label></div>
  <div class="legend" id="lg2"></div><div id="low"></div>
  <dl id="facts"></dl>
 </section>
@@ -86,40 +89,40 @@ footer{padding-top:28px;padding-bottom:50px;font-size:14px;color:var(--sub)}
 </script>
 <script>{
 const T={
-ko:{title:"매물대 보기 | pomiai",h1:"매물대 보기",intro:"코스피·코스닥 시가총액 상위 350종목이 어느 가격에서 많이 거래됐는지 막대로 보여 줍니다.",asof:(d,x)=>`${d} 종가 기준. 공공데이터가 하루 늦게 올라와 다음 영업일 오후에 바뀝니다.`,wait:"자료를 불러오는 중입니다.",fail:"자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.",demo:"검토용 화면입니다. 종목과 가격은 모두 가상입니다.",q:"종목 이름이나 코드",mkL:"시장",mk:["전체","코스피","코스닥","★ 내 관심"],sortL:"정렬",sort:["시가총액 큰 순","위 물량 적은 순","위 물량 많은 순","이격도 낮은 순","이격도 높은 순"],none:"맞는 종목이 없습니다.",ovS:"위 물량",dpS:"이격도",star:["☆ 관심 담기","★ 관심 종목"],rank:(m,n)=>`${m} ${n}위`,gp:"목록에 없는 종목은 일별 시세 CSV를 넣어 볼 수 있습니다. 파일은 이 브라우저 안에서만 읽고 어디로도 보내지 않습니다.",src:"자료:",srcn:"금융위원회 주식시세정보 (공공데이터포털, 공공누리 제1유형)를 가공",
+ko:{title:"매물대 보기 | pomiai",h1:"매물대 보기",intro:"코스피·코스닥 시가총액 상위 350종목이 어느 가격에서 많이 거래됐는지 막대로 보여 줍니다.",asof:(d,x)=>`${d} 종가 기준. 공공데이터가 하루 늦게 올라와 다음 영업일 오후에 바뀝니다.`,wait:"자료를 불러오는 중입니다.",fail:"자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.",demo:"검토용 화면입니다. 종목과 가격은 모두 가상입니다.",q:"종목 이름이나 코드",mkL:"시장",mk:["전체","코스피","코스닥","★ 내 관심"],sortL:"정렬",sort:["시가총액 큰 순","위 물량 적은 순","위 물량 많은 순","이격도 낮은 순","이격도 높은 순"],maT:"이동평균선",maAdd:"선 추가",maP:"날수",maE:"2에서 500 사이의 날수를 넣어 주세요.",maM:"선은 한 번에 6개까지 볼 수 있습니다. 하나를 끄고 다시 눌러 주세요.",dnT:"이격도 기준",none:"맞는 종목이 없습니다.",ovS:"위 물량",dpS:n=>n+"일 이격도",star:["☆ 관심 담기","★ 관심 종목"],rank:(m,n)=>`${m} ${n}위`,gp:"목록에 없는 종목은 일별 시세 CSV를 넣어 볼 수 있습니다. 파일은 이 브라우저 안에서만 읽고 어디로도 보내지 않습니다.",src:"자료:",srcn:"금융위원회 주식시세정보 (공공데이터포털, 공공누리 제1유형)를 가공",
 drop:"일별 시세 파일(CSV)을 여기에 끌어 놓거나 고르세요. 여러 개도 됩니다.",pick:"파일 고르기",paste:"표 붙여넣기",pasteGo:"그리기",ph:"엑셀이나 증권사 프로그램에서 제목 줄까지 함께 복사해 붙여넣으세요.\n날짜\t시가\t고가\t저가\t종가\t거래량",
 mine:"내 종목",bins:"가격 구간 수",
 rg:["3개월","6개월","1년","3년","전체"],close:"종가",o:"시가",h:"고가",l:"저가",ma:n=>n+"일선",under:"마지막 종가 아래 물량",over:"마지막 종가 위 물량",
-disp:"120일선 이격도",rsi:"RSI 14일",dispL:"100이면 120일선과 같은 가격",rsiL:"30과 70은 흔히 쓰는 기준선",few:"자료가 짧아 계산할 수 없습니다",
+disp:n=>n+"일선 이격도",rsi:"RSI 14일",dispL:n=>`100이면 ${n}일선과 같은 가격`,rsiL:"30과 70은 흔히 쓰는 기준선",few:"자료가 짧아 계산할 수 없습니다",
 say:(p,a,b)=>`화면에 보이는 기간에 거래된 물량의 <b>${p}%</b>가 마지막 종가보다 비싸게 거래됐습니다. 가장 많이 거래된 가격대는 <b>${a} ~ ${b}</b>입니다.`,
-f:{last:"마지막 종가",max:"가장 두꺼운 매물대",avg:"평균 거래 가격",above:"마지막 종가 위 물량",dp:"120일선 이격도"},maxs:p=>`이 기간 거래량의 ${p}%`,avgs:p=>`종가는 이보다 ${p}`,ab:"최근 240거래일",dps:p=>`120일선보다 ${p}`,period:"화면에 보이는 기간",
+f:{last:"마지막 종가",max:"가장 두꺼운 매물대",avg:"평균 거래 가격",above:"마지막 종가 위 물량"},maxs:p=>`이 기간 거래량의 ${p}%`,avgs:p=>`종가는 이보다 ${p}`,ab:"최근 240거래일",dps:(n,p)=>`${n}일선보다 ${p}`,period:"화면에 보이는 기간",
 split:d=>`${d}에 하루 만에 가격이 크게 바뀌었습니다. 액면분할 등을 반영하지 않은 자료라면 매물대가 틀어집니다. 수정주가로 받은 파일인지 확인하세요.`,
 gh:"다른 종목 보기",
-rh:"화면 읽는 법",read:["왼쪽 막대가 길수록 그 가격대에서 거래가 많았습니다. 기간을 바꾸면 막대도 다시 계산합니다.","파란 막대는 마지막 종가보다 위, 금색 막대는 아래에 있는 물량입니다.","하루 거래량을 그날 저가와 고가 사이에 고르게 나눈 근삿값입니다. 실제 보유자의 매수 가격은 아닙니다.","매물대가 두껍다고 가격이 꼭 멈추거나 되돌아가는 것은 아닙니다.","액면분할이나 증자가 있으면 거래소 기준가로 이전 가격을 맞춰 계산합니다."],
+rh:"화면 읽는 법",read:["왼쪽 막대가 길수록 그 가격대에서 거래가 많았습니다. 기간을 바꾸면 막대도 다시 계산합니다.","파란 막대는 마지막 종가보다 위, 금색 막대는 아래에 있는 물량입니다.","하루 거래량을 그날 저가와 고가 사이에 고르게 나눈 근삿값입니다. 실제 보유자의 매수 가격은 아닙니다.","이동평균선은 고른 날수만큼의 종가 평균이고, 이격도는 종가가 그 선에서 얼마나 떨어졌는지를 나타냅니다. 직접 넣은 날수를 기준으로 고르면 왼쪽 목록은 120일 기준으로 보여 줍니다.","매물대가 두껍다고 가격이 꼭 멈추거나 되돌아가는 것은 아닙니다.","액면분할이나 증자가 있으면 거래소 기준가로 이전 가격을 맞춰 계산합니다."],
 f1:"이 도구는 공개된 시세를 계산해 보여 줄 뿐이며, 특정 종목의 매수나 매도를 권하지 않습니다. 투자 판단과 결과의 책임은 본인에게 있습니다.",
 ok:n=>`${n}거래일을 읽었습니다.`,e:{xlsx:"엑셀 파일은 바로 읽지 못합니다. CSV로 저장하거나 표를 복사해 붙여넣으세요.",head:"제목 줄에서 날짜, 고가, 저가, 종가, 거래량을 찾지 못했습니다.",rows:"읽을 수 있는 거래일이 20일보다 적습니다.",vol:"거래량이 모두 0이라 매물대를 그릴 수 없습니다.",big:"파일이 너무 큽니다. 20MB보다 작은 파일을 넣어 주세요."},skip:n=>` 읽지 못한 줄 ${n}개는 뺐습니다.`},
-en:{title:"Volume by Price | pomiai",h1:"Volume by Price",intro:"Shows at which prices the 350 largest KOSPI and KOSDAQ stocks changed hands most.",asof:d=>`As of the ${d} close. The public data arrives a day late, so this updates the next business afternoon.`,wait:"Loading data.",fail:"Could not load the data. Please refresh in a moment.",demo:"Review copy. All stocks and prices are made up.",q:"Stock name (Korean) or code",mkL:"Market",mk:["All","KOSPI","KOSDAQ","★ Saved"],sortL:"Sort",sort:["Largest market cap","Least volume above","Most volume above","Lowest 120-day gap","Highest 120-day gap"],none:"No matching stocks.",ovS:"Above",dpS:"Gap",star:["☆ Save","★ Saved"],rank:(m,n)=>`${m} no. ${n}`,gp:"For a stock not in the list, load a daily price CSV. The file is read only inside this browser and is never sent anywhere.",src:"Data: processed from",srcn:"Financial Services Commission stock prices (Korea Public Data Portal, KOGL Type 1)",
+en:{title:"Volume by Price | pomiai",h1:"Volume by Price",intro:"Shows at which prices the 350 largest KOSPI and KOSDAQ stocks changed hands most.",asof:d=>`As of the ${d} close. The public data arrives a day late, so this updates the next business afternoon.`,wait:"Loading data.",fail:"Could not load the data. Please refresh in a moment.",demo:"Review copy. All stocks and prices are made up.",q:"Stock name (Korean) or code",mkL:"Market",mk:["All","KOSPI","KOSDAQ","★ Saved"],sortL:"Sort",sort:["Largest market cap","Least volume above","Most volume above","Lowest gap to average","Highest gap to average"],maT:"Moving averages",maAdd:"Add line",maP:"Days",maE:"Enter a number of days from 2 to 500.",maM:"Up to 6 lines can be shown at once. Turn one off and try again.",dnT:"Gap measured from",none:"No matching stocks.",ovS:"Above",dpS:n=>n+"-day gap",star:["☆ Save","★ Saved"],rank:(m,n)=>`${m} no. ${n}`,gp:"For a stock not in the list, load a daily price CSV. The file is read only inside this browser and is never sent anywhere.",src:"Data: processed from",srcn:"Financial Services Commission stock prices (Korea Public Data Portal, KOGL Type 1)",
 drop:"Drop a daily price file (CSV) here or choose one. Several files are fine.",pick:"Choose files",paste:"Paste a table",pasteGo:"Draw",ph:"Copy the table with its header row from a spreadsheet or your broker's program and paste it here.\nDate\tOpen\tHigh\tLow\tClose\tVolume",
 mine:"My stock",bins:"Price bands",
 rg:["3M","6M","1Y","3Y","All"],close:"Close",o:"Open",h:"High",l:"Low",ma:n=>n+"-day",under:"Volume below last close",over:"Volume above last close",
-disp:"Gap to 120-day average",rsi:"RSI (14)",dispL:"100 means equal to the 120-day average",rsiL:"30 and 70 are commonly used lines",few:"Not enough data to calculate",
+disp:n=>`Gap to ${n}-day average`,rsi:"RSI (14)",dispL:n=>`100 means equal to the ${n}-day average`,rsiL:"30 and 70 are commonly used lines",few:"Not enough data to calculate",
 say:(p,a,b)=>`In the period on screen, <b>${p}%</b> of the volume traded above the last close. The busiest price band is <b>${a} – ${b}</b>.`,
-f:{last:"Last close",max:"Busiest price band",avg:"Average traded price",above:"Volume above last close",dp:"Gap to 120-day average"},maxs:p=>`${p}% of volume in this period`,avgs:p=>`the close is ${p} from this`,ab:"last 240 trading days",dps:p=>`${p} from the 120-day average`,period:"period on screen",
+f:{last:"Last close",max:"Busiest price band",avg:"Average traded price",above:"Volume above last close"},maxs:p=>`${p}% of volume in this period`,avgs:p=>`the close is ${p} from this`,ab:"last 240 trading days",dps:(n,p)=>`${p} from the ${n}-day average`,period:"period on screen",
 split:d=>`The price jumped sharply on ${d}. If the file is not adjusted for stock splits, the bands will be wrong. Check that it uses adjusted prices.`,
 gh:"Other stocks",
-rh:"How to read it",read:["A longer bar on the left means more trading at that price. Changing the period recalculates the bars.","Blue bars sit above the last close and gold bars below it.","Each day's volume is spread evenly between that day's low and high. It is an estimate, not what holders actually paid.","A thick band does not mean the price must stop or turn there.","After a split or rights issue, earlier prices are adjusted with the exchange's base price."],
+rh:"How to read it",read:["A longer bar on the left means more trading at that price. Changing the period recalculates the bars.","Blue bars sit above the last close and gold bars below it.","Each day's volume is spread evenly between that day's low and high. It is an estimate, not what holders actually paid.","A moving average is the mean close over the chosen number of days, and the gap shows how far the close is from it. If you measure from a number you typed in, the stock list still uses 120 days.","A thick band does not mean the price must stop or turn there.","After a split or rights issue, earlier prices are adjusted with the exchange's base price."],
 f1:"This tool only calculates from published prices and does not recommend buying or selling any security. Investment decisions and their results are your own responsibility.",
 ok:n=>`Read ${n} trading days.`,e:{xlsx:"Excel files can't be read directly. Save as CSV, or copy the table and paste it.",head:"Could not find date, high, low, close and volume in the header row.",rows:"Fewer than 20 readable trading days.",vol:"Volume is zero throughout, so there is nothing to draw.",big:"The file is too large. Use one under 20 MB."},skip:n=>` Skipped ${n} unreadable rows.`},
-ja:{title:"価格帯別出来高 | pomiai",h1:"価格帯別出来高",intro:"KOSPI・KOSDAQの時価総額上位350銘柄が、どの価格で多く売買されたかを棒で示します。",asof:d=>`${d}の終値基準。公共データは1日遅れて届くため、翌営業日の午後に更新します。`,wait:"データを読み込んでいます。",fail:"データを読み込めませんでした。しばらくしてから再読み込みしてください。",demo:"確認用の画面です。銘柄と価格はすべて架空です。",q:"銘柄名(韓国語)かコード",mkL:"市場",mk:["すべて","KOSPI","KOSDAQ","★ お気に入り"],sortL:"並べ替え",sort:["時価総額が大きい順","上の出来高が少ない順","上の出来高が多い順","かい離が低い順","かい離が高い順"],none:"該当する銘柄がありません。",ovS:"上の出来高",dpS:"かい離",star:["☆ お気に入り","★ お気に入り"],rank:(m,n)=>`${m} ${n}位`,gp:"一覧にない銘柄は日足のCSVを入れて見られます。ファイルはこのブラウザの中だけで読み込み、どこにも送信しません。",src:"データ:",srcn:"韓国金融委員会 株式相場情報 (公共データポータル、公共ヌリ第1類型) を加工",
+ja:{title:"価格帯別出来高 | pomiai",h1:"価格帯別出来高",intro:"KOSPI・KOSDAQの時価総額上位350銘柄が、どの価格で多く売買されたかを棒で示します。",asof:d=>`${d}の終値基準。公共データは1日遅れて届くため、翌営業日の午後に更新します。`,wait:"データを読み込んでいます。",fail:"データを読み込めませんでした。しばらくしてから再読み込みしてください。",demo:"確認用の画面です。銘柄と価格はすべて架空です。",q:"銘柄名(韓国語)かコード",mkL:"市場",mk:["すべて","KOSPI","KOSDAQ","★ お気に入り"],sortL:"並べ替え",sort:["時価総額が大きい順","上の出来高が少ない順","上の出来高が多い順","かい離が低い順","かい離が高い順"],maT:"移動平均線",maAdd:"線を追加",maP:"日数",maE:"2から500までの日数を入れてください。",maM:"線は一度に6本まで表示できます。1本消してからもう一度押してください。",dnT:"かい離の基準",none:"該当する銘柄がありません。",ovS:"上の出来高",dpS:n=>n+"日かい離",star:["☆ お気に入り","★ お気に入り"],rank:(m,n)=>`${m} ${n}位`,gp:"一覧にない銘柄は日足のCSVを入れて見られます。ファイルはこのブラウザの中だけで読み込み、どこにも送信しません。",src:"データ:",srcn:"韓国金融委員会 株式相場情報 (公共データポータル、公共ヌリ第1類型) を加工",
 drop:"日足データ(CSV)をここにドロップするか、選んでください。複数でもかまいません。",pick:"ファイルを選ぶ",paste:"表を貼り付け",pasteGo:"表示する",ph:"表計算ソフトや証券会社のソフトから、見出し行も含めてコピーし貼り付けてください。\n日付\t始値\t高値\t安値\t終値\t出来高",
 mine:"自分の銘柄",bins:"価格帯の数",
 rg:["3か月","6か月","1年","3年","全期間"],close:"終値",o:"始値",h:"高値",l:"安値",ma:n=>n+"日線",under:"直近の終値より下の出来高",over:"直近の終値より上の出来高",
-disp:"120日線かい離",rsi:"RSI 14日",dispL:"100で120日線と同じ価格",rsiL:"30と70はよく使われる目安",few:"データが短く計算できません",
+disp:n=>n+"日線かい離",rsi:"RSI 14日",dispL:n=>`100で${n}日線と同じ価格`,rsiL:"30と70はよく使われる目安",few:"データが短く計算できません",
 say:(p,a,b)=>`表示中の期間の出来高のうち<b>${p}%</b>は、直近の終値より高い価格で売買されました。最も多い価格帯は<b>${a} ~ ${b}</b>です。`,
-f:{last:"直近の終値",max:"最も厚い価格帯",avg:"平均売買価格",above:"直近の終値より上の出来高",dp:"120日線かい離"},maxs:p=>`この期間の出来高の${p}%`,avgs:p=>`終値はこれより${p}`,ab:"直近240営業日",dps:p=>`120日線より${p}`,period:"表示中の期間",
+f:{last:"直近の終値",max:"最も厚い価格帯",avg:"平均売買価格",above:"直近の終値より上の出来高"},maxs:p=>`この期間の出来高の${p}%`,avgs:p=>`終値はこれより${p}`,ab:"直近240営業日",dps:(n,p)=>`${n}日線より${p}`,period:"表示中の期間",
 split:d=>`${d}に価格が1日で大きく変わりました。株式分割などを反映していないデータだと価格帯がずれます。調整後株価かどうか確認してください。`,
 gh:"ほかの銘柄を見る",
-rh:"画面の見方",read:["左の棒が長いほど、その価格で多く売買されました。期間を変えると棒も計算し直します。","青い棒は直近の終値より上、金色の棒は下の出来高です。","1日の出来高をその日の安値と高値の間に均等に分けた概算です。実際の保有者の買値ではありません。","価格帯が厚くても、株価が必ず止まったり反転したりするわけではありません。","株式分割や増資があれば、取引所の基準値で過去の価格を調整して計算します。"],
+rh:"画面の見方",read:["左の棒が長いほど、その価格で多く売買されました。期間を変えると棒も計算し直します。","青い棒は直近の終値より上、金色の棒は下の出来高です。","1日の出来高をその日の安値と高値の間に均等に分けた概算です。実際の保有者の買値ではありません。","移動平均線は選んだ日数の終値の平均で、かい離は終値がその線からどれだけ離れているかを表します。自分で入れた日数を基準にした場合、銘柄一覧は120日基準のままです。","価格帯が厚くても、株価が必ず止まったり反転したりするわけではありません。","株式分割や増資があれば、取引所の基準値で過去の価格を調整して計算します。"],
 f1:"このツールは公開された株価を計算して表示するだけで、特定銘柄の売買を勧めるものではありません。投資の判断と結果の責任はご本人にあります。",
 ok:n=>`${n}営業日を読み込みました。`,e:{xlsx:"Excelファイルは直接読めません。CSVで保存するか、表をコピーして貼り付けてください。",head:"見出し行に日付、高値、安値、終値、出来高が見つかりません。",rows:"読み込めた営業日が20日未満です。",vol:"出来高がすべて0のため表示できません。",big:"ファイルが大きすぎます。20MB未満にしてください。"},skip:n=>` 読めない${n}行は除きました。`}};
 const $=i=>document.getElementById(i),LW=LightweightCharts;
@@ -168,9 +171,10 @@ function profile(r,N){let lo=1/0,hi=-1/0,total=0;for(const x of r){lo=Math.min(l
  return{lo,step,bins,total}}
 function above(r,p){let a=0,s=0;for(const[,,h,l,,v]of r){if(!v)continue;s+=v;if(l>=p&&h>p)a+=v;else if(h>p)a+=v*(h-p)/(h-l);else if(h===l&&l===p)a+=v/2}return s?100*a/s:null}
 function avg(r){let a=0,s=0;for(const[,,h,l,c,v]of r){a+=(h+l+c)/3*v;s+=v}return s?a/s:null}
-function stock(name,rows,info){const c=rows.map(x=>x[4]),m={};for(const w of[20,60,120,240])m[w]=sma(c,w);
+function stock(name,rows,info){const c=rows.map(x=>x[4]);
  let jump=null;for(let i=1;i<c.length;i++){const q=c[i]/c[i-1];if(q<.6||q>1.7)jump=rows[i][0]}
- return{name,rows,info,m,dp:m[120].map((x,i)=>x&&c[i]/x*100),rsi:rsi(c),jump,dec:!info&&rows.some(x=>x[4]%1)?2:0,ix:new Map(rows.map((x,i)=>[x[0],i]))}}
+ return{name,rows,info,c,m:{},rsi:rsi(c),jump,dec:!info&&rows.some(x=>x[4]%1)?2:0,ix:new Map(rows.map((x,i)=>[x[0],i]))}}
+const ma=w=>S.m[w]||(S.m[w]=sma(S.c,w)),gap=()=>ma(dn).map((x,i)=>x&&S.c[i]/x*100),lowV=()=>low==="disp"?gap():S.rsi;
 const iso=d=>d.slice(0,4)+"-"+d.slice(4,6)+"-"+d.slice(6);
 // 저장된 원시세 + 조정비율 -> 수정주가 (scripts/volumeprofile_collect.py adjusted()와 같음)
 function stored(text){const r=text.trim().split("\n").map(x=>x.split(","));let k=1;for(let i=r.length-1;i>=0;i--){const x=r[i],g=+x[6]||1;r[i]=[iso(x[0]),x[1]*k,x[2]*k,x[3]*k,x[4]*k,x[5]/k];k*=g}return r}
@@ -183,8 +187,23 @@ const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim
 const base={autoSize:true,layout:{background:{color:"transparent"},textColor:css("--sub"),fontSize:13,fontFamily:'"Noto Serif KR",serif'},grid:{vertLines:{color:"#211e16"},horzLines:{color:"#211e16"}},rightPriceScale:{borderColor:css("--line"),minimumWidth:78},timeScale:{borderColor:css("--line"),rightOffset:2},crosshair:{mode:0},handleScroll:{vertTouchDrag:false}};
 const A=LW.createChart($("price"),base),B=LW.createChart($("low"),{...base,layout:{...base.layout,attributionLogo:false}});
 const candle=A.addCandlestickSeries({upColor:css("--up"),downColor:css("--down"),borderVisible:false,wickUpColor:css("--up"),wickDownColor:css("--down"),priceLineColor:css("--ink")});
-const MC={20:"#f0d48a",60:"#7ec8a0",120:"#c39be0",240:"#a79f8d"},ML={};
-for(const w in MC)ML[w]=A.addLineSeries({color:MC[w],lineWidth:w==="120"?3:2,lineStyle:w==="240"?2:0,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
+// 이동평균선: 정해진 여섯 개와 직접 넣은 날수. 고른 것은 이 브라우저에만 저장한다
+const PC={20:"#f0d48a",44:"#f29ac0",60:"#7ec8a0",120:"#c39be0",200:"#5fd0e6",240:"#a79f8d"},XC=["#ff9a5c","#c9e265","#a9b4ff","#e6e6e6","#d98cff","#8fe0c0"],ML={},okN=n=>Number.isInteger(n)&&n>=2&&n<=500;
+let on=[20,60,120,240],dn=120;try{const v=JSON.parse(localStorage.getItem("pomiai_vp_ma"));if(v&&Array.isArray(v.on)){on=[...new Set(v.on.filter(okN))].slice(0,6);if(PC[v.dn]||on.includes(v.dn))dn=v.dn}}catch{}
+const num9=(a,b)=>a-b,xs={},col=n=>PC[n]||(xs[n]??=XC.find(c=>!Object.entries(xs).some(([k,v])=>v===c&&on.includes(+k)))||XC[0]);
+const allN=()=>[...new Set([...Object.keys(PC).map(Number),...on])].sort(num9);
+function drawMA(){on.sort(num9);for(const w in ML)if(!on.includes(+w)){A.removeSeries(ML[w]);delete ML[w]}
+ for(const w of on){const o={color:col(w),lineWidth:w===dn?3:2,lineStyle:w===240?2:0,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,priceFormat:{type:"price",precision:S.dec,minMove:S.dec?.01:1}};
+  if(!ML[w])ML[w]=A.addLineSeries(o);else ML[w].applyOptions(o);ML[w].setData(pts(ma(w)))}}
+function maBar(){$("mas").setAttribute("aria-label",t.maT);$("maN").placeholder=t.maP;$("maN").setAttribute("aria-label",`${t.maT} ${t.maP} (2~500)`);
+ $("mas").replaceChildren(...allN().map(n=>{const b=btn("",on.includes(n),()=>flip(n)),i=document.createElement("i");i.style.background=PC[n]||col(n);b.append(i,t.ma(n)+(PC[n]?"":" ×"));b.dataset.n=n;return b}));
+ $("dn").replaceChildren(...allN().map(n=>new Option(t.ma(n),n)));$("dn").value=dn}
+function saveMA(){try{localStorage.setItem("pomiai_vp_ma",JSON.stringify({on,dn}))}catch{}}
+function refresh(){saveMA();maBar();if(S){drawMA();drawLow();legend(S.rows.length-1);drawVP()}draw()}
+function maSay(m){$("maMsg").hidden=!m;$("maMsg").textContent=m||""}
+function flip(n){if(on.includes(n)){on=on.filter(x=>x!==n);delete xs[n];if(n===dn&&!PC[n])dn=120}else{if(on.length>=6)return maSay(t.maM);on.push(n)}maSay();refresh();document.querySelector(`#mas [data-n="${n}"]`)?.focus()}
+$("maF").onsubmit=e=>{e.preventDefault();const n=Number($("maN").value);if(!$("maN").value||!okN(n))return maSay(t.maE);if(!on.includes(n)){if(on.length>=6)return maSay(t.maM);on.push(n)}$("maN").value="";maSay();refresh()};
+$("dn").onchange=e=>{dn=+e.target.value;low="disp";refresh()};
 const LS=B.addLineSeries({color:css("--gold"),lineWidth:2,priceLineVisible:false,priceFormat:{type:"price",precision:1,minMove:.1}});let guides=[];
 let busy=false;const link=(a,b)=>a.timeScale().subscribeVisibleLogicalRangeChange(r=>{if(busy||!r)return;busy=true;b.timeScale().setVisibleLogicalRange(r);busy=false;queue()});link(A,B);link(B,A);
 const queue=()=>{clearTimeout(timer);timer=setTimeout(()=>requestAnimationFrame(drawVP),50)};
@@ -196,27 +215,28 @@ function drawVP(){const box=$("vp");box.textContent="";const r=visible(),P=r&&pr
   const h=Math.max(1,y0-y1-2),w=Math.max(1,W*v/mx),mid=P.lo+(k+.5)*P.step,i=document.createElement("i");if(k===mk)i.className="max";
   i.style.cssText=`top:${y1+1}px;height:${h}px;width:${w}px;background:var(--${mid>last?"above":"gold"})`;box.append(i);
   if(k===mk||h>=15&&v/P.total>=.02){const s=document.createElement("span");s.style.cssText=`top:${(y0+y1)/2}px;left:${w+5}px`;s.textContent=(100*v/P.total).toFixed(1)+"%";box.append(s)}});
- const ov=above(r,last),a240=S.rows.slice(-240),av=avg(r),dp=S.dp.at(-1);
+ const ov=above(r,last),a240=S.rows.slice(-240),av=avg(r),dp=gap().at(-1);
  $("say").innerHTML=t.say(ov.toFixed(0),band(lo),band(lo+P.step));
- const F=[[t.f.last,f(last),S.rows.at(-1)[0]],[t.f.max,band(lo)+" ~ "+band(lo+P.step),t.maxs((100*mx/P.total).toFixed(1))],[t.f.avg,f(av),t.avgs(pc((last/av-1)*100))+" · "+t.period],[t.f.above,above(a240,last).toFixed(1)+"%",t.ab],[t.f.dp,dp?dp.toFixed(1):"–",dp?t.dps(pc(dp-100)):t.few]];
+ const F=[[t.f.last,f(last),S.rows.at(-1)[0]],[t.f.max,band(lo)+" ~ "+band(lo+P.step),t.maxs((100*mx/P.total).toFixed(1))],[t.f.avg,f(av),t.avgs(pc((last/av-1)*100))+" · "+t.period],[t.f.above,above(a240,last).toFixed(1)+"%",t.ab],[t.disp(dn),dp?dp.toFixed(1):"–",dp?t.dps(dn,pc(dp-100)):t.few]];
  $("facts").replaceChildren(...F.map(([a,b,c])=>{const d=document.createElement("div");for(const[g,x]of[["dt",a],["dd",b]]){const e=document.createElement(g);e.textContent=x;d.append(e)}const s=document.createElement("small");s.textContent=c;d.lastChild.append(s);return d}))}
 const key=(c,x,v,sq)=>`<span><i${sq?' class="sq"':""} style="background:${c}"></i>${x}${v==null?"":` <b>${v}</b>`}</span>`;
 function legend(i){const x=S.rows[i];if(!x)return;
- $("lg1").innerHTML=`<span><b>${x[0]}</b></span>`+[["o",1],["h",2],["l",3],["close",4]].map(([k,j])=>`<span>${t[k]} <b>${f(x[j])}</b></span>`).join("")+Object.keys(MC).map(w=>key(MC[w],t.ma(w),f(S.m[w][i]))).join("")+key("var(--above)",t.over,null,1)+key("var(--gold)",t.under,null,1);
- const v=(low==="disp"?S.dp:S.rsi)[i];$("lg2").innerHTML=`<span>${low==="disp"?t.disp:t.rsi} <b>${v?v.toFixed(1):t.few}</b></span><span>${low==="disp"?t.dispL:t.rsiL}</span>`}
+ $("lg1").innerHTML=`<span><b>${x[0]}</b></span>`+[["o",1],["h",2],["l",3],["close",4]].map(([k,j])=>`<span>${t[k]} <b>${f(x[j])}</b></span>`).join("")+on.map(w=>key(col(w),t.ma(w),f(ma(w)[i]))).join("")+key("var(--above)",t.over,null,1)+key("var(--gold)",t.under,null,1);
+ const v=lowV()[i];$("lg2").innerHTML=`<span>${low==="disp"?t.disp(dn):t.rsi} <b>${v?v.toFixed(1):t.few}</b></span><span>${low==="disp"?t.dispL(dn):t.rsiL}</span>`}
 const move=(o,s,g)=>p=>{const i=p.time?S.ix.get(typeof p.time==="string"?p.time:""):null;if(i==null){legend(S.rows.length-1);o.clearCrosshairPosition();return}legend(i);const v=g(i);v!=null?o.setCrosshairPosition(v,p.time,s):o.clearCrosshairPosition()};
-A.subscribeCrosshairMove(move(B,LS,i=>(low==="disp"?S.dp:S.rsi)[i]));B.subscribeCrosshairMove(move(A,candle,i=>S.rows[i][4]));
+A.subscribeCrosshairMove(move(B,LS,i=>lowV()[i]));B.subscribeCrosshairMove(move(A,candle,i=>S.rows[i][4]));
 const pts=a=>a.map((v,i)=>v==null?{time:S.rows[i][0]}:{time:S.rows[i][0],value:v});
-function drawLow(){LS.setData(pts(low==="disp"?S.dp:S.rsi));guides.forEach(g=>LS.removePriceLine(g));guides=(low==="disp"?[100]:[30,70]).map(p=>LS.createPriceLine({price:p,color:css("--sub"),lineWidth:1,lineStyle:2,axisLabelVisible:true,title:""}));
- $("lowSeg").replaceChildren(...["disp","rsi"].map(k=>btn(t[k],low===k,()=>{low=k;drawLow();legend(S.rows.length-1);applyRange()})))}
+function drawLow(){$("dnL").hidden=low!=="disp";LS.setData(pts(lowV()));guides.forEach(g=>LS.removePriceLine(g));guides=(low==="disp"?[100]:[30,70]).map(p=>LS.createPriceLine({price:p,color:css("--sub"),lineWidth:1,lineStyle:2,axisLabelVisible:true,title:""}));
+ $("lowSeg").replaceChildren(...["disp","rsi"].map(k=>btn(k==="disp"?t.disp(dn):t.rsi,low===k,()=>{low=k;drawLow();legend(S.rows.length-1);applyRange()})))}
 const btn=(x,on,fn)=>{const b=document.createElement("button");b.type="button";b.textContent=x;b.setAttribute("aria-pressed",on);b.onclick=fn;return b};
 function applyRange(){const n=S.rows.length;A.timeScale().setVisibleLogicalRange({from:range?Math.max(0,n-range)-.5:-.5,to:n+1});queue()}
 const RG=[63,126,252,756,0];
 const ranges=()=>$("ranges").replaceChildren(...RG.map((n,i)=>btn(t.rg[i],n===range,()=>{range=n;ranges();applyRange()})));
 let fav=new Set;try{fav=new Set(JSON.parse(localStorage.getItem("pomiai_vp_fav")||"[]"))}catch{}
+const LN=()=>all.length&&all[0].g&&PC[dn]?dn:120,dpOf=x=>x.g?x.g[LN()]:x.dp;   // 목록의 이격도 기준
 const mk=m=>t.mk[m==="KOSPI"?1:2],SORT=[["r",1],["ov",1],["ov",-1],["dp",1],["dp",-1]];
 function show(s){S=s;$("view").hidden=false;const pf={type:"price",precision:S.dec,minMove:S.dec?.01:1};candle.applyOptions({priceFormat:pf});
- candle.setData(S.rows.map(x=>({time:x[0],open:x[1],high:x[2],low:x[3],close:x[4]})));for(const w in ML){ML[w].applyOptions({priceFormat:pf});ML[w].setData(pts(S.m[w]))}
+ candle.setData(S.rows.map(x=>({time:x[0],open:x[1],high:x[2],low:x[3],close:x[4]})));drawMA();maBar();
  const sm=document.createElement("small");sm.textContent=S.info?`${S.info.code} · ${t.rank(mk(S.info.m),S.info.r)}`:"";$("name").replaceChildren(S.name||t.mine,sm);star();
  $("warn").hidden=!S.jump||!!S.info;if(S.jump)$("warn").textContent=t.split(S.jump);drawLow();ranges();legend(S.rows.length-1);applyRange()}
 function star(){const b=$("star"),on=S.info&&fav.has(S.info.code);b.hidden=!S.info;b.setAttribute("aria-pressed",!!on);b.textContent=t.star[+!!on]}
@@ -227,12 +247,12 @@ async function open(x,push){const id=++want;try{const s=cache[x.code]||(cache[x.
   if(push&&matchMedia("(max-width:900px)").matches)$("view").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
  catch{if(id===want)$("asof").textContent=t.fail}draw()}
 function draw(){const q=$("q").value.trim().toLowerCase(),m=+$("mk").value,[k,d]=SORT[$("sort").value],top=$("list").scrollTop;
- const L2=all.filter(x=>(m===3?fav.has(x.code):!m||x.m===(m===1?"KOSPI":"KOSDAQ"))&&(!q||x.name.toLowerCase().includes(q)||x.code.toLowerCase().includes(q))).sort((a,b)=>k==="r"?a.r-b.r||(a.m<b.m?1:-1):a[k]==null?1:b[k]==null?-1:(a[k]-b[k])*d);
+ const L2=all.filter(x=>(m===3?fav.has(x.code):!m||x.m===(m===1?"KOSPI":"KOSDAQ"))&&(!q||x.name.toLowerCase().includes(q)||x.code.toLowerCase().includes(q))).sort((a,b)=>{if(k==="r")return a.r-b.r||(a.m<b.m?1:-1);const u=k==="dp"?dpOf(a):a[k],v=k==="dp"?dpOf(b):b[k];return u==null?1:v==null?-1:(u-v)*d});
  $("none").hidden=!!L2.length;$("list").hidden=!L2.length;
  $("list").replaceChildren(...L2.map(x=>{const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.setAttribute("aria-current",!!S&&S.info===x);
   const cell=(g,v,c)=>{const e=document.createElement(g);e.textContent=v;if(c)e.style.color=c;b.append(e)};
   cell("b",(fav.has(x.code)?"★ ":"")+x.name);cell("em",f(x.c,0)+"  "+(x.p>0?"+":"")+x.p.toFixed(2)+"%",x.p>0?"var(--up)":x.p<0?"var(--down)":"");
-  cell("span",t.rank(mk(x.m),x.r));cell("span",`${t.ovS} ${x.ov==null?"–":x.ov.toFixed(0)+"%"} · ${t.dpS} ${x.dp==null?"–":x.dp.toFixed(1)}`);
+  cell("span",t.rank(mk(x.m),x.r));cell("span",`${t.ovS} ${x.ov==null?"–":x.ov.toFixed(0)+"%"} · ${t.dpS(LN())} ${dpOf(x)==null?"–":dpOf(x).toFixed(1)}`);
   b.onclick=()=>open(x,true);li.append(b);return li}));$("list").scrollTop=top}
 $("q").oninput=$("mk").onchange=$("sort").onchange=()=>{$("list").scrollTop=0;draw()};
 $("bins").onchange=drawVP;

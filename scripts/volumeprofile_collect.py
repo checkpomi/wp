@@ -147,6 +147,9 @@ def summary(code):
     s = {"n": len(r)}
     if len(r) >= 120:
         s["dp"] = round(c / (sum(x[4] for x in r[-120:]) / 120) * 100, 1)
+    # 화면에서 고르는 이동평균선별 이격도 (pomiai_volumeprofile.html의 PC와 같은 날수)
+    s["g"] = {str(w): round(c / (sum(x[4] for x in r[-w:]) / w) * 100, 1)
+              for w in (20, 44, 60, 120, 200, 240) if len(r) >= w}
     a = t = 0.0
     for _, _, h, l, _, v in r[-240:]:
         t += v
