@@ -24,7 +24,7 @@ pomiai_healthtools.html — 버전 로그
   --te:#28c4a0;--te2:#4eddb8;--te3:rgba(40,196,160,.12);
   --re:#e05555;--re2:#ff9090;--re3:rgba(224,85,85,.12);
   --or:#e07840;--or3:rgba(224,120,64,.12);
-  --tx:#eeeaf8;--tx2:#8e8aac;--tx3:#52506a;--tx4:#2c2a3c;
+  --tx:#eeeaf8;--tx2:#aaa6c4;--tx3:#918dab;--tx4:#2c2a3c;
   --sh:0 4px 24px rgba(0,0,0,.5);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -35,7 +35,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .h-sep{width:1px;height:20px;background:var(--bd2);flex-shrink:0}
 #htabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 #htabs::-webkit-scrollbar{display:none}
-.htab{padding:8px 14px;font-size:12px;font-weight:500;color:var(--tx3);cursor:pointer;border-radius:8px;transition:.15s;white-space:nowrap;flex-shrink:0}
+.htab{padding:8px 14px;font-size:13px;font-weight:500;color:var(--tx3);cursor:pointer;border-radius:8px;transition:.15s;white-space:nowrap;flex-shrink:0}
 .htab:hover{color:var(--tx2);background:var(--s3)}
 .htab.on{color:var(--ac2);background:var(--ac3)}
 #app{max-width:860px;margin:0 auto;padding:24px 16px 80px}
@@ -46,7 +46,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .card{background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:22px;margin-bottom:14px;box-shadow:var(--sh)}
 .card-title{font-size:13px;font-weight:600;color:var(--tx2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px}
 .card-title::before{content:'';width:3px;height:13px;background:linear-gradient(var(--ac2),var(--te));border-radius:2px}
-.fl{font-size:10px;color:var(--tx3);font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:5px;display:block}
+.fl{font-size:13px;color:var(--tx3);font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:5px;display:block}
 .fi,.fs{background:var(--s3);border:1px solid var(--bd2);color:var(--tx);border-radius:10px;padding:10px 13px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;transition:.15s;width:100%;-webkit-appearance:none}
 .fi:focus,.fs:focus{border-color:var(--ac)}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -65,7 +65,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .bmi-gauge{position:relative;height:28px;border-radius:14px;overflow:hidden;margin:14px 0;
   background:linear-gradient(90deg,#4eddb8 0%,#e8b84b 40%,#e07840 60%,#e05555 80%,#a83232 100%)}
 .bmi-pointer{position:absolute;top:2px;width:4px;height:24px;background:#fff;border-radius:2px;transform:translateX(-50%);transition:.5s;box-shadow:0 0 6px rgba(0,0,0,.5)}
-.bmi-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--tx3);margin-top:4px}
+.bmi-labels{display:flex;justify-content:space-between;font-size:13px;color:var(--tx3);margin-top:4px}
 /* 만 나이 */
 .age-result-big{text-align:center;padding:20px;background:var(--s2);border:1px solid var(--bd2);border-radius:14px;margin-top:14px}
 .age-big{font-size:52px;font-weight:700;color:var(--go2);font-family:'DM Mono',monospace;line-height:1}
@@ -73,11 +73,11 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .age-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .age-item{background:var(--s2);border:1px solid var(--bd2);border-radius:12px;padding:14px;text-align:center}
 .age-item-val{font-size:18px;font-weight:600;color:var(--ac2);font-family:'DM Mono',monospace}
-.age-item-lbl{font-size:11px;color:var(--tx3);margin-top:3px}
+.age-item-lbl{font-size:13px;color:var(--tx3);margin-top:3px}
 /* 칼로리 */
 .macro-bars{margin-top:14px}
 .macro-row{margin-bottom:10px}
-.macro-header{display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px}
+.macro-header{display:flex;justify-content:space-between;margin-bottom:4px;font-size:13px}
 .macro-name{color:var(--tx2)}
 .macro-val{color:var(--te2);font-family:'DM Mono',monospace;font-weight:500}
 .macro-bar-bg{height:6px;background:var(--bd2);border-radius:3px;overflow:hidden}
@@ -88,19 +88,29 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .act-item:hover{border-color:var(--bd3)}
 .act-item.on{border-color:var(--ac);background:var(--ac3)}
 .act-item .act-icon{font-size:20px;display:block;margin-bottom:4px}
-.act-item .act-name{font-size:11px;font-weight:600;color:var(--tx2)}
-.act-item .act-desc{font-size:10px;color:var(--tx3);margin-top:2px}
-#toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--s3);border:1px solid var(--bd2);color:var(--te2);border-radius:20px;padding:8px 18px;font-size:12px;opacity:0;transition:.22s;pointer-events:none;z-index:999;white-space:nowrap;box-shadow:var(--sh)}
+.act-item .act-name{font-size:13px;font-weight:600;color:var(--tx2)}
+.act-item .act-desc{font-size:13px;color:var(--tx3);margin-top:2px}
+#toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--s3);border:1px solid var(--bd2);color:var(--te2);border-radius:20px;padding:8px 18px;font-size:13px;opacity:0;transition:.22s;pointer-events:none;z-index:999;white-space:nowrap;box-shadow:var(--sh)}
 #toast.show{opacity:1}
 @media(max-width:580px){
   .g2,.g3{grid-template-columns:1fr 1fr}
   .age-grid{grid-template-columns:1fr 1fr}
   #app{padding:16px 12px 60px}
 }
-.langbtn{background:var(--s3);border:1px solid var(--bd2);color:var(--tx3);font-size:10px;font-weight:700;padding:4px 8px;border-radius:7px;cursor:pointer}
-#lang-switch{background:var(--s3);border:1px solid var(--bd2);color:var(--tx3);font-size:10px;font-weight:700;padding:4px 6px;border-radius:7px;cursor:pointer;max-width:120px}
+.langbtn{background:var(--s3);border:1px solid var(--bd2);color:var(--tx3);font-size:13px;font-weight:700;padding:4px 8px;border-radius:7px;cursor:pointer}
+#lang-switch{background:var(--s3);border:1px solid var(--bd2);color:var(--tx3);font-size:13px;font-weight:700;padding:4px 6px;border-radius:7px;cursor:pointer;max-width:120px}
 .pomiai-brand-footer{max-width:640px;margin:16px auto 4px;padding:14px;border-radius:12px;background:var(--s1);border:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.pomiai-brand-footer a{font-size:11px;font-weight:700;color:var(--tx2);text-decoration:none;padding:6px 10px;border-radius:8px;background:var(--s2);border:1px solid var(--bd2);margin-left:6px}
+.pomiai-brand-footer a{font-size:13px;font-weight:700;color:var(--tx2);text-decoration:none;padding:6px 10px;border-radius:8px;background:var(--s2);border:1px solid var(--bd2);margin-left:6px}
+/* 휴대폰: 기능 탭을 둘째 줄에 모두 보이게 */
+@media(max-width:640px){
+  #header{height:auto;flex-wrap:wrap;padding:8px 12px;gap:8px}
+  #header .h-sep{display:none}
+  #logo{flex:1}
+  #htabs{order:9;width:100%;flex:none;flex-wrap:wrap}
+  .g2>*,.g3>*,.g4>*,.fi,.fs{min-width:0}
+}
+/* 휴대폰에서 칸을 누를 때 화면이 저절로 커지지 않게 */
+@media(pointer:coarse){input:not([type=range]):not([type=color]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>
@@ -168,12 +178,12 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
   <div class="card">
     <div class="card-title">BMI Classification (WHO)</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:7px">
-      <div style="background:var(--te3);border:1px solid var(--te);border-radius:10px;padding:10px 12px"><div style="font-size:11px;color:var(--te2);font-weight:600">Underweight</div><div style="font-family:'DM Mono',monospace;font-size:14px;color:var(--tx);margin-top:3px">&lt; 18.5</div></div>
-      <div style="background:var(--ac3);border:1px solid var(--ac);border-radius:10px;padding:10px 12px"><div style="font-size:11px;color:var(--ac2);font-weight:600">Normal weight</div><div style="font-family:'DM Mono',monospace;font-size:14px;color:var(--tx);margin-top:3px">18.5 – 24.9</div></div>
-      <div style="background:var(--go3);border:1px solid var(--go);border-radius:10px;padding:10px 12px"><div style="font-size:11px;color:var(--go2);font-weight:600">Overweight</div><div style="font-family:'DM Mono',monospace;font-size:14px;color:var(--tx);margin-top:3px">25.0 – 29.9</div></div>
-      <div style="background:var(--or3);border:1px solid var(--or);border-radius:10px;padding:10px 12px"><div style="font-size:11px;color:var(--or);font-weight:600">Obese Class I</div><div style="font-family:'DM Mono',monospace;font-size:14px;color:var(--tx);margin-top:3px">30.0 – 34.9</div></div>
-      <div style="background:var(--re3);border:1px solid var(--re);border-radius:10px;padding:10px 12px"><div style="font-size:11px;color:var(--re2);font-weight:600">Obese Class II</div><div style="font-family:'DM Mono',monospace;font-size:14px;color:var(--tx);margin-top:3px">35.0 – 39.9</div></div>
-      <div style="background:rgba(168,50,50,.15);border:1px solid #a83232;border-radius:10px;padding:10px 12px"><div style="font-size:11px;color:#ff6060;font-weight:600">Obese Class III</div><div style="font-family:'DM Mono',monospace;font-size:14px;color:var(--tx);margin-top:3px">≥ 40.0</div></div>
+      <div style="background:var(--te3);border:1px solid var(--te);border-radius:10px;padding:10px 12px"><div style="font-size:13px;color:var(--te2);font-weight:600">Underweight</div><div style="font-family:'DM Mono',monospace;font-size:14px;color:var(--tx);margin-top:3px">&lt; 18.5</div></div>
+      <div style="background:var(--ac3);border:1px solid var(--ac);border-radius:10px;padding:10px 12px"><div style="font-size:13px;color:var(--ac2);font-weight:600">Normal weight</div><div style="font-family:'DM Mono',monospace;font-size:14px;color:var(--tx);margin-top:3px">18.5 – 24.9</div></div>
+      <div style="background:var(--go3);border:1px solid var(--go);border-radius:10px;padding:10px 12px"><div style="font-size:13px;color:var(--go2);font-weight:600">Overweight</div><div style="font-family:'DM Mono',monospace;font-size:14px;color:var(--tx);margin-top:3px">25.0 – 29.9</div></div>
+      <div style="background:var(--or3);border:1px solid var(--or);border-radius:10px;padding:10px 12px"><div style="font-size:13px;color:var(--or);font-weight:600">Obese Class I</div><div style="font-family:'DM Mono',monospace;font-size:14px;color:var(--tx);margin-top:3px">30.0 – 34.9</div></div>
+      <div style="background:var(--re3);border:1px solid var(--re);border-radius:10px;padding:10px 12px"><div style="font-size:13px;color:var(--re2);font-weight:600">Obese Class II</div><div style="font-family:'DM Mono',monospace;font-size:14px;color:var(--tx);margin-top:3px">35.0 – 39.9</div></div>
+      <div style="background:rgba(168,50,50,.15);border:1px solid #a83232;border-radius:10px;padding:10px 12px"><div style="font-size:13px;color:#ff6060;font-weight:600">Obese Class III</div><div style="font-family:'DM Mono',monospace;font-size:14px;color:var(--tx);margin-top:3px">≥ 40.0</div></div>
     </div>
   </div>
 </div>
@@ -238,7 +248,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 </div>
 
 <div class="pomiai-brand-footer">
-  <div style="font-size:13px;font-weight:700;color:var(--tx)"><span style="color:var(--tx3);font-weight:600;font-size:11px" data-i18n="footer_by">Product by</span> pomiai</div>
+  <div style="font-size:13px;font-weight:700;color:var(--tx)"><span style="color:var(--tx3);font-weight:600;font-size:13px" data-i18n="footer_by">Product by</span> pomiai</div>
   <div>
     <a href="https://checkpomi.com" target="_blank" rel="noopener">🌐 checkpomi.com</a>
     <a href="https://www.youtube.com/@pomiai_official" target="_blank" rel="noopener">▶ YouTube</a>
@@ -336,7 +346,7 @@ function calcCal(){
     <div class="res-row"><span class="res-label">${t.cal_result_tdee}</span><span class="res-val">${tdee} kcal</span></div>
     <div class="res-row"><span class="res-label">${t.cal_result_daily_target}</span><span class="res-val" style="color:var(--go2);font-size:20px">${target} kcal</span></div>`;
   $('macro-bars').innerHTML=`
-    <div style="font-size:11px;color:var(--tx3);margin-bottom:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase">${t.cal_result_macros_title}</div>
+    <div style="font-size:13px;color:var(--tx3);margin-bottom:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase">${t.cal_result_macros_title}</div>
     ${macroBar(t.cal_macro_protein,'#4eddb8',protein,'g',protein*4,target)}
     ${macroBar(t.cal_macro_carbs,'#9b8ff5',carbs,'g',carbs*4,target)}
     ${macroBar(t.cal_macro_fat,'#e8b84b',fat,'g',fat*9,target)}`;
@@ -629,6 +639,26 @@ document.getElementById('lang-switch').addEventListener('change', (e)=>{
   calcBmi();calcCal();calcAge();
   try{ const url = new URL(location.href); url.searchParams.set('lang', lang); history.replaceState(null,'',url); }catch(e){}
 });
+</script>
+<script>
+/* 이름표가 없는 칸에 바로 앞에 보이는 이름표를 이어 줌 (화면 읽기 프로그램용, 2027-01-02) */
+(function(){
+  var n=0,S='.fl,.ctrl-label,.rlbl,label';
+  function link(){
+    document.querySelectorAll('input:not([type=hidden]),select,textarea').forEach(function(e){
+      if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||(e.labels&&e.labels.length))return;
+      if(e.id==='lang-switch'){e.setAttribute('aria-label','Language');return;}
+      for(var p=e,i=0;p&&i<4;p=p.parentElement,i++){
+        for(var s=p.previousElementSibling;s;s=s.previousElementSibling){
+          if(s.matches('input,select,textarea')||s.querySelector('input,select,textarea'))return;
+          var l=s.matches(S)?s:s.querySelector(S);
+          if(l&&l.textContent.trim()){if(!l.id)l.id='lbl-auto-'+(++n);e.setAttribute('aria-labelledby',l.id);return;}
+        }
+      }
+    });
+  }
+  link();window.addEventListener('load',link);
+})();
 </script>
 </body>
 </html>

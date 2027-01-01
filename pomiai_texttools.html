@@ -29,7 +29,7 @@ pomiai_texttools.html — 버전 로그
   --go:#c9963a;--go2:#e8b84b;
   --te:#3ac9b0;--te3:rgba(58,201,176,.12);
   --re:#e05c5c;--re3:rgba(224,92,92,.12);
-  --tx:#eeeaf8;--tx2:#9490b0;--tx3:#56526a;--tx4:#2e2c3a;
+  --tx:#eeeaf8;--tx2:#aaa6c4;--tx3:#918dab;--tx4:#2e2c3a;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 
@@ -48,7 +48,7 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'DM Sans'
 .sep{width:1px;height:20px;background:var(--bd2);flex-shrink:0}
 .tb-btn{display:flex;align-items:center;gap:4px;background:var(--s3);
   border:1px solid var(--bd3);color:var(--tx2);border-radius:7px;
-  padding:6px 11px;font-size:12px;font-weight:500;cursor:pointer;transition:.15s;
+  padding:6px 11px;font-size:13px;font-weight:500;cursor:pointer;transition:.15s;
   white-space:nowrap;flex-shrink:0}
 .tb-btn:hover{border-color:var(--ac);color:var(--ac2)}
 #file-in{display:none}
@@ -57,11 +57,11 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'DM Sans'
 #cnt-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;flex:1;min-width:0;overflow:hidden}
 .cnt{display:flex;align-items:baseline;gap:3px;white-space:nowrap}
 .cv{font-family:'DM Mono',monospace;font-size:13px;font-weight:500;color:var(--ac2)}
-.cl{font-size:10px;color:var(--tx3)}
-#read-time{font-size:11px;color:var(--tx3);white-space:nowrap;flex-shrink:0}
+.cl{font-size:13px;color:var(--tx3)}
+#read-time{font-size:13px;color:var(--tx3);white-space:nowrap;flex-shrink:0}
 #goal-wrap{display:flex;align-items:center;gap:5px;flex-shrink:0}
 #goal-inp{background:var(--s3);border:1px solid var(--bd2);color:var(--tx);
-  border-radius:6px;padding:4px 8px;font-size:12px;width:70px;
+  border-radius:6px;padding:4px 8px;font-size:13px;width:70px;
   font-family:'DM Mono',monospace;outline:none}
 #goal-inp:focus{border-color:var(--ac)}
 #goal-bar{height:3px;background:var(--bd2);border-radius:2px;width:70px;overflow:hidden;flex-shrink:0}
@@ -69,7 +69,7 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'DM Sans'
 /* 모바일 도구 버튼 */
 #mob-tool-btn{display:none;align-items:center;gap:4px;background:var(--ac3);
   border:1px solid var(--ac);color:var(--ac2);border-radius:7px;
-  padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0}
+  padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0}
 
 /* ── 메인 영역 ── */
 #main{display:flex;flex:1;overflow:hidden}
@@ -83,16 +83,16 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'DM Sans'
   scrollbar-width:thin;scrollbar-color:var(--bd2) transparent}
 #editor::-webkit-scrollbar{width:5px}
 #editor::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:3px}
-#editor::placeholder{color:var(--tx4);line-height:1.9}
+#editor::placeholder{color:var(--tx3);line-height:1.9}
 
 /* ── 하단 툴바 ── */
 #toolbar{background:var(--s2);border-top:1px solid var(--bd);
   padding:7px 11px;display:flex;gap:5px;flex-wrap:wrap;flex-shrink:0}
 .tg{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-.tg-lbl{font-size:10px;color:var(--tx2);font-weight:600;letter-spacing:.5px;white-space:nowrap}
+.tg-lbl{font-size:13px;color:var(--tx2);font-weight:600;letter-spacing:.5px;white-space:nowrap}
 .ts{width:1px;height:16px;background:var(--bd2);margin:0 2px;flex-shrink:0;align-self:center}
 .eb{background:var(--s3);border:1px solid var(--bd3);color:var(--tx2);
-  border-radius:6px;padding:5px 10px;font-size:12px;font-weight:500;
+  border-radius:6px;padding:5px 10px;font-size:13px;font-weight:500;
   cursor:pointer;transition:.12s;white-space:nowrap}
 .eb:hover{border-color:var(--ac);color:var(--ac2);background:var(--ac4)}
 .eb.red:hover{border-color:var(--re);color:var(--re);background:var(--re3)}
@@ -106,10 +106,10 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'DM Sans'
   font-family:'DM Sans',sans-serif;transition:.15s;min-width:0}
 .fi:focus{border-color:var(--ac)}
 .fi.w140{width:140px}
-.fi-lbl{font-size:11px;color:var(--tx2);white-space:nowrap;flex-shrink:0}
-.fi-cnt{font-size:11px;color:var(--tx3);font-family:'DM Mono',monospace;min-width:38px}
+.fi-lbl{font-size:13px;color:var(--tx2);white-space:nowrap;flex-shrink:0}
+.fi-cnt{font-size:13px;color:var(--tx3);font-family:'DM Mono',monospace;min-width:38px}
 .fb{background:var(--ac);border:none;color:#fff;border-radius:7px;
-  padding:7px 11px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+  padding:7px 11px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
 .fb:hover{filter:brightness(1.1)}
 .fb.sec{background:var(--s3);border:1px solid var(--bd2);color:var(--tx2)}
 .fb.sec:hover{border-color:var(--ac);color:var(--ac2)}
@@ -121,7 +121,7 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'DM Sans'
 /* 탭 */
 #rtabs{display:flex;border-bottom:1px solid var(--bd);flex-shrink:0;overflow-x:auto;scrollbar-width:none}
 #rtabs::-webkit-scrollbar{display:none}
-.rtab{flex:1;padding:11px 6px;font-size:11px;font-weight:600;color:var(--tx2);
+.rtab{flex:1;padding:11px 6px;font-size:13px;font-weight:600;color:var(--tx2);
   cursor:pointer;transition:.15s;border-bottom:2px solid transparent;
   text-align:center;white-space:nowrap;letter-spacing:.2px}
 .rtab:hover{color:var(--tx)}
@@ -134,16 +134,16 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'DM Sans'
 .rsec.on{display:block}
 
 /* 공통 섹션 요소 */
-.rlbl{font-size:10px;color:var(--tx3);font-weight:600;letter-spacing:1.5px;
+.rlbl{font-size:13px;color:var(--tx3);font-weight:600;letter-spacing:1.5px;
   text-transform:uppercase;margin-bottom:6px;display:block;margin-top:14px}
 .rlbl:first-child{margin-top:0}
 .rout{width:100%;background:var(--s3);border:1px solid var(--bd2);color:var(--te);
-  border-radius:8px;padding:10px;font-family:'DM Mono',monospace;font-size:12px;
+  border-radius:8px;padding:10px;font-family:'DM Mono',monospace;font-size:13px;
   line-height:1.65;resize:vertical;outline:none;white-space:pre-wrap;word-break:break-all;min-height:72px}
 .rout:focus{border-color:var(--ac)}
 .rrow{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
 .rbtn{flex:1;min-width:60px;background:var(--s3);border:1px solid var(--bd3);color:var(--tx);
-  border-radius:7px;padding:8px 6px;font-size:12px;font-weight:500;
+  border-radius:7px;padding:8px 6px;font-size:13px;font-weight:500;
   cursor:pointer;transition:.12s;text-align:center;white-space:nowrap}
 .rbtn:hover{border-color:var(--ac);color:var(--ac2)}
 .rsel{width:100%;background:var(--s3);border:1px solid var(--bd2);color:var(--tx);
@@ -152,7 +152,7 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'DM Sans'
 .rsel:focus{border-color:var(--ac)}
 .ract{display:flex;gap:6px;margin-top:7px}
 .ract-btn{flex:1;background:var(--s3);border:1px solid var(--bd3);color:var(--tx2);
-  border-radius:7px;padding:7px;font-size:12px;font-weight:500;cursor:pointer;
+  border-radius:7px;padding:7px;font-size:13px;font-weight:500;cursor:pointer;
   transition:.12s;text-align:center}
 .ract-btn:hover{border-color:var(--ac);color:var(--ac2)}
 
@@ -163,20 +163,20 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'DM Sans'
   cursor:pointer;transition:.15s;margin-bottom:7px;text-decoration:none}
 .ext-btn:hover{border-color:var(--ac);background:var(--ac4)}
 .ext-btn .ext-name{color:var(--tx)}
-.ext-btn .ext-tag{font-size:10px;color:var(--tx3);background:var(--bd2);
+.ext-btn .ext-tag{font-size:13px;color:var(--tx3);background:var(--bd2);
   border-radius:4px;padding:2px 7px}
-.ext-hint{font-size:12px;color:var(--tx2);line-height:1.75;margin-bottom:12px;
+.ext-hint{font-size:13px;color:var(--tx2);line-height:1.75;margin-bottom:12px;
   padding:10px 12px;background:var(--s2);border-radius:8px;border:1px solid var(--bd2)}
 
 /* 통계 */
 #stats-out{width:100%;background:var(--s3);border:1px solid var(--bd2);color:var(--tx2);
-  border-radius:8px;padding:12px;font-family:'DM Mono',monospace;font-size:12px;
+  border-radius:8px;padding:12px;font-family:'DM Mono',monospace;font-size:13px;
   line-height:1.8;resize:none;outline:none;min-height:300px;border:none}
 
 /* 토스트 */
 #toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);
   background:var(--s3);border:1px solid var(--bd2);color:var(--te);
-  border-radius:20px;padding:8px 18px;font-size:12px;
+  border-radius:20px;padding:8px 18px;font-size:13px;
   opacity:0;transition:opacity .22s;pointer-events:none;z-index:999;white-space:nowrap;
   box-shadow:0 4px 16px rgba(0,0,0,.4)}
 #toast.show{opacity:1}
@@ -189,18 +189,18 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'DM Sans'
   #mob-tabs{display:flex}
   #mob-tool-btn{display:none!important}  /* 퀵탭으로 대체되므로 숨김 */
 }
-.mtab{flex-shrink:0;padding:10px 14px;font-size:12px;font-weight:600;color:var(--tx2);
+.mtab{flex-shrink:0;padding:10px 14px;font-size:13px;font-weight:600;color:var(--tx2);
   cursor:pointer;border-bottom:2px solid transparent;transition:.15s;white-space:nowrap}
 .mtab:hover{color:var(--tx)}
 .mtab.on{color:var(--ac2);border-bottom-color:var(--ac)}
 @media(max-width:680px){
   /* 상단 바: 2줄로 분리 */
   #topbar{padding:8px 10px;gap:6px;min-height:auto}
-  #logo{font-size:12px}
+  #logo{font-size:13px}
   .tb-btn span{display:none}   /* 버튼 텍스트 숨기고 아이콘만 */
   .tb-btn{padding:6px 8px}
-  #cnt-bar{gap:7px;font-size:11px}
-  .cv{font-size:12px}
+  #cnt-bar{gap:7px;font-size:13px}
+  .cv{font-size:13px}
   #goal-bar,#goal-inp,#read-time{display:none}  /* 목표·읽기시간 숨김 */
   #mob-tool-btn{display:flex!important}
 
@@ -232,14 +232,16 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'DM Sans'
     background:var(--bd2);border-radius:2px;
     margin:10px auto 6px;flex-shrink:0
   }
-  .rtab{font-size:12px;padding:11px 8px}
+  .rtab{font-size:13px;padding:11px 8px}
 }
 @media(max-width:380px){
-  .eb{padding:5px 7px;font-size:11px}
+  .eb{padding:5px 7px;font-size:13px}
   #cnt-bar{gap:5px}
 }
-.langbtn{background:var(--s3);border:1px solid var(--bd2);color:var(--tx3);font-size:10px;font-weight:700;padding:4px 8px;border-radius:7px;cursor:pointer}
-#lang-switch{background:var(--s3);border:1px solid var(--bd2);color:var(--tx3);font-size:10px;font-weight:700;padding:4px 6px;border-radius:7px;cursor:pointer;max-width:120px}
+.langbtn{background:var(--s3);border:1px solid var(--bd2);color:var(--tx3);font-size:13px;font-weight:700;padding:4px 8px;border-radius:7px;cursor:pointer}
+#lang-switch{background:var(--s3);border:1px solid var(--bd2);color:var(--tx3);font-size:13px;font-weight:700;padding:4px 6px;border-radius:7px;cursor:pointer;max-width:120px}
+/* 휴대폰에서 칸을 누를 때 화면이 저절로 커지지 않게 */
+@media(pointer:coarse){input:not([type=range]):not([type=color]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>
@@ -263,7 +265,7 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'DM Sans'
     <option value="da_DK">🇩🇰 Dansk</option>
     <option value="ar">🇸🇦 العربية</option>
   </select>
-  <a href="https://checkpomi.com" target="_blank" rel="noopener" style="font-size:10px;font-weight:700;color:var(--tx3);text-decoration:none;padding:4px 8px;border-radius:7px;background:var(--s3);border:1px solid var(--bd2);flex-shrink:0">🌐 pomiai</a>
+  <a href="https://checkpomi.com" target="_blank" rel="noopener" style="font-size:13px;font-weight:700;color:var(--tx3);text-decoration:none;padding:4px 8px;border-radius:7px;background:var(--s3);border:1px solid var(--bd2);flex-shrink:0">🌐 pomiai</a>
   <div class="sep"></div>
   <button class="tb-btn" onclick="document.getElementById('file-in').click()">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
@@ -361,7 +363,7 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'DM Sans'
       <input class="fi w140" id="fr" placeholder="바꿀 텍스트">
       <button class="fb" onclick="doReplace()">바꾸기</button>
       <button class="fb" onclick="doReplaceAll()">모두</button>
-      <label style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--tx3);cursor:pointer;flex-shrink:0">
+      <label style="display:flex;align-items:center;gap:4px;font-size:13px;color:var(--tx3);cursor:pointer;flex-shrink:0">
         <input type="checkbox" id="fx" style="accent-color:var(--ac)"> 정규식
       </label>
     </div>
@@ -474,7 +476,7 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'DM Sans'
         <button class="rbtn" style="width:100%;margin-bottom:10px;padding:11px" onclick="showStats()">📊 상세 분석 실행</button>
         <textarea id="stats-out" readonly placeholder="버튼을 눌러 통계를 확인하세요"
           style="width:100%;background:var(--s3);border:1px solid var(--bd2);color:var(--tx2);
-                 border-radius:8px;padding:12px;font-family:'DM Mono',monospace;font-size:12px;
+                 border-radius:8px;padding:12px;font-family:'DM Mono',monospace;font-size:13px;
                  line-height:1.85;resize:none;outline:none;min-height:280px;
                  scrollbar-width:thin;scrollbar-color:var(--bd2) transparent"></textarea>
         <div class="ract" style="margin-top:7px">
@@ -878,6 +880,26 @@ langSwitchEl.addEventListener('change', ()=>{
     applyI18n();
     try{ const url = new URL(location.href); url.searchParams.set('lang', lang); history.replaceState(null,'',url); }catch(e){}
 });
+</script>
+<script>
+/* 이름표가 없는 칸에 바로 앞에 보이는 이름표를 이어 줌 (화면 읽기 프로그램용, 2027-01-02) */
+(function(){
+  var n=0,S='.fl,.ctrl-label,.rlbl,label';
+  function link(){
+    document.querySelectorAll('input:not([type=hidden]),select,textarea').forEach(function(e){
+      if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||(e.labels&&e.labels.length))return;
+      if(e.id==='lang-switch'){e.setAttribute('aria-label','Language');return;}
+      for(var p=e,i=0;p&&i<4;p=p.parentElement,i++){
+        for(var s=p.previousElementSibling;s;s=s.previousElementSibling){
+          if(s.matches('input,select,textarea')||s.querySelector('input,select,textarea'))return;
+          var l=s.matches(S)?s:s.querySelector(S);
+          if(l&&l.textContent.trim()){if(!l.id)l.id='lbl-auto-'+(++n);e.setAttribute('aria-labelledby',l.id);return;}
+        }
+      }
+    });
+  }
+  link();window.addEventListener('load',link);
+})();
 </script>
 </body>
 </html>
