@@ -35,7 +35,7 @@ pomiai_biztools.html — 버전 로그
   --go:#c9963a;--go2:#e8b84b;--go3:rgba(201,150,58,.12);
   --te:#28c4a0;--te2:#4eddb8;--te3:rgba(40,196,160,.12);
   --re:#e05555;--re3:rgba(224,85,85,.12);
-  --tx:#eeeaf8;--tx2:#8e8aac;--tx3:#52506a;--tx4:#2c2a3c;
+  --tx:#eeeaf8;--tx2:#aaa6c4;--tx3:#918dab;--tx4:#2c2a3c;
   --sh:0 4px 24px rgba(0,0,0,.5);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -46,7 +46,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .h-sep{width:1px;height:20px;background:var(--bd2);flex-shrink:0}
 #htabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 #htabs::-webkit-scrollbar{display:none}
-.htab{padding:8px 14px;font-size:12px;font-weight:500;color:var(--tx3);cursor:pointer;border-radius:8px;transition:.15s;white-space:nowrap;flex-shrink:0}
+.htab{padding:8px 14px;font-size:13px;font-weight:500;color:var(--tx3);cursor:pointer;border-radius:8px;transition:.15s;white-space:nowrap;flex-shrink:0}
 .htab:hover{color:var(--tx2);background:var(--s3)}
 .htab.on{color:var(--ac2);background:var(--ac3)}
 #app{max-width:900px;margin:0 auto;padding:24px 16px 80px}
@@ -57,10 +57,10 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .card{background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:22px;margin-bottom:14px;box-shadow:var(--sh)}
 .card-title{font-size:13px;font-weight:600;color:var(--tx2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px}
 .card-title::before{content:'';width:3px;height:13px;background:linear-gradient(var(--ac2),var(--te));border-radius:2px}
-.fl{font-size:10px;color:var(--tx3);font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:5px;display:block}
+.fl{font-size:13px;color:var(--tx3);font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:5px;display:block}
 .fi,.fs{background:var(--s3);border:1px solid var(--bd2);color:var(--tx);border-radius:10px;padding:10px 13px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;transition:.15s;width:100%;-webkit-appearance:none}
 .fi:focus,.fs:focus{border-color:var(--ac);background:var(--s4)}
-.fi::placeholder{color:var(--tx4)}
+.fi::placeholder{color:var(--tx3)}
 .fi.mono{font-family:'DM Mono',monospace}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
@@ -72,7 +72,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .btn.full{width:100%}
 .btn.go{background:linear-gradient(135deg,var(--te),#1a8c72);box-shadow:0 4px 16px rgba(40,196,160,.22)}
 .btn.gold{background:linear-gradient(135deg,var(--go2),var(--go));box-shadow:0 4px 16px rgba(201,150,58,.25)}
-.btn.sm{padding:8px 14px;font-size:12px;border-radius:8px}
+.btn.sm{padding:8px 14px;font-size:13px;border-radius:8px}
 .btn.outline{background:transparent;border:1px solid var(--bd2);color:var(--tx2);box-shadow:none}
 .btn.outline:hover{border-color:var(--ac);color:var(--ac2);filter:none;transform:none;background:var(--ac4)}
 /* 결과 박스 */
@@ -98,32 +98,47 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .inv-total-row.grand{font-size:18px;font-weight:700;color:var(--go2);border-top:1px solid var(--bd2);margin-top:8px;padding-top:10px}
 /* 차트 */
 .pie-wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.pie-legend{display:flex;flex-direction:column;gap:6px;font-size:12px}
+.pie-legend{display:flex;flex-direction:column;gap:6px;font-size:13px}
 .pie-legend-item{display:flex;align-items:center;gap:7px}
 .pie-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
 /* amort table */
 .amort-wrap{max-height:280px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--bd2) transparent;margin-top:10px}
 .amort-wrap::-webkit-scrollbar{width:4px}
 .amort-wrap::-webkit-scrollbar-thumb{background:var(--bd2)}
-.amort-table{width:100%;border-collapse:collapse;font-size:12px}
+.amort-table{width:100%;border-collapse:collapse;font-size:13px}
 .amort-table th{padding:7px 10px;text-align:right;color:var(--tx3);font-weight:600;background:var(--s3);position:sticky;top:0}
 .amort-table th:first-child{text-align:center}
 .amort-table td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--bd);color:var(--tx2);font-family:'DM Mono',monospace}
 .amort-table td:first-child{text-align:center;color:var(--tx3)}
 /* 토스트 */
-#toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--s3);border:1px solid var(--bd2);color:var(--te2);border-radius:20px;padding:8px 18px;font-size:12px;opacity:0;transition:.22s;pointer-events:none;z-index:999;white-space:nowrap;box-shadow:var(--sh)}
+#toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--s3);border:1px solid var(--bd2);color:var(--te2);border-radius:20px;padding:8px 18px;font-size:13px;opacity:0;transition:.22s;pointer-events:none;z-index:999;white-space:nowrap;box-shadow:var(--sh)}
 #toast.show{opacity:1}
 @media(max-width:640px){
   .g2,.g3,.g4{grid-template-columns:1fr 1fr}
-  .item-row{grid-template-columns:1fr 70px 80px 32px}
-  .item-row .qty-wrap{display:none}
+  /* 휴대폰: 첫 줄에 설명, 둘째 줄에 수량·단가·금액 */
+  .item-row,.item-head{grid-template-columns:72px 1fr 1fr 32px!important}
+  .item-row{margin-bottom:14px}
+  .item-row>:nth-child(1){grid-column:1/4;grid-row:1}
+  .item-row>.del-btn{grid-column:4;grid-row:1}
+  .item-head>:nth-child(1){display:none}
+  .item-row>.fi{min-width:0}
   #app{padding:16px 12px 60px}
   .inv-header{flex-direction:column}
 }
-.langsel{background:var(--s3);border:1px solid var(--bd2);color:var(--tx3);font-size:11px;font-weight:600;padding:4px 8px;border-radius:7px;cursor:pointer;outline:none;max-width:150px}
+.langsel{background:var(--s3);border:1px solid var(--bd2);color:var(--tx3);font-size:13px;font-weight:600;padding:4px 8px;border-radius:7px;cursor:pointer;outline:none;max-width:150px}
 .langsel:hover{border-color:var(--ac)}
 .pomiai-brand-footer{max-width:900px;margin:16px auto 4px;padding:14px;border-radius:12px;background:var(--s1);border:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.pomiai-brand-footer a{font-size:11px;font-weight:700;color:var(--tx2);text-decoration:none;padding:6px 10px;border-radius:8px;background:var(--s2);border:1px solid var(--bd2);margin-left:6px}
+.pomiai-brand-footer a{font-size:13px;font-weight:700;color:var(--tx2);text-decoration:none;padding:6px 10px;border-radius:8px;background:var(--s2);border:1px solid var(--bd2);margin-left:6px}
+/* 휴대폰: 기능 탭을 둘째 줄에 모두 보이게 */
+@media(max-width:640px){
+  #header{height:auto;flex-wrap:wrap;padding:8px 12px;gap:8px}
+  #header .h-sep{display:none}
+  #logo{flex:1}
+  #htabs{order:9;width:100%;flex:none;flex-wrap:wrap}
+  .g2>*,.g3>*,.g4>*,.fi,.fs{min-width:0}
+}
+/* 휴대폰에서 칸을 누를 때 화면이 저절로 커지지 않게 */
+@media(pointer:coarse){input:not([type=range]):not([type=color]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>
@@ -157,12 +172,12 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
       <div>
         <span class="fl" data-i18n="inv_from_label">From (Your Business)</span>
         <input class="fi" id="inv-from-name" placeholder="Your Company Name" data-i18n-placeholder="inv_from_name_ph" style="margin-bottom:6px">
-        <textarea class="fi" id="inv-from-addr" placeholder="Address, City, Country&#10;Email | Phone" data-i18n-placeholder="inv_from_addr_ph" rows="3" style="resize:none;font-size:12px"></textarea>
+        <textarea class="fi" id="inv-from-addr" placeholder="Address, City, Country&#10;Email | Phone" data-i18n-placeholder="inv_from_addr_ph" rows="3" style="resize:none;font-size:13px"></textarea>
       </div>
       <div>
         <span class="fl" data-i18n="inv_to_label">Bill To (Client)</span>
         <input class="fi" id="inv-to-name" placeholder="Client Name / Company" data-i18n-placeholder="inv_to_name_ph" style="margin-bottom:6px">
-        <textarea class="fi" id="inv-to-addr" placeholder="Client Address, City&#10;Email | Phone" data-i18n-placeholder="inv_to_addr_ph" rows="3" style="resize:none;font-size:12px"></textarea>
+        <textarea class="fi" id="inv-to-addr" placeholder="Client Address, City&#10;Email | Phone" data-i18n-placeholder="inv_to_addr_ph" rows="3" style="resize:none;font-size:13px"></textarea>
       </div>
     </div>
   </div>
@@ -180,7 +195,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
   <!-- 항목 -->
   <div class="card">
     <div class="card-title" data-i18n="inv_items_title">Line Items</div>
-    <div style="display:grid;grid-template-columns:1fr 80px 90px 90px 32px;gap:7px;margin-bottom:8px">
+    <div class="item-head" style="display:grid;grid-template-columns:1fr 80px 90px 90px 32px;gap:7px;margin-bottom:8px">
       <span class="fl" data-i18n="inv_col_desc">Description</span><span class="fl" data-i18n="inv_col_qty">Qty</span><span class="fl" data-i18n="inv_col_price">Unit Price</span><span class="fl" data-i18n="inv_col_amount">Amount</span><span></span>
     </div>
     <div id="inv-items"></div>
@@ -266,7 +281,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
       <div><span class="fl" data-i18n="loan_term_label">Loan Term</span>
         <div style="display:flex;gap:6px">
           <input class="fi mono" id="loan-term" type="number" value="30" min="1" oninput="calcLoan()" style="flex:1">
-          <select class="fs" id="loan-term-unit" style="width:85px" onchange="calcLoan()">
+          <select class="fs" id="loan-term-unit" aria-label="Term unit" style="width:85px" onchange="calcLoan()">
             <option value="years" data-i18n="loan_term_unit_years">Years</option>
             <option value="months" data-i18n="loan_term_unit_months">Months</option>
           </select>
@@ -312,7 +327,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 </div>
 
 <div class="pomiai-brand-footer">
-  <div style="font-size:13px;font-weight:700;color:var(--tx)"><span style="color:var(--tx3);font-weight:600;font-size:11px" data-i18n="footer_by">Product by</span> pomiai</div>
+  <div style="font-size:13px;font-weight:700;color:var(--tx)"><span style="color:var(--tx3);font-weight:600;font-size:13px" data-i18n="footer_by">Product by</span> pomiai</div>
   <div>
     <a href="https://checkpomi.com" target="_blank" rel="noopener">🌐 checkpomi.com</a>
     <a href="https://www.youtube.com/@pomiai_official" target="_blank" rel="noopener">▶ YouTube</a>
@@ -817,10 +832,11 @@ function renderItems(){
   const ph=(window._T && window._T.inv_col_desc) || 'Description';
   invItems.forEach((item,i)=>{
     const row=document.createElement('div');row.className='item-row';
+    const esc=v=>String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'),T=window._T||{};
     row.innerHTML=`
-      <input class="fi" placeholder="${ph}" value="${item.desc}" oninput="invItems[${i}].desc=this.value">
-      <input class="fi mono qty-wrap" type="number" value="${item.qty}" min="0" step="any" oninput="invItems[${i}].qty=+this.value;calcInv()">
-      <input class="fi mono" type="number" value="${item.price}" min="0" step="any" oninput="invItems[${i}].price=+this.value;calcInv()">
+      <input class="fi" placeholder="${ph}" value="${esc(item.desc)}" oninput="invItems[${i}].desc=this.value">
+      <input class="fi mono qty-wrap" type="number" aria-label="${esc(T.inv_col_qty||'Qty')}" value="${item.qty}" min="0" step="any" oninput="invItems[${i}].qty=+this.value;calcInv()">
+      <input class="fi mono" type="number" aria-label="${esc(T.inv_col_price||'Unit Price')}" value="${item.price}" min="0" step="any" oninput="invItems[${i}].price=+this.value;calcInv()">
       <span style="font-family:'DM Mono',monospace;font-size:13px;color:var(--te2);text-align:right;padding:0 4px" id="item-amt-${i}">0.00</span>
       <button class="del-btn" onclick="removeItem(${i})">✕</button>`;
     container.appendChild(row);
@@ -900,7 +916,13 @@ function printInvoice(){
     ${$('inv-terms').value?`<div><div class="footer-label">${L.inv_terms_label}</div>${$('inv-terms').value}</div>`:''}
   </div>`:''}
   <script>window.onload=function(){window.print();}<\/script></body></html>`;
-  const w=window.open('','_blank');w.document.write(html);w.document.close();
+  let w=window.open('','_blank');
+  if(!w){ /* 새 창이 막힌 휴대폰·앱 안 브라우저에서는 이 화면에서 인쇄 */
+    const old=$('inv-print-frame');if(old)old.remove();
+    const fr=document.createElement('iframe');fr.id='inv-print-frame';fr.title='print';fr.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0';
+    document.body.appendChild(fr);w=fr.contentWindow;
+  }
+  w.document.write(html);w.document.close();
   toast(window._T.inv_toast_pdf_ready);
 }
 
@@ -984,7 +1006,7 @@ function buildVatRefs(){
     const n=regionName(code);
     const el=document.createElement('div');
     el.style.cssText='background:var(--s2);border:1px solid var(--bd2);border-radius:9px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer';
-    el.innerHTML=`<span style="font-size:12px;color:var(--tx2)">${COUNTRY_FLAG[code]||''} ${n}</span><span style="font-family:DM Mono,monospace;font-size:13px;color:var(--te2);font-weight:600">${r}</span>`;
+    el.innerHTML=`<span style="font-size:13px;color:var(--tx2)">${COUNTRY_FLAG[code]||''} ${n}</span><span style="font-family:DM Mono,monospace;font-size:13px;color:var(--te2);font-weight:600">${r}</span>`;
     el.onclick=()=>{$('tax-rate').value=parseFloat(r.replace(/^[^\d]+/,''));calcTax();toast('✅ '+t.tax_toast_rate_applied.replace('{country}',n));};
     c.appendChild(el);
   });
@@ -1104,6 +1126,26 @@ buildCurrencySelect('tax-cur', CUR_LIST_TAX, 'KRW');
 buildVatRefs();
 calcTax();
 applyI18n();
+</script>
+<script>
+/* 이름표가 없는 칸에 바로 앞에 보이는 이름표를 이어 줌 (화면 읽기 프로그램용, 2027-01-02) */
+(function(){
+  var n=0,S='.fl,.ctrl-label,.rlbl,label';
+  function link(){
+    document.querySelectorAll('input:not([type=hidden]),select,textarea').forEach(function(e){
+      if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||(e.labels&&e.labels.length))return;
+      if(e.id==='lang-switch'){e.setAttribute('aria-label','Language');return;}
+      for(var p=e,i=0;p&&i<4;p=p.parentElement,i++){
+        for(var s=p.previousElementSibling;s;s=s.previousElementSibling){
+          if(s.matches('input,select,textarea')||s.querySelector('input,select,textarea'))return;
+          var l=s.matches(S)?s:s.querySelector(S);
+          if(l&&l.textContent.trim()){if(!l.id)l.id='lbl-auto-'+(++n);e.setAttribute('aria-labelledby',l.id);return;}
+        }
+      }
+    });
+  }
+  link();window.addEventListener('load',link);
+})();
 </script>
 </body>
 </html>
