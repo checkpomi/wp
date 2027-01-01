@@ -48,7 +48,7 @@ pomiai_toolbox.html — 버전 로그
   --go:#d4924a;--go2:#f0b060;--go3:rgba(212,146,74,.12);
   --te:#28c4a0;--te2:#4eddb8;--te3:rgba(40,196,160,.12);
   --re:#e05555;--re3:rgba(224,85,85,.12);
-  --tx:#eeeaf8;--tx2:#8e8aac;--tx3:#52506a;--tx4:#2c2a3c;
+  --tx:#eeeaf8;--tx2:#aaa6c4;--tx3:#918dab;--tx4:#2c2a3c;
   --sh:0 4px 24px rgba(0,0,0,.5);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -59,13 +59,13 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 #header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;position:sticky;top:0;background:var(--s1);border-bottom:1px solid var(--bd);z-index:20}
 #logo{font-size:14px;font-weight:700;color:var(--ac2);letter-spacing:.5px}
 #logo span{color:var(--tx3);font-weight:400}
-#header .tagline{font-size:10px;color:var(--tx3);margin-top:1px}
+#header .tagline{font-size:13px;color:var(--tx3);margin-top:1px}
 .icon-btn{background:var(--s3);border:1px solid var(--bd2);color:var(--tx2);width:36px;height:36px;border-radius:10px;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
 .icon-btn:active{background:var(--ac3);color:var(--ac2)}
 
 #stats-row{display:flex;gap:8px;padding:12px 16px 6px}
 .chip{flex:1;background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:9px 6px;text-align:center}
-.chip-label{font-size:9px;color:var(--tx3);font-weight:600;letter-spacing:.8px;text-transform:uppercase;margin-bottom:3px}
+.chip-label{font-size:13px;color:var(--tx3);font-weight:600;letter-spacing:.8px;text-transform:uppercase;margin-bottom:3px}
 .chip-value{font-size:17px;font-weight:700;color:var(--tx);font-family:'DM Mono',monospace}
 
 #board-area{position:relative;display:flex;justify-content:center;padding:10px 16px 4px;flex:1}
@@ -90,26 +90,26 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 #action-buttons button{width:64px;height:56px;background:var(--s2);border:1px solid var(--bd2);border-radius:14px;color:var(--tx);font-size:18px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:.1s}
 #action-buttons button:active{background:var(--te3);border-color:var(--te);color:var(--te2);transform:scale(.94)}
 #action-buttons button.fire:active{background:var(--re3);border-color:var(--re);color:#ff9a9a}
-#action-buttons button span{font-size:8px;font-weight:600;color:var(--tx3);letter-spacing:.4px}
+#action-buttons button span{font-size:13px;font-weight:600;color:var(--tx3);letter-spacing:.4px}
 #action-buttons button:active span{color:inherit}
 
-#touch-hint{text-align:center;font-size:11px;color:var(--tx3);padding:8px 16px 2px}
-#pc-hint{text-align:center;font-size:11px;color:var(--tx3);padding:6px 16px 2px}
+#touch-hint{text-align:center;font-size:13px;color:var(--tx3);padding:8px 16px 2px}
+#pc-hint{text-align:center;font-size:13px;color:var(--tx3);padding:6px 16px 2px}
 @media (hover:none) and (pointer:coarse){ #pc-hint{display:none} }
 @media (hover:hover) and (pointer:fine){ #touch-hint{display:none} }
 
 .brand-footer{margin:16px 16px 0;padding:14px;border-radius:12px;background:var(--s1);border:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .brand-name{font-weight:700;font-size:13px;letter-spacing:-.01em;color:var(--tx)}
-.brand-by{font-weight:600;font-size:11px;color:var(--tx3);margin-right:4px}
+.brand-by{font-weight:600;font-size:13px;color:var(--tx3);margin-right:4px}
 .brand-links{display:flex;gap:8px;flex-wrap:wrap}
-.brand-links a{font-size:11px;font-weight:700;color:var(--tx2);text-decoration:none;padding:6px 10px;border-radius:8px;background:var(--s2);border:1px solid var(--bd2);white-space:nowrap}
+.brand-links a{font-size:13px;font-weight:700;color:var(--tx2);text-decoration:none;padding:6px 10px;border-radius:8px;background:var(--s2);border:1px solid var(--bd2);white-space:nowrap}
 .brand-links a:active{opacity:.7}
 
 #gameover-modal{position:fixed;inset:0;background:rgba(4,4,8,.82);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
 #gameover-modal.show{display:flex}
 .go-card{background:var(--s1);border:1px solid var(--bd2);border-radius:18px;padding:28px 24px;text-align:center;max-width:300px;width:100%;box-shadow:var(--sh)}
 .go-title{font-size:20px;font-weight:700;color:var(--re);margin-bottom:8px}
-.go-score-label{font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:1px;margin-top:14px}
+.go-score-label{font-size:13px;color:var(--tx3);text-transform:uppercase;letter-spacing:1px;margin-top:14px}
 .go-score-val{font-size:30px;font-weight:700;color:var(--ac2);font-family:'DM Mono',monospace;margin-bottom:18px}
 
 #landscape-lock{position:fixed;inset:0;background:var(--bg);z-index:999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px}
@@ -121,7 +121,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 }
 
 #shell{max-width:460px}
-#lang-switch{background:var(--s3);border:1px solid var(--bd2);color:var(--tx2);font-size:11px;font-weight:700;padding:7px 9px;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;max-width:120px}
+#lang-switch{background:var(--s3);border:1px solid var(--bd2);color:var(--tx2);font-size:13px;font-weight:700;padding:7px 9px;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;max-width:120px}
 #lang-switch:focus{border-color:var(--ac);color:var(--ac2)}
 
 /* ===== RTL (ar) ===== */
@@ -133,23 +133,25 @@ html[dir="rtl"] .go-card{direction:rtl}
 
 #hero{padding:18px 16px 6px;text-align:center}
 #hero .big-title{font-size:22px;font-weight:800;letter-spacing:.5px}
-#hero .big-title span{color:var(--ac2)}
-#hero .sub{font-size:12.5px;color:var(--tx2);margin-top:6px;line-height:1.6}
+#hero .big-title span+span{color:var(--ac2)}
+#hero .sub{font-size:13px;color:var(--tx2);margin-top:6px;line-height:1.6}
 
 #game-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px}
 .game-card{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:14px 12px;text-align:center;text-decoration:none;color:var(--tx);display:flex;flex-direction:column;align-items:center;gap:6px;transition:.15s;cursor:pointer}
 .game-card:active{border-color:var(--ac);background:var(--ac4);transform:scale(.97)}
 .game-card .icon{font-size:30px;line-height:1}
-.game-card .name{font-size:12.5px;font-weight:700}
-.game-card .desc{font-size:10px;color:var(--tx3);line-height:1.4}
+.game-card .name{font-size:13px;font-weight:700}
+.game-card .desc{font-size:13px;color:var(--tx3);line-height:1.4}
 
-#ad-slot{margin:6px 16px 0;padding:14px;border:1px dashed var(--bd3);border-radius:12px;text-align:center;font-size:10px;color:var(--tx4);letter-spacing:.5px}
+#ad-slot{display:none;margin:6px 16px 0;padding:14px;border:1px dashed var(--bd3);border-radius:12px;text-align:center;font-size:13px;color:var(--tx3);letter-spacing:.5px}
 
 #install-banner{margin:14px 16px 0;padding:12px 14px;background:var(--ac3);border:1px solid var(--ac);border-radius:12px;display:none;align-items:center;justify-content:space-between;gap:10px}
 #install-banner.show{display:flex}
-#install-banner .txt{font-size:12px;color:var(--ac2);font-weight:600;flex:1}
-#install-banner button{background:var(--ac);color:#fff;border:none;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0}
+#install-banner .txt{font-size:13px;color:var(--ac2);font-weight:600;flex:1}
+#install-banner button{background:var(--ac);color:#fff;border:none;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0}
 
+/* 휴대폰에서 칸을 누를 때 화면이 저절로 커지지 않게 */
+@media(pointer:coarse){input:not([type=range]):not([type=color]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>
@@ -180,7 +182,7 @@ html[dir="rtl"] .go-card{direction:rtl}
   </div>
 
   <div id="hero">
-    <div class="big-title" data-i18n="hero_title">14개 도구, <span data-i18n="hero_title_span">모바일로 바로</span></div>
+    <div class="big-title"><span data-i18n="hero_title">14개 도구,</span> <span data-i18n="hero_title_span">모바일로 바로</span></div>
     <div class="sub" data-i18n="hero_sub">설치 없이 바로 사용 · 홈 화면에 추가하면 앱처럼 실행돼요</div>
   </div>
 

@@ -51,7 +51,7 @@
   --go:#d4924a;--go2:#f0b060;--go3:rgba(212,146,74,.12);
   --te:#28c4a0;--te2:#4eddb8;--te3:rgba(40,196,160,.12);
   --re:#e05555;--re2:#ff8080;--re3:rgba(224,85,85,.12);
-  --tx:#eeeaf8;--tx2:#8e8aac;--tx3:#52506a;--tx4:#2c2a3c;
+  --tx:#eeeaf8;--tx2:#aaa6c4;--tx3:#918dab;--tx4:#2c2a3c;
   --sh:0 4px 24px rgba(0,0,0,.5);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -66,11 +66,11 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .h-sep{width:1px;height:20px;background:var(--bd2);flex-shrink:0}
 #htabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 #htabs::-webkit-scrollbar{display:none}
-.htab{padding:8px 14px;font-size:12px;font-weight:500;color:var(--tx3);
+.htab{padding:8px 14px;font-size:13px;font-weight:500;color:var(--tx3);
   cursor:pointer;border-radius:8px;transition:.15s;white-space:nowrap;flex-shrink:0}
 .htab:hover{color:var(--tx2);background:var(--s3)}
 .htab.on{color:var(--ac2);background:var(--ac3)}
-#lang-switch{background:var(--s3);border:1px solid var(--bd2);color:var(--tx3);font-size:10px;font-weight:700;padding:5px 6px;border-radius:7px;cursor:pointer;flex-shrink:0;margin-left:auto;max-width:120px}
+#lang-switch{background:var(--s3);border:1px solid var(--bd2);color:var(--tx3);font-size:13px;font-weight:700;padding:5px 6px;border-radius:7px;cursor:pointer;flex-shrink:0;margin-left:auto;max-width:120px}
 
 /* ── 레이아웃 ── */
 #app{max-width:860px;margin:0 auto;padding:24px 16px 80px}
@@ -88,13 +88,13 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
   background:linear-gradient(var(--ac2),var(--te));border-radius:2px}
 
 /* ── 폼 공통 ── */
-.fl{font-size:10px;color:var(--tx3);font-weight:600;letter-spacing:1.2px;
+.fl{font-size:13px;color:var(--tx3);font-weight:600;letter-spacing:1.2px;
   text-transform:uppercase;margin-bottom:5px;display:block}
 .fi,.fs{background:var(--s3);border:1px solid var(--bd2);color:var(--tx);
   border-radius:10px;padding:10px 13px;font-size:14px;font-family:'DM Sans',sans-serif;
   outline:none;transition:.15s;width:100%;-webkit-appearance:none}
 .fi:focus,.fs:focus{border-color:var(--ac);background:var(--s4)}
-.fi::placeholder{color:var(--tx4)}
+.fi::placeholder{color:var(--tx3)}
 .fm{background:var(--s3);border:1px solid var(--bd2);color:var(--tx);
   border-radius:10px;padding:10px 13px;font-size:13px;
   font-family:'DM Mono',monospace;outline:none;transition:.15s;width:100%;
@@ -110,7 +110,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .btn:active{transform:none;filter:brightness(.96)}
 .btn.full{width:100%}
 .btn.go{background:linear-gradient(135deg,var(--te),#1a8c72);box-shadow:0 4px 16px rgba(40,196,160,.22)}
-.btn.sm{padding:8px 14px;font-size:12px;border-radius:8px}
+.btn.sm{padding:8px 14px;font-size:13px;border-radius:8px}
 .btn.outline{background:transparent;border:1px solid var(--bd2);color:var(--tx2);box-shadow:none}
 .btn.outline:hover{border-color:var(--ac);color:var(--ac2);filter:none;transform:none;background:var(--ac4)}
 
@@ -125,10 +125,10 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .result.show{display:block;animation:fadeIn .25s ease}
 .res-val{font-family:'DM Mono',monospace;font-size:15px;color:var(--te2);
   word-break:break-all;line-height:1.7}
-.res-label{font-size:10px;color:var(--tx3);letter-spacing:1px;margin-bottom:6px;font-weight:600;text-transform:uppercase}
+.res-label{font-size:13px;color:var(--tx3);letter-spacing:1px;margin-bottom:6px;font-weight:600;text-transform:uppercase}
 .res-actions{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
 .copy-btn{background:var(--s3);border:1px solid var(--bd2);color:var(--tx2);
-  border-radius:8px;padding:7px 14px;font-size:12px;font-weight:500;cursor:pointer;transition:.12s}
+  border-radius:8px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;transition:.12s}
 .copy-btn:hover{border-color:var(--te);color:var(--te2)}
 
 /* ── QR ── */
@@ -136,9 +136,9 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 #qr-canvas{border-radius:12px;max-width:220px;display:block;margin:0 auto;display:none}
 #qr-placeholder{width:200px;height:200px;margin:0 auto;background:var(--s3);
   border:2px dashed var(--bd2);border-radius:12px;display:flex;align-items:center;
-  justify-content:center;color:var(--tx4);font-size:13px}
+  justify-content:center;color:var(--tx3);font-size:13px}
 .qr-type-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.qt{padding:6px 14px;font-size:12px;font-weight:500;border:1px solid var(--bd2);
+.qt{padding:6px 14px;font-size:13px;font-weight:500;border:1px solid var(--bd2);
   color:var(--tx3);background:transparent;border-radius:20px;cursor:pointer;transition:.15s}
 .qt:hover{color:var(--tx2);border-color:var(--bd3)}
 .qt.on{background:var(--ac3);color:var(--ac2);border-color:var(--ac)}
@@ -147,14 +147,14 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .qr-size-row{display:flex;align-items:center;gap:10px;margin-top:12px}
 .qr-color-row{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
 .color-pick-wrap{display:flex;align-items:center;gap:6px}
-.color-pick-wrap label{font-size:11px;color:var(--tx3)}
+.color-pick-wrap label{font-size:13px;color:var(--tx3)}
 input[type="color"]{width:32px;height:32px;border:1px solid var(--bd2);border-radius:6px;
   padding:2px;background:var(--s3);cursor:pointer;-webkit-appearance:none}
 input[type="range"]{-webkit-appearance:none;height:4px;background:var(--bd2);
   border-radius:2px;outline:none;cursor:pointer;flex:1}
 input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;
   border-radius:50%;background:var(--ac2);cursor:pointer}
-.sr-val{font-size:12px;color:var(--ac2);font-family:'DM Mono',monospace;min-width:36px;text-align:right}
+.sr-val{font-size:13px;color:var(--ac2);font-family:'DM Mono',monospace;min-width:36px;text-align:right}
 .qr-dl-row{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap}
 
 /* ── 비밀번호 ── */
@@ -168,7 +168,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
 .ps-bar.s2{background:var(--go2)}
 .ps-bar.s3{background:var(--te)}
 .ps-bar.s4{background:var(--te2)}
-.ps-label{font-size:11px;color:var(--tx3);margin-bottom:8px;min-height:16px}
+.ps-label{font-size:13px;color:var(--tx3);margin-bottom:8px;min-height:16px}
 .cb-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .cb-row input[type="checkbox"]{accent-color:var(--ac);width:15px;height:15px;cursor:pointer;flex-shrink:0}
 .cb-row label{font-size:13px;color:var(--tx2);cursor:pointer;flex:1}
@@ -176,10 +176,10 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
 .ph-item{display:flex;align-items:center;justify-content:space-between;
   padding:8px 12px;background:var(--s2);border:1px solid var(--bd);
   border-radius:8px;margin-bottom:5px;gap:8px}
-.ph-val{font-family:'DM Mono',monospace;font-size:12px;color:var(--tx2);
+.ph-val{font-family:'DM Mono',monospace;font-size:13px;color:var(--tx2);
   flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ph-copy{background:none;border:none;color:var(--tx3);cursor:pointer;padding:2px 6px;
-  font-size:11px;transition:.12s;border-radius:4px;flex-shrink:0}
+  font-size:13px;transition:.12s;border-radius:4px;flex-shrink:0}
 .ph-copy:hover{color:var(--te2);background:var(--te3)}
 
 /* ── 컬러 팔레트 ── */
@@ -190,7 +190,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
 .bc-hex{font-family:'DM Mono',monospace;font-size:16px;font-weight:500;
   flex:1;color:var(--tx);background:none;border:none;outline:none}
 .palette-modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-.pm{padding:6px 13px;font-size:12px;font-weight:500;border:1px solid var(--bd2);
+.pm{padding:6px 13px;font-size:13px;font-weight:500;border:1px solid var(--bd2);
   color:var(--tx3);background:transparent;border-radius:20px;cursor:pointer;transition:.15s}
 .pm:hover{color:var(--tx2)}
 .pm.on{background:var(--ac3);color:var(--ac2);border-color:var(--ac)}
@@ -198,7 +198,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
 .pg-swatch{flex:1;cursor:pointer;position:relative;transition:.2s}
 .pg-swatch:hover{flex:2}
 .pg-hex{position:absolute;bottom:6px;left:0;right:0;text-align:center;
-  font-size:9px;font-family:'DM Mono',monospace;color:rgba(255,255,255,.8);
+  font-size:13px;font-family:'DM Mono',monospace;color:rgba(255,255,255,.8);
   text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:.15s}
 .pg-swatch:hover .pg-hex{opacity:1}
 .palette-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
@@ -206,14 +206,14 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
 .pl-item:hover{border-color:var(--ac);transform:translateY(-1px)}
 .pl-swatch{height:50px}
 .pl-info{padding:7px 10px}
-.pl-hex{font-size:12px;font-family:'DM Mono',monospace;color:var(--tx);font-weight:500}
-.pl-name{font-size:10px;color:var(--tx3);margin-top:1px}
+.pl-hex{font-size:13px;font-family:'DM Mono',monospace;color:var(--tx);font-weight:500}
+.pl-name{font-size:13px;color:var(--tx3);margin-top:1px}
 .export-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
 
 /* ── 토스트 ── */
 #toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);
   background:var(--s3);border:1px solid var(--bd2);color:var(--te2);
-  border-radius:20px;padding:8px 18px;font-size:12px;
+  border-radius:20px;padding:8px 18px;font-size:13px;
   opacity:0;transition:.22s;pointer-events:none;z-index:999;white-space:nowrap;box-shadow:var(--sh)}
 #toast.show{opacity:1}
 
@@ -221,13 +221,26 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
   #app{padding:16px 12px 60px}
   .g2,.g3{grid-template-columns:1fr 1fr}
   .palette-list{grid-template-columns:repeat(3,1fr)}
-  .htab{padding:7px 10px;font-size:11px}
+  .htab{padding:7px 10px;font-size:13px}
   .pw-text{font-size:14px}
 }
 @media(max-width:380px){
   .g2,.g3{grid-template-columns:1fr}
   .palette-list{grid-template-columns:repeat(2,1fr)}
 }
+/* 휴대폰: 기능 탭을 둘째 줄에 모두 보이게 */
+@media(max-width:640px){
+  #header{height:auto;flex-wrap:wrap;padding:8px 12px;gap:8px}
+  #header .h-sep{display:none}
+  #logo{flex:1}
+  #htabs{order:9;width:100%;flex:none;flex-wrap:wrap}
+  .g2>*,.g3>*,.g4>*,.fi,.fs{min-width:0}
+}
+.bc-hex{min-width:0}
+.base-color-input button{flex-shrink:0;white-space:nowrap}
+.pl-info{overflow-wrap:anywhere}
+/* 휴대폰에서 칸을 누를 때 화면이 저절로 커지지 않게 */
+@media(pointer:coarse){input:not([type=range]):not([type=color]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>
@@ -349,11 +362,11 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
     </div>
     <div class="qr-color-row">
       <div class="color-pick-wrap">
-        <input type="color" id="qr-fg" value="#000000" oninput="autoGenQr()">
+        <input type="color" id="qr-fg" aria-label="Foreground color" value="#000000" oninput="autoGenQr()">
         <label>전경색</label>
       </div>
       <div class="color-pick-wrap">
-        <input type="color" id="qr-bg" value="#ffffff" oninput="autoGenQr()">
+        <input type="color" id="qr-bg" aria-label="Background color" value="#ffffff" oninput="autoGenQr()">
         <label>배경색</label>
       </div>
       <div style="flex:1">
@@ -372,7 +385,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
       <div style="display:flex;gap:8px;align-items:center">
         <input type="file" id="qr-logo-fi" accept="image/*" style="display:none" onchange="loadLogo(this)">
         <button class="btn outline sm" onclick="$('qr-logo-fi').click()">📁 로고 파일 선택</button>
-        <span id="qr-logo-name" style="font-size:12px;color:var(--tx3)">선택 안 함</span>
+        <span id="qr-logo-name" style="font-size:13px;color:var(--tx3)">선택 안 함</span>
         <button class="btn outline sm" onclick="clearLogo()" id="qr-logo-clear" style="display:none">✕</button>
       </div>
     </div>
@@ -457,7 +470,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
       <div class="card-title" style="margin-bottom:0" data-i18n="lbl_history"></div>
       <button class="btn outline sm" onclick="clearPwHist()" data-i18n="btn_clear"></button>
     </div>
-    <div id="pw-hist"><div style="font-size:13px;color:var(--tx4)" data-i18n="msg_pwhist_empty"></div></div>
+    <div id="pw-hist"><div style="font-size:13px;color:var(--tx3)" data-i18n="msg_pwhist_empty"></div></div>
   </div>
 </div>
 
@@ -471,7 +484,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
     <div class="base-color-input">
       <div class="bc-preview" id="bc-prev" onclick="$('bc-picker').click()" style="background:#6c5ce8"></div>
       <input type="color" id="bc-picker" value="#6c5ce8" style="display:none" oninput="onColorPick(this.value)">
-      <input class="bc-hex" id="bc-hex" value="#6c5ce8" maxlength="7" onchange="onHexInput(this.value)" spellcheck="false">
+      <input class="bc-hex" id="bc-hex" aria-label="HEX" value="#6c5ce8" maxlength="7" onchange="onHexInput(this.value)" spellcheck="false">
       <button class="btn sm" onclick="randomColor()" data-i18n-html="btn_random"></button>
     </div>
     <div class="card-title" style="margin-top:4px" data-i18n="lbl_palettemode"></div>
@@ -1095,7 +1108,7 @@ function addPwHist(pw){
 }
 function renderPwHist(){
   const h=$('pw-hist');
-  if(!pwHistory.length){h.innerHTML='<div style="font-size:13px;color:var(--tx4)" data-i18n="msg_pwhist_empty"></div>';return;}
+  if(!pwHistory.length){h.innerHTML='<div style="font-size:13px;color:var(--tx3)" data-i18n="msg_pwhist_empty"></div>';return;}
   const escH=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   h.innerHTML=pwHistory.map((p,i)=>`
     <div class="ph-item">
@@ -1182,7 +1195,7 @@ function renderPalette(){
     const item=document.createElement('div');item.className='pl-item';
     item.innerHTML=`<div class="pl-swatch" style="background:${hex}"></div>
       <div class="pl-info"><div class="pl-hex">${hex}</div><div class="pl-name">${name}</div>
-      <div style="font-size:10px;color:var(--tx4);margin-top:2px">hsl(${h},${s}%,${l}%)</div></div>`;
+      <div style="font-size:13px;color:var(--tx3);margin-top:2px">hsl(${h},${s}%,${l}%)</div></div>`;
     item.onclick=()=>{copy(hex);toast('✅ '+hex+' 복사됨');};
     list.appendChild(item);
   });
@@ -1200,7 +1213,7 @@ function renderPalette(){
   ].forEach(([k,v])=>{
     const el=document.createElement('div');
     el.style.cssText='background:var(--s2);border:1px solid var(--bd2);border-radius:10px;padding:10px 12px';
-    el.innerHTML=`<div style="font-size:10px;color:var(--tx3);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">${k}</div>
+    el.innerHTML=`<div style="font-size:13px;color:var(--tx3);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">${k}</div>
       <div style="font-family:DM Mono,monospace;font-size:13px;color:var(--te2);cursor:pointer" onclick="copy('${v}')">${v}</div>`;
     info.appendChild(el);
   });
@@ -1239,6 +1252,26 @@ function copyExport(){copy($('export-val').textContent);}
 /* ── 초기화 ── */
 genPw();
 renderPalette();
+</script>
+<script>
+/* 이름표가 없는 칸에 바로 앞에 보이는 이름표를 이어 줌 (화면 읽기 프로그램용, 2027-01-02) */
+(function(){
+  var n=0,S='.fl,.ctrl-label,.rlbl,label';
+  function link(){
+    document.querySelectorAll('input:not([type=hidden]),select,textarea').forEach(function(e){
+      if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||(e.labels&&e.labels.length))return;
+      if(e.id==='lang-switch'){e.setAttribute('aria-label','Language');return;}
+      for(var p=e,i=0;p&&i<4;p=p.parentElement,i++){
+        for(var s=p.previousElementSibling;s;s=s.previousElementSibling){
+          if(s.matches('input,select,textarea')||s.querySelector('input,select,textarea'))return;
+          var l=s.matches(S)?s:s.querySelector(S);
+          if(l&&l.textContent.trim()){if(!l.id)l.id='lbl-auto-'+(++n);e.setAttribute('aria-labelledby',l.id);return;}
+        }
+      }
+    });
+  }
+  link();window.addEventListener('load',link);
+})();
 </script>
 </body>
 </html>

@@ -611,5 +611,25 @@ langSwitchEl.addEventListener('change', ()=>{
   document.addEventListener('keydown', k => { const e = k.target; if ((k.key === 'Enter' || k.key === ' ') && e.getAttribute && e.getAttribute('role') === 'button' && e.tagName !== 'BUTTON') { k.preventDefault(); e.click(); } });
 })();
 </script>
+<script>
+/* 이름표가 없는 칸에 바로 앞에 보이는 이름표를 이어 줌 (화면 읽기 프로그램용, 2027-01-02) */
+(function(){
+  var n=0,S='.fl,.ctrl-label,.rlbl,label';
+  function link(){
+    document.querySelectorAll('input:not([type=hidden]),select,textarea').forEach(function(e){
+      if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||(e.labels&&e.labels.length))return;
+      if(e.id==='lang-switch'){e.setAttribute('aria-label','Language');return;}
+      for(var p=e,i=0;p&&i<4;p=p.parentElement,i++){
+        for(var s=p.previousElementSibling;s;s=s.previousElementSibling){
+          if(s.matches('input,select,textarea')||s.querySelector('input,select,textarea'))return;
+          var l=s.matches(S)?s:s.querySelector(S);
+          if(l&&l.textContent.trim()){if(!l.id)l.id='lbl-auto-'+(++n);e.setAttribute('aria-labelledby',l.id);return;}
+        }
+      }
+    });
+  }
+  link();window.addEventListener('load',link);
+})();
+</script>
 </body>
 </html>

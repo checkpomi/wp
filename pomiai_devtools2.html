@@ -51,7 +51,7 @@
   --go:#c9963a;--go2:#e8b84b;--go3:rgba(201,150,58,.12);
   --te:#28c4a0;--te2:#4eddb8;--te3:rgba(40,196,160,.12);
   --re:#e05555;--re3:rgba(224,85,85,.12);
-  --tx:#eeeaf8;--tx2:#8e8aac;--tx3:#52506a;--tx4:#2c2a3c;
+  --tx:#eeeaf8;--tx2:#aaa6c4;--tx3:#918dab;--tx4:#2c2a3c;
   --sh:0 4px 24px rgba(0,0,0,.5);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -62,10 +62,10 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .h-sep{width:1px;height:20px;background:var(--bd2);flex-shrink:0}
 #htabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex-wrap:wrap}
 #htabs::-webkit-scrollbar{display:none}
-.htab{padding:8px 12px;font-size:12px;font-weight:500;color:var(--tx3);cursor:pointer;border-radius:8px;transition:.15s;white-space:nowrap;flex-shrink:0}
+.htab{padding:8px 12px;font-size:13px;font-weight:500;color:var(--tx3);cursor:pointer;border-radius:8px;transition:.15s;white-space:nowrap;flex-shrink:0}
 .htab:hover{color:var(--tx2);background:var(--s3)}
 .htab.on{color:var(--ac2);background:var(--ac3)}
-#lang-switch{background:var(--s3);border:1px solid var(--bd2);color:var(--tx3);font-size:10px;font-weight:700;padding:5px 6px;border-radius:7px;cursor:pointer;flex-shrink:0;margin-left:auto;max-width:120px}
+#lang-switch{background:var(--s3);border:1px solid var(--bd2);color:var(--tx3);font-size:13px;font-weight:700;padding:5px 6px;border-radius:7px;cursor:pointer;flex-shrink:0;margin-left:auto;max-width:120px}
 #app{max-width:900px;margin:0 auto;padding:24px 16px 80px}
 .sec{display:none}.sec.on{display:block;animation:fi .2s ease}
 @keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -74,10 +74,10 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .card{background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:22px;margin-bottom:14px;box-shadow:var(--sh)}
 .card-title{font-size:13px;font-weight:600;color:var(--tx2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px}
 .card-title::before{content:'';width:3px;height:13px;background:linear-gradient(var(--ac2),var(--te));border-radius:2px}
-.fl{font-size:10px;color:var(--tx3);font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:5px;display:block}
+.fl{font-size:13px;color:var(--tx3);font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:5px;display:block}
 .fi,.fs{background:var(--s3);border:1px solid var(--bd2);color:var(--tx);border-radius:10px;padding:10px 13px;font-size:13px;font-family:'DM Mono',monospace;outline:none;transition:.15s;width:100%;-webkit-appearance:none;line-height:1.6}
 .fi:focus,.fs:focus{border-color:var(--ac);background:var(--s4)}
-.fi::placeholder{color:var(--tx4)}
+.fi::placeholder{color:var(--tx3)}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .btn{background:linear-gradient(135deg,var(--ac),#4a38c0);border:none;color:#fff;border-radius:11px;padding:11px 18px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;font-family:'DM Sans',sans-serif;box-shadow:0 4px 16px rgba(108,92,232,.28)}
@@ -85,12 +85,12 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .btn:active{transform:none}
 .btn.full{width:100%}
 .btn.go{background:linear-gradient(135deg,var(--te),#1a8c72);box-shadow:0 4px 16px rgba(40,196,160,.22)}
-.btn.sm{padding:7px 13px;font-size:12px;border-radius:8px}
+.btn.sm{padding:7px 13px;font-size:13px;border-radius:8px}
 .btn.outline{background:transparent;border:1px solid var(--bd2);color:var(--tx2);box-shadow:none}
 .btn.outline:hover{border-color:var(--ac);color:var(--ac2);filter:none;transform:none;background:var(--ac4)}
 .res-area{background:var(--s2);border:1px solid var(--bd2);color:var(--te2);border-radius:10px;padding:14px;font-family:'DM Mono',monospace;font-size:13px;line-height:1.7;white-space:pre-wrap;word-break:break-all;min-height:80px;resize:vertical;outline:none;width:100%}
 .res-area:focus{border-color:var(--ac)}
-.err-msg{color:var(--re);font-size:12px;margin-top:6px;display:none}
+.err-msg{color:var(--re);font-size:13px;margin-top:6px;display:none}
 .err-msg.show{display:block}
 .acts{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
 /* CSS Gradient */
@@ -99,26 +99,36 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
 .stop-row input[type="color"]{width:36px;height:36px;border:1px solid var(--bd2);border-radius:7px;padding:2px;background:var(--s3);cursor:pointer;flex-shrink:0}
 .stop-row input[type="range"]{flex:1;-webkit-appearance:none;height:4px;background:var(--bd2);border-radius:2px;cursor:pointer}
 .stop-row input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--ac2);cursor:pointer}
-.stop-pos{font-size:11px;color:var(--ac2);font-family:'DM Mono',monospace;min-width:32px;text-align:right}
+.stop-pos{font-size:13px;color:var(--ac2);font-family:'DM Mono',monospace;min-width:32px;text-align:right}
 /* Timezone */
 .tz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:14px}
 .tz-card{background:var(--s2);border:1px solid var(--bd2);border-radius:12px;padding:14px;text-align:center}
-.tz-city{font-size:12px;color:var(--tx3);margin-bottom:4px}
+.tz-city{font-size:13px;color:var(--tx3);margin-bottom:4px}
 .tz-time{font-family:'DM Mono',monospace;font-size:20px;font-weight:600;color:var(--tx)}
-.tz-date{font-size:11px;color:var(--tx3);margin-top:3px}
-.tz-offset{font-size:10px;color:var(--ac2);margin-top:2px}
+.tz-date{font-size:13px;color:var(--tx3);margin-top:3px}
+.tz-offset{font-size:13px;color:var(--ac2);margin-top:2px}
 /* Lorem */
 .lorem-tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.ltag{padding:5px 12px;font-size:11px;font-weight:600;border:1px solid var(--bd2);color:var(--tx3);background:transparent;border-radius:16px;cursor:pointer;transition:.15s}
+.ltag{padding:5px 12px;font-size:13px;font-weight:600;border:1px solid var(--bd2);color:var(--tx3);background:transparent;border-radius:16px;cursor:pointer;transition:.15s}
 .ltag:hover{color:var(--tx2)}
 .ltag.on{background:var(--ac3);color:var(--ac2);border-color:var(--ac)}
-#toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--s3);border:1px solid var(--bd2);color:var(--te2);border-radius:20px;padding:8px 18px;font-size:12px;opacity:0;transition:.22s;pointer-events:none;z-index:999;white-space:nowrap;box-shadow:var(--sh)}
+#toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--s3);border:1px solid var(--bd2);color:var(--te2);border-radius:20px;padding:8px 18px;font-size:13px;opacity:0;transition:.22s;pointer-events:none;z-index:999;white-space:nowrap;box-shadow:var(--sh)}
 #toast.show{opacity:1}
 @media(max-width:620px){
   #app{padding:16px 12px 60px}
   .g2,.g3{grid-template-columns:1fr}
-  .htab{padding:7px 9px;font-size:11px}
+  .htab{padding:7px 9px;font-size:13px}
 }
+/* 휴대폰: 기능 탭을 둘째 줄에 모두 보이게 */
+@media(max-width:640px){
+  #header{height:auto;flex-wrap:wrap;padding:8px 12px;gap:8px}
+  #header .h-sep{display:none}
+  #logo{flex:1}
+  #htabs{order:9;width:100%;flex:none;flex-wrap:wrap}
+  .g2>*,.g3>*,.g4>*,.fi,.fs{min-width:0}
+}
+/* 휴대폰에서 칸을 누를 때 화면이 저절로 커지지 않게 */
+@media(pointer:coarse){input:not([type=range]):not([type=color]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>
@@ -155,12 +165,12 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
   <div class="sec-sub" data-i18n="conv_sub"></div>
   <div class="card">
     <div style="display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap">
-      <select class="fs" id="conv-from" style="flex:1;min-width:100px;font-family:'DM Mono',monospace">
+      <select class="fs" id="conv-from" aria-label="From" style="flex:1;min-width:100px;font-family:'DM Mono',monospace">
         <option value="json">JSON</option><option value="csv">CSV</option>
         <option value="xml">XML</option><option value="yaml">YAML</option>
       </select>
       <button class="btn sm" onclick="swapConv()">⇄ Swap</button>
-      <select class="fs" id="conv-to" style="flex:1;min-width:100px;font-family:'DM Mono',monospace">
+      <select class="fs" id="conv-to" aria-label="To" style="flex:1;min-width:100px;font-family:'DM Mono',monospace">
         <option value="csv">CSV</option><option value="json">JSON</option>
         <option value="xml">XML</option><option value="yaml">YAML</option>
       </select>
@@ -201,7 +211,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
       <div id="angle-wrap"><span class="fl" data-i18n="lbl_angle"></span>
         <div style="display:flex;align-items:center;gap:8px">
           <input type="range" id="grad-angle" min="0" max="360" value="135" style="-webkit-appearance:none;height:4px;background:var(--bd2);border-radius:2px;cursor:pointer;flex:1;outline:none" oninput="$('grad-angle-v').textContent=this.value+'°';renderGrad()">
-          <span style="font-size:12px;color:var(--ac2);font-family:'DM Mono',monospace;min-width:36px" id="grad-angle-v">135°</span>
+          <span style="font-size:13px;color:var(--ac2);font-family:'DM Mono',monospace;min-width:36px" id="grad-angle-v">135°</span>
         </div></div>
       <div><span class="fl" data-i18n="lbl_preset"></span>
         <select class="fs" id="grad-preset" onchange="loadGradPreset()">
@@ -264,7 +274,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
       <button class="btn sm" onclick="parseCron()" data-i18n-html="btn_parse"></button>
     </div>
     <div style="background:var(--s2);border:1px solid var(--bd2);border-radius:10px;padding:12px 14px;min-height:42px;display:none" id="cron-parse-wrap">
-      <div style="font-size:11px;color:var(--tx3);margin-bottom:4px;letter-spacing:1px;text-transform:uppercase" data-i18n="lbl_meaning"></div>
+      <div style="font-size:13px;color:var(--tx3);margin-bottom:4px;letter-spacing:1px;text-transform:uppercase" data-i18n="lbl_meaning"></div>
       <div style="font-size:14px;color:var(--te2);font-weight:500" id="cron-parse-out"></div>
     </div>
   </div>
@@ -316,7 +326,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:'DM S
         <button class="btn go full" onclick="genLorem()" data-i18n-html="btn_generate"></button>
       </div>
     </div>
-    <textarea class="res-area" id="lorem-out" readonly rows="10" style="min-height:200px"></textarea>
+    <textarea class="res-area" id="lorem-out" aria-label="Lorem Ipsum" readonly rows="10" style="min-height:200px"></textarea>
     <div class="acts">
       <button class="btn outline sm" onclick="copyOut('lorem-out')" data-i18n-html="btn_copy"></button>
       <button class="btn outline sm" onclick="genLorem()" data-i18n-html="btn_refresh"></button>
@@ -942,8 +952,8 @@ function renderStops(){
   gradStops.forEach((s,i)=>{
     const row=document.createElement('div');row.className='stop-row';
     row.innerHTML=`
-      <input type="color" value="${s.color}" onchange="gradStops[${i}].color=this.value;renderGrad()">
-      <input type="range" min="0" max="100" value="${s.pos}" oninput="gradStops[${i}].pos=+this.value;$('gsp${i}').textContent=this.value+'%';renderGrad()">
+      <input type="color" aria-label="Color ${i+1}" value="${s.color}" onchange="gradStops[${i}].color=this.value;renderGrad()">
+      <input type="range" aria-label="Position ${i+1}" min="0" max="100" value="${s.pos}" oninput="gradStops[${i}].pos=+this.value;$('gsp${i}').textContent=this.value+'%';renderGrad()">
       <span class="stop-pos" id="gsp${i}">${s.pos}%</span>
       <button class="btn outline sm" onclick="rmStop(${i})">✕</button>`;
     c.appendChild(row);
@@ -987,7 +997,7 @@ const CRON_PRESETS=[
   CRON_PRESETS.forEach(p=>{
     const el=document.createElement('div');
     el.style.cssText='background:var(--s2);border:1px solid var(--bd2);border-radius:9px;padding:9px 12px;cursor:pointer;transition:.15s';
-    el.innerHTML=`<div style="font-size:11px;color:var(--tx2);font-weight:600;margin-bottom:3px">${p.label}</div><div style="font-family:DM Mono,monospace;font-size:12px;color:var(--ac2)">${p.expr}</div>`;
+    el.innerHTML=`<div style="font-size:13px;color:var(--tx2);font-weight:600;margin-bottom:3px">${p.label}</div><div style="font-family:DM Mono,monospace;font-size:13px;color:var(--ac2)">${p.expr}</div>`;
     el.onmouseenter=()=>el.style.borderColor='var(--ac)';
     el.onmouseleave=()=>el.style.borderColor='var(--bd2)';
     el.onclick=()=>{const parts=p.expr.split(' ');$('cr-min').value=parts[0];$('cr-hr').value=parts[1];$('cr-dom').value=parts[2];$('cr-mon').value=parts[3];$('cr-dow').value=parts[4];buildCron();toast('✅ '+p.label);};
@@ -1184,6 +1194,26 @@ function genLorem(){
   $('lorem-out').value=out;
 }
 (function(){genLorem();})();
+</script>
+<script>
+/* 이름표가 없는 칸에 바로 앞에 보이는 이름표를 이어 줌 (화면 읽기 프로그램용, 2027-01-02) */
+(function(){
+  var n=0,S='.fl,.ctrl-label,.rlbl,label';
+  function link(){
+    document.querySelectorAll('input:not([type=hidden]),select,textarea').forEach(function(e){
+      if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||(e.labels&&e.labels.length))return;
+      if(e.id==='lang-switch'){e.setAttribute('aria-label','Language');return;}
+      for(var p=e,i=0;p&&i<4;p=p.parentElement,i++){
+        for(var s=p.previousElementSibling;s;s=s.previousElementSibling){
+          if(s.matches('input,select,textarea')||s.querySelector('input,select,textarea'))return;
+          var l=s.matches(S)?s:s.querySelector(S);
+          if(l&&l.textContent.trim()){if(!l.id)l.id='lbl-auto-'+(++n);e.setAttribute('aria-labelledby',l.id);return;}
+        }
+      }
+    });
+  }
+  link();window.addEventListener('load',link);
+})();
 </script>
 </body>
 </html>
